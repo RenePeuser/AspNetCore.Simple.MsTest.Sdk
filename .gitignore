@@ -439,3 +439,6 @@ $RECYCLE.BIN/
 .claude/settings.local.json
 
 Nuget.config
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
