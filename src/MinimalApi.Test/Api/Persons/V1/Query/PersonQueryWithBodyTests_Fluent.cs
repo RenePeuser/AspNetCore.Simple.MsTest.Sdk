@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using MinimalApi.Api.Persons.V1;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -14,8 +13,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
     public partial class PersonQueryWithBodyTests
     {
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest QUERY")]
         public Task Fluent_Should_Query_Person_With_Body_Full_Search()
         {
             return Client.AssertQuery("api/v1/persons/search")
@@ -26,8 +25,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest QUERY")]
         public Task Fluent_Should_Query_Person_With_Body_Name_Filter()
         {
             return Client.AssertQuery("api/v1/persons/search")
@@ -38,8 +37,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest QUERY")]
         public Task Fluent_Should_Query_Person_With_Body_Parameterized()
         {
             return Client.AssertQuery("api/v1/persons/search")
@@ -52,8 +51,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest QUERY")]
         public Task Fluent_Should_Query_Person_With_Object_Body()
         {
             return Client.AssertQuery("api/v1/persons/search")

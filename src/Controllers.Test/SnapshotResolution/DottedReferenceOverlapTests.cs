@@ -21,7 +21,7 @@ namespace Controllers.Test.SnapshotResolution
     /// write it when snapshots are addressed from the project root.
     /// </summary>
     [TestClass]
-    [TestCategory("SnapshotResolution")]
+    [TestCategory("MsTest SnapshotResolution")]
     public sealed class DottedReferenceOverlapTests
     {
         [TestMethod]

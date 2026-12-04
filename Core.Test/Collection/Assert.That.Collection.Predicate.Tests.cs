@@ -6,7 +6,7 @@ namespace Core.Test.Collection
     /// Tests for Assert.That collection predicate methods (All, Any, None, Single)
     /// </summary>
     [TestClass]
-    [TestCategory("Collection")]
+    [TestCategory("MsTest Collection")]
     public sealed class AssertThatCollectionPredicateTests
     {
         // ============================================================

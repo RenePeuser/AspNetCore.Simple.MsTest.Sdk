@@ -10,8 +10,8 @@ namespace MinimalApi.Test.Api.Errors
     /// when the API returns an error response but the test expects success.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Status Code Mismatch")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Status Code Mismatch")]
     public class StatusCodeMismatchTests : ApiTestBase
     {
         /// <summary>

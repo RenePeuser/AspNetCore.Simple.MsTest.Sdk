@@ -29,6 +29,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="callerLineNumber">Auto-captured line number</param>
         /// <exception cref="AssertFailedException">Thrown when action does not throw exactly that exception type</exception>
         /// <returns>The caught exception of type TException for further processing</returns>
+        [MethodImpl(MethodImplOptions.NoInlining)]
         public static TException ThrowsExactly<TException>(this Assert _,
                                                            Action action,
                                                            string because,
@@ -39,38 +40,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
                                                            [CallerMemberName] string callerMemberName = "",
                                                            [CallerLineNumber] int callerLineNumber = 0) where TException : Exception
         {
-            var callingAssembly = Assembly.GetCallingAssembly();
-
-            Exception? caughtException = null;
-
-            try
-            {
-                action();
-            }
-#pragma warning disable CA1031 // Do not catch general exception types - we need to catch all exceptions to verify the type
-            catch (Exception ex)
-            {
-                caughtException = ex;
-            }
-#pragma warning restore CA1031
-
-            if (caughtException is TException typedException && caughtException.GetType() == typeof(TException))
-            {
-                return typedException;
-            }
-
-            var output = BuildThrowsOutput<TException>(actionName: actionName,
-                                                       caughtException: caughtException,
-                                                       expectedMessage: null,
-                                                       because: because,
-                                                       fix: fix,
-                                                       callerFilePath: callerFilePath,
-                                                       callerMemberName: callerMemberName,
-                                                       callerLineNumber: callerLineNumber,
-                                                       exactType: true,
-                                                       callingAssembly: callingAssembly);
-
-            throw new AssertFailedException(output);
+            return TestAssertions.Instance.ThrowsExactly<TException>(action, because, fix, actionName, callerFilePath, callerMemberName, callerLineNumber, Assembly.GetCallingAssembly());
         }
     }
 }

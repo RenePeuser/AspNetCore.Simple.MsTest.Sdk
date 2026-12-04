@@ -23,42 +23,18 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="callerMemberName">Auto-captured method name</param>
         /// <param name="callerLineNumber">Auto-captured line number</param>
         /// <exception cref="AssertFailedException">Thrown when action throws an exception</exception>
-        public static async Task DoesNotThrowAsync(this Assert _,
-                                                   Func<Task> action,
-                                                   string because,
-                                                   string fix,
-                                                   [CallerArgumentExpression(nameof(action))]
-                                                   string actionName = "",
-                                                   [CallerFilePath] string callerFilePath = "",
-                                                   [CallerMemberName] string callerMemberName = "",
-                                                   [CallerLineNumber] int callerLineNumber = 0)
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static Task DoesNotThrowAsync(this Assert _,
+                                             Func<Task> action,
+                                             string because,
+                                             string fix,
+                                             [CallerArgumentExpression(nameof(action))]
+                                             string actionName = "",
+                                             [CallerFilePath] string callerFilePath = "",
+                                             [CallerMemberName] string callerMemberName = "",
+                                             [CallerLineNumber] int callerLineNumber = 0)
         {
-            var callingAssembly = Assembly.GetCallingAssembly();
-
-            if (action == null)
-            {
-                throw new ArgumentNullException(nameof(action), "Action cannot be null");
-            }
-
-            try
-            {
-                await action().ConfigureAwait(false);
-
-                return; // Success - no exception thrown
-            }
-            catch (Exception ex)
-            {
-                var output = BuildDoesNotThrowOutput(actionName: actionName,
-                                                     thrownException: ex,
-                                                     because: because,
-                                                     fix: fix,
-                                                     callerFilePath: callerFilePath,
-                                                     callerMemberName: callerMemberName,
-                                                     callerLineNumber: callerLineNumber,
-                                                     callingAssembly: callingAssembly);
-
-                throw new AssertFailedException(output);
-            }
+            return TestAssertions.Instance.DoesNotThrowAsync(action, because, fix, actionName, callerFilePath, callerMemberName, callerLineNumber, Assembly.GetCallingAssembly());
         }
     }
 }

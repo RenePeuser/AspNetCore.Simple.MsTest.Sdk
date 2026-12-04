@@ -21,7 +21,7 @@ namespace Controllers.Test.DottedPaths
     /// things: which snapshot an assert compares against, and which file write response rewrites.
     /// </summary>
     [TestClass]
-    [TestCategory("DottedResourcePaths")]
+    [TestCategory("MsTest DottedResourcePaths")]
     public sealed class DottedResourcePathTests
     {
         [TestMethod]

@@ -26,9 +26,9 @@ namespace MinimalApi.Test.FluentBuilders
     /// <c>"{}"</c> expectation still compares. Every positive case is paired with a test that MUST fail.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("Builder")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest Builder")]
     public sealed class FluentParameterAndInputTests : ApiTestBase
     {
         private const string EchoQueryUrl = "api/v1/persons/echo-query";

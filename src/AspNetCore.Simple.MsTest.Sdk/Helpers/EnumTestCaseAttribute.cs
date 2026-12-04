@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using Extensions.Pack;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AspNetCore.Simple.MsTest.Sdk
@@ -73,35 +71,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// </returns>
         public IEnumerable<object[]> GetData(MethodInfo methodInfo)
         {
-            if (typeof(T).IsEnum.IsFalse())
-            {
-                yield break;
-            }
-
-            // Filter to only include JSON files that contain the computed or provided path.
-            var useCases = Enum.GetValues(typeof(T)).ToListOfType<T>();
-
-            // Yield each identified use case as a separate test input.
-            foreach (var useCase in useCases)
-            {
-                var parameters = GetParams(useCase, Parameters).ToArray();
-
-                yield return parameters;
-            }
-
-            yield break;
-
-            // Local function to combine the JSON resource with the extra parameters.
-            static IEnumerable<object> GetParams(object useCase,
-                                                 object[] parameters)
-            {
-                yield return useCase;
-
-                foreach (var param in parameters)
-                {
-                    yield return param;
-                }
-            }
+            return RequestCaseData.Enum<T>(Parameters);
         }
 
         /// <summary>
@@ -115,15 +85,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         public string GetDisplayName(MethodInfo methodInfo,
                                      object?[]? data)
         {
-            if (data is null)
-            {
-                return methodInfo.Name;
-            }
-
-            // Flatten the data items into a comma-separated string and combine with the method name.
-            var dataDisplay = string.Join(", ", data.Select(item => item?.ToString() ?? "null"));
-
-            return $"{methodInfo.Name} ({dataDisplay})";
+            return RequestCaseData.DisplayName(methodInfo, data);
         }
     }
 }

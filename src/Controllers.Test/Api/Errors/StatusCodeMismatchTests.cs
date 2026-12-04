@@ -10,8 +10,8 @@ namespace Controllers.Test.Api.Errors
     /// when the API returns an error response but the test expects success.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
-    [TestCategory("Status Code Mismatch")]
+    [TestCategory("MsTest Controller")]
+    [TestCategory("MsTest Status Code Mismatch")]
     public class StatusCodeMismatchTests : ApiTestBase
     {
         /// <summary>

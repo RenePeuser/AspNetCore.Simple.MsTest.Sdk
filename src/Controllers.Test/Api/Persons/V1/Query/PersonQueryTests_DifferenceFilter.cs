@@ -17,7 +17,7 @@ namespace Controllers.Test.Api.Persons.V1.Query
     /// The assembly-wide <c>DifferenceFunc</c> already ignores <c>id</c>.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
+    [TestCategory("MsTest Controller")]
     public partial class PersonQueryTestsDifferenceFilter : ApiTestBase
     {
         private const string SearchUrl = "api/v1/persons/search";
@@ -38,9 +38,9 @@ namespace Controllers.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("QUERY")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest QUERY")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_Should_Ignore_Filtered_Difference()
         {
             var queryRequest = new
@@ -57,9 +57,9 @@ namespace Controllers.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("QUERY")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest QUERY")]
+        [TestCategory("MsTest DifferenceFilter")]
         public async Task PerAssertFilter_Should_Not_Hide_Unrelated_Difference()
         {
             var queryRequest = new
@@ -79,9 +79,9 @@ namespace Controllers.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("QUERY")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest QUERY")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task DifferenceFilterOnly_Twin_Should_Ignore_Filtered_Difference()
         {
             var queryRequest = new

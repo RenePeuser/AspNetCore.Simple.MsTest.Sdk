@@ -17,7 +17,7 @@ namespace Controllers.Test.SnapshotFormat
     /// An existing snapshot now keeps the shape it has; only a new one gets the envelope.
     /// </summary>
     [TestClass]
-    [TestCategory("SnapshotFormat")]
+    [TestCategory("MsTest SnapshotFormat")]
     public sealed class SnapshotFormatTests : ApiTestBase
     {
         [TestMethod]

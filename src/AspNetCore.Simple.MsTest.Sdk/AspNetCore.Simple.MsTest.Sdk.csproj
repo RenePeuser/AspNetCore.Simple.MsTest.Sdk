@@ -23,9 +23,29 @@
         <DebugType>embedded</DebugType>
     </PropertyGroup>
 
+    <!-- The framework-neutral core. It is not a package of its own (yet): its assembly ships inside this
+         package's lib folder (see the pack items below), its package dependencies are declared below. -->
     <ItemGroup>
-        <!-- Unit tests of internals (api version detection) -->
-        <InternalsVisibleTo Include="Core.Test" />
+        <ProjectReference Include="..\AspNetCore.Simple.Test.Sdk\AspNetCore.Simple.Test.Sdk.csproj" PrivateAssets="all" />
+    </ItemGroup>
+
+    <!-- The types of the core live in a neutral namespace; the MSTest entry points of this assembly use them. -->
+    <ItemGroup>
+        <Using Include="AspNetCore.Simple.Test.Sdk" />
+    </ItemGroup>
+
+    <!-- Put the core assembly (and its xml documentation) next to this assembly in lib/<tfm>. A project
+         reference to a project that is not packable adds nothing to the package on its own. Explicit paths like
+         the analyzers below: they also work when `dotnet pack` runs without a build, which the pipeline does (no
+         reference resolution runs then). The ProjectReference above builds the core first. -->
+    <ItemGroup>
+        <None Include="..\AspNetCore.Simple.Test.Sdk\bin\$(Configuration)\$(TargetFramework)\AspNetCore.Simple.Test.Sdk.dll" Pack="true" PackagePath="lib/$(TargetFramework)" Visible="false" />
+        <None Include="..\AspNetCore.Simple.Test.Sdk\bin\$(Configuration)\$(TargetFramework)\AspNetCore.Simple.Test.Sdk.xml" Pack="true" PackagePath="lib/$(TargetFramework)" Visible="false" />
+    </ItemGroup>
+
+    <!-- Imports the neutral namespace of the core for existing users, see the file. -->
+    <ItemGroup>
+        <None Include="buildTransitive\AspNetCore.Simple.MsTest.Sdk.props" Pack="true" PackagePath="buildTransitive" />
     </ItemGroup>
 
     <ItemGroup>
@@ -90,5 +110,11 @@
         </PropertyGroup>
         <Error Condition="'$(PackageReleaseNotes)' == ''" Text="No '## ' section found in $(ReleaseNotesFile)." />
     </Target>
+
+    <!-- Ships the Claude Code skill of this package (.claude/skills/aspnetcore-simple-mstest-sdk) inside the NuGet package; the build of the consumer copies it to
+         its .claude/skills folder. See docu/claude-skills-in-nuget.md -->
+    <ItemGroup>
+        <ClaudeSkill Include="aspnetcore-simple-mstest-sdk" />
+    </ItemGroup>
 
 </Project>

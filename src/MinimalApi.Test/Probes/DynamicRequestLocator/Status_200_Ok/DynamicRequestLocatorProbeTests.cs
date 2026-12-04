@@ -18,8 +18,8 @@ namespace MinimalApi.Test.Probes.DynamicRequestLocator.Status_200_Ok
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Probe")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Probe")]
     public sealed class DynamicRequestLocatorProbeTests : ApiTestBase
     {
         private const string EchoRequestUrl = "api/v1/persons/echo-request";

@@ -27,6 +27,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="callerMemberName">Auto-captured method name</param>
         /// <param name="callerLineNumber">Auto-captured line number</param>
         /// <exception cref="AssertFailedException">Thrown when value has a value</exception>
+        [MethodImpl(MethodImplOptions.NoInlining)]
         public static void IsNull<T>(this Assert _,
                                      T? value,
                                      string because,
@@ -37,25 +38,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
                                      [CallerMemberName] string callerMemberName = "",
                                      [CallerLineNumber] int callerLineNumber = 0) where T : struct
         {
-            var callingAssembly = Assembly.GetCallingAssembly();
-
-            if (!value.HasValue)
-            {
-                return;
-            }
-
-            var output = BuildNullAssertionOutput(expectNull: true,
-                                                  valueName: valueName,
-                                                  actualValue: value.Value,
-                                                  actualType: typeof(T),
-                                                  because: because,
-                                                  fix: fix,
-                                                  callerFilePath: callerFilePath,
-                                                  callerMemberName: callerMemberName,
-                                                  callerLineNumber: callerLineNumber,
-                                                  callingAssembly: callingAssembly);
-
-            throw new AssertFailedException(output);
+            TestAssertions.Instance.IsNull<T>(value, because, fix, valueName, callerFilePath, callerMemberName, callerLineNumber, Assembly.GetCallingAssembly());
         }
 
         /// <summary>
@@ -71,6 +54,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="callerMemberName">Auto-captured method name</param>
         /// <param name="callerLineNumber">Auto-captured line number</param>
         /// <exception cref="AssertFailedException">Thrown when value has no value</exception>
+        [MethodImpl(MethodImplOptions.NoInlining)]
         public static void IsNotNull<T>(this Assert _,
                                         [NotNull] T? value,
                                         string because,
@@ -81,25 +65,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
                                         [CallerMemberName] string callerMemberName = "",
                                         [CallerLineNumber] int callerLineNumber = 0) where T : struct
         {
-            var callingAssembly = Assembly.GetCallingAssembly();
-
-            if (value.HasValue)
-            {
-                return;
-            }
-
-            var output = BuildNullAssertionOutput<T?>(expectNull: false,
-                                                      valueName: valueName,
-                                                      actualValue: null,
-                                                      actualType: typeof(T),
-                                                      because: because,
-                                                      fix: fix,
-                                                      callerFilePath: callerFilePath,
-                                                      callerMemberName: callerMemberName,
-                                                      callerLineNumber: callerLineNumber,
-                                                      callingAssembly: callingAssembly);
-
-            throw new AssertFailedException(output);
+            TestAssertions.Instance.IsNotNull<T>(value, because, fix, valueName, callerFilePath, callerMemberName, callerLineNumber, Assembly.GetCallingAssembly());
         }
     }
 }

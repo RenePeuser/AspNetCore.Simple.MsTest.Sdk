@@ -20,15 +20,15 @@ namespace MinimalApi.Test.Api.Persons.V1.Delete
     /// <c>deletedAt</c> differences before the filter runs.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public partial class PersonDeleteTestsDifferenceFilter : ApiTestBase
     {
         private const string DeleteUrl = "api/v1/persons/1/with-response";
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("DELETE")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest DELETE")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_Should_Ignore_Filtered_Difference()
         {
             // firstName is intentionally wrong ("Wrong" vs "Goku"); the filter drops firstName differences.
@@ -47,9 +47,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Delete
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("DELETE")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest DELETE")]
+        [TestCategory("MsTest DifferenceFilter")]
         public async Task PerAssertFilter_Should_Not_Hide_Unrelated_Difference()
         {
             // name is wrong; the filter only ignores firstName, so the name difference must still fail.
@@ -71,9 +71,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Delete
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("DELETE")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest DELETE")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_That_Ignores_Everything_Should_Pass()
         {
             // Every field differs, but a filter that keeps nothing makes the assert pass.

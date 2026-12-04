@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Controllers.Api.Persons;
 using Controllers.Test.Api.Persons.V1.Shared;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -11,12 +10,12 @@ namespace Controllers.Test.Api.Persons.V1.Delete
     /// Uses the new AssertDeleteAsync overloads that accept TResult expectedResponse instead of JSON strings.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
+    [TestCategory("MsTest Controller")]
     public partial class PersonDeleteTestsObjectResponse : ApiTestBase
     {
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("DELETE")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest DELETE")]
         public Task ObjectResponse_Should_Delete_Person()
         {
             // DeletedAt timestamp is dynamic, so we don't include it in the assertion
@@ -35,8 +34,8 @@ namespace Controllers.Test.Api.Persons.V1.Delete
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("DELETE")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest DELETE")]
         public Task ObjectResponse_Should_Delete_Person_With_Status_Code()
         {
             // DeletedAt timestamp is dynamic, so we don't include it in the assertion

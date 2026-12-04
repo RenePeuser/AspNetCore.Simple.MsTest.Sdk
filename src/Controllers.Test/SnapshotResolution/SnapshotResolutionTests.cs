@@ -16,7 +16,7 @@ namespace Controllers.Test.SnapshotResolution
     ///     silently bound to "GetAllPersons.json" and the assert passed against a foreign snapshot.
     /// </summary>
     [TestClass]
-    [TestCategory("SnapshotResolution")]
+    [TestCategory("MsTest SnapshotResolution")]
     public sealed class SnapshotResolutionTests : ApiTestBase
     {
         [TestMethod]

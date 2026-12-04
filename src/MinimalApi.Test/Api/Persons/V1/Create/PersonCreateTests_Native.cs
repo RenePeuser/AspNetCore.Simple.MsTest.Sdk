@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MinimalApi.Api.Persons.V1;
 using MinimalApi.Test.Api.Persons.V1.Shared;
@@ -11,7 +10,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
     /// Uses the classic AssertPostAsync extension methods.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public partial class PersonCreateTests : ApiTestBase
     {
         // ============================================================
@@ -19,8 +18,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_With_Object()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -31,8 +30,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_With_Emails()
         {
             var person = TestHelpers.CreatePersonWithEmails();
@@ -43,8 +42,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_With_Json_Files()
         {
             return Client.AssertPostAsync<Person>("api/v1/persons",
@@ -53,8 +52,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_With_Status_Code()
         {
             return Client.AssertPostAsync<Person>("api/v1/persons",
@@ -64,8 +63,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_Parameterized()
         {
             return Client.AssertPostAsync<Person>("api/v1/persons",
@@ -78,8 +77,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_Parameterized_Ignore_Id()
         {
             return Client.AssertPostAsync<Person>("api/v1/persons",
@@ -90,8 +89,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_With_Inline_Json()
         {
             return Client.AssertPostAsync<Person>("api/v1/persons",

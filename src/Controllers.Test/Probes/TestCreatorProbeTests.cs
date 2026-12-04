@@ -24,8 +24,8 @@ namespace Controllers.Test.Probes
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Controllers")]
-    [TestCategory("Probe")]
+    [TestCategory("MsTest Controllers")]
+    [TestCategory("MsTest Probe")]
     public sealed class TestCreatorProbeTests
     {
         private static readonly ConcurrentQueue<string> Generated = new();

@@ -12,8 +12,8 @@ namespace Controllers.Test.Api.Versioning
     ///     version each action is mapped to, not by the first [ApiVersion] of the controller.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
-    [TestCategory("Api Versioning")]
+    [TestCategory("MsTest Controller")]
+    [TestCategory("MsTest Api Versioning")]
     public class ApiVersioningControllerTests : ApiTestBase
     {
         [TestMethod]

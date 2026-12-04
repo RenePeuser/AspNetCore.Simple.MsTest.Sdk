@@ -30,8 +30,8 @@ namespace Controllers.Test.SnapshotWriteFiltering
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("SnapshotWriteFiltering")]
-    [TestCategory("Fluent")]
+    [TestCategory("MsTest SnapshotWriteFiltering")]
+    [TestCategory("MsTest Fluent")]
     public sealed class FluentWriteSnapshotTests : ApiTestBase
     {
         private const string SnapshotReference = "Responses.FluentStaleWrite.json";

@@ -6,7 +6,7 @@ namespace Core.Test.Collection
     /// Tests for Assert.That.HasCount, Assert.That.HasCountInRange, and Assert.That.HasCountGreaterThan
     /// </summary>
     [TestClass]
-    [TestCategory("Collection")]
+    [TestCategory("MsTest Collection")]
     public sealed class AssertThatCollectionCountTests
     {
         // ============================================================

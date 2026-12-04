@@ -1,6 +1,5 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using AspNetCore.Simple.MsTest.Sdk.Outputs.Builders;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AspNetCore.Simple.MsTest.Sdk
@@ -21,7 +20,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         public static void Fail(this Assert _,
                                 string message)
         {
-            throw new AssertFailedException(message);
+            TestAssertions.Instance.Fail(message);
         }
 
         /// <summary>
@@ -36,6 +35,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="sourceFilePath">Auto-captured: source file path</param>
         /// <param name="sourceLineNumber">Auto-captured: source line number</param>
         /// <param name="memberName">Auto-captured: calling member name</param>
+        [MethodImpl(MethodImplOptions.NoInlining)]
         public static void FailWithObjectToArrayMismatch(this Assert _,
                                                          string expectedResultParameterName,
                                                          string targetTypeFullName,
@@ -45,17 +45,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
                                                          [CallerLineNumber] int sourceLineNumber = 0,
                                                          [CallerMemberName] string memberName = "")
         {
-            var jsonTypeMismatchOutputBuilder = HttpClientAssertExtensions.GetService<IJsonTypeMismatchOutputBuilder>(Assembly.GetCallingAssembly());
-
-            var message = jsonTypeMismatchOutputBuilder.BuildObjectToArrayMismatch(expectedResultParameterName,
-                                                                                   targetTypeFullName,
-                                                                                   expectedJson,
-                                                                                   currentJson,
-                                                                                   sourceFilePath,
-                                                                                   sourceLineNumber,
-                                                                                   memberName);
-
-            throw new AssertFailedException(message);
+            TestAssertions.Instance.FailWithObjectToArrayMismatch(expectedResultParameterName, targetTypeFullName, expectedJson, currentJson, sourceFilePath, sourceLineNumber, memberName, Assembly.GetCallingAssembly());
         }
 
         /// <summary>
@@ -70,6 +60,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="sourceFilePath">Auto-captured: source file path</param>
         /// <param name="sourceLineNumber">Auto-captured: source line number</param>
         /// <param name="memberName">Auto-captured: calling member name</param>
+        [MethodImpl(MethodImplOptions.NoInlining)]
         public static void FailWithArrayToObjectMismatch(this Assert _,
                                                          string expectedResultParameterName,
                                                          string targetTypeFullName,
@@ -79,17 +70,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
                                                          [CallerLineNumber] int sourceLineNumber = 0,
                                                          [CallerMemberName] string memberName = "")
         {
-            var jsonTypeMismatchOutputBuilder = HttpClientAssertExtensions.GetService<IJsonTypeMismatchOutputBuilder>(Assembly.GetCallingAssembly());
-
-            var message = jsonTypeMismatchOutputBuilder.BuildArrayToObjectMismatch(expectedResultParameterName,
-                                                                                   targetTypeFullName,
-                                                                                   expectedJson,
-                                                                                   currentJson,
-                                                                                   sourceFilePath,
-                                                                                   sourceLineNumber,
-                                                                                   memberName);
-
-            throw new AssertFailedException(message);
+            TestAssertions.Instance.FailWithArrayToObjectMismatch(expectedResultParameterName, targetTypeFullName, expectedJson, currentJson, sourceFilePath, sourceLineNumber, memberName, Assembly.GetCallingAssembly());
         }
     }
 }

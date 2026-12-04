@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Controllers.Api.Persons;
 using Controllers.Test.Api.Persons.V1.Shared;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -11,7 +10,7 @@ namespace Controllers.Test.Api.Persons.V1.Create
     /// Uses the classic AssertPostAsync extension methods.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
+    [TestCategory("MsTest Controller")]
     public partial class PersonCreateTests : ApiTestBase
     {
         // ============================================================
@@ -19,8 +18,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_With_Object()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -31,8 +30,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_With_Json_Files()
         {
             return Client.AssertPostAsync<Person>("api/v1/persons",
@@ -41,8 +40,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_With_Status_Code()
         {
             return Client.AssertPostAsync<Person>("api/v1/persons",
@@ -52,8 +51,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_Parameterized()
         {
             return Client.AssertPostAsync<Person>("api/v1/persons",
@@ -66,8 +65,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest POST")]
         public Task Native_Should_Create_Person_Parameterized_Ignore_Id()
         {
             return Client.AssertPostAsync<Person>("api/v1/persons",

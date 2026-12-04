@@ -6,7 +6,7 @@ namespace Core.Test.Core
     /// Tests for Assert.That.IsTrue and Assert.That.IsFalse
     /// </summary>
     [TestClass]
-    [TestCategory("Boolean")]
+    [TestCategory("MsTest Boolean")]
     public sealed class AssertThatBooleanTests
     {
         // ============================================================

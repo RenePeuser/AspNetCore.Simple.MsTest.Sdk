@@ -25,47 +25,18 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="callerLineNumber">Auto-captured line number</param>
         /// <exception cref="AssertFailedException">Thrown when action does not throw expected exception</exception>
         /// <returns>The caught exception of type TException for further processing</returns>
-        public static async Task<TException> ThrowsAsync<TException>(this Assert _,
-                                                                     Func<Task> action,
-                                                                     string because,
-                                                                     string fix,
-                                                                     [CallerArgumentExpression(nameof(action))]
-                                                                     string actionName = "",
-                                                                     [CallerFilePath] string callerFilePath = "",
-                                                                     [CallerMemberName] string callerMemberName = "",
-                                                                     [CallerLineNumber] int callerLineNumber = 0) where TException : Exception
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static Task<TException> ThrowsAsync<TException>(this Assert _,
+                                                               Func<Task> action,
+                                                               string because,
+                                                               string fix,
+                                                               [CallerArgumentExpression(nameof(action))]
+                                                               string actionName = "",
+                                                               [CallerFilePath] string callerFilePath = "",
+                                                               [CallerMemberName] string callerMemberName = "",
+                                                               [CallerLineNumber] int callerLineNumber = 0) where TException : Exception
         {
-            var callingAssembly = Assembly.GetCallingAssembly();
-
-            Exception? caughtException = null;
-
-            try
-            {
-                await action().ConfigureAwait(false);
-            }
-#pragma warning disable CA1031 // Do not catch general exception types - we need to catch all exceptions to verify the type
-            catch (Exception ex)
-            {
-                caughtException = ex;
-            }
-#pragma warning restore CA1031
-
-            if (caughtException is TException typedException)
-            {
-                return typedException;
-            }
-
-            var output = BuildThrowsOutput<TException>(actionName: actionName,
-                                                       caughtException: caughtException,
-                                                       expectedMessage: null,
-                                                       because: because,
-                                                       fix: fix,
-                                                       callerFilePath: callerFilePath,
-                                                       callerMemberName: callerMemberName,
-                                                       callerLineNumber: callerLineNumber,
-                                                       callingAssembly: callingAssembly);
-
-            throw new AssertFailedException(output);
+            return TestAssertions.Instance.ThrowsAsync<TException>(action, because, fix, actionName, callerFilePath, callerMemberName, callerLineNumber, Assembly.GetCallingAssembly());
         }
 
         /// <summary>
@@ -83,48 +54,19 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="callerLineNumber">Auto-captured line number</param>
         /// <exception cref="AssertFailedException">Thrown when action does not throw expected exception or message does not match</exception>
         /// <returns>The caught exception of type TException for further processing</returns>
-        public static async Task<TException> ThrowsWithMessageAsync<TException>(this Assert _,
-                                                                                Func<Task> action,
-                                                                                string expectedMessage,
-                                                                                string because,
-                                                                                string fix,
-                                                                                [CallerArgumentExpression(nameof(action))]
-                                                                                string actionName = "",
-                                                                                [CallerFilePath] string callerFilePath = "",
-                                                                                [CallerMemberName] string callerMemberName = "",
-                                                                                [CallerLineNumber] int callerLineNumber = 0) where TException : Exception
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static Task<TException> ThrowsWithMessageAsync<TException>(this Assert _,
+                                                                          Func<Task> action,
+                                                                          string expectedMessage,
+                                                                          string because,
+                                                                          string fix,
+                                                                          [CallerArgumentExpression(nameof(action))]
+                                                                          string actionName = "",
+                                                                          [CallerFilePath] string callerFilePath = "",
+                                                                          [CallerMemberName] string callerMemberName = "",
+                                                                          [CallerLineNumber] int callerLineNumber = 0) where TException : Exception
         {
-            var callingAssembly = Assembly.GetCallingAssembly();
-
-            Exception? caughtException = null;
-
-            try
-            {
-                await action().ConfigureAwait(false);
-            }
-#pragma warning disable CA1031 // Do not catch general exception types - we need to catch all exceptions to verify the type
-            catch (Exception ex)
-            {
-                caughtException = ex;
-            }
-#pragma warning restore CA1031
-
-            if (caughtException is TException typedException && caughtException.Message == expectedMessage)
-            {
-                return typedException;
-            }
-
-            var output = BuildThrowsOutput<TException>(actionName: actionName,
-                                                       caughtException: caughtException,
-                                                       expectedMessage: expectedMessage,
-                                                       because: because,
-                                                       fix: fix,
-                                                       callerFilePath: callerFilePath,
-                                                       callerMemberName: callerMemberName,
-                                                       callerLineNumber: callerLineNumber,
-                                                       callingAssembly: callingAssembly);
-
-            throw new AssertFailedException(output);
+            return TestAssertions.Instance.ThrowsWithMessageAsync<TException>(action, expectedMessage, because, fix, actionName, callerFilePath, callerMemberName, callerLineNumber, Assembly.GetCallingAssembly());
         }
     }
 }

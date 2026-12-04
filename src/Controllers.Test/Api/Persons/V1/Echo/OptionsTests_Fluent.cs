@@ -14,8 +14,8 @@ namespace Controllers.Test.Api.Persons.V1.Echo
     /// <para>Every positive case is paired with a test that MUST fail.</para>
     /// </summary>
     [TestClass]
-    [TestCategory("Controllers")]
-    [TestCategory("Fluent")]
+    [TestCategory("MsTest Controllers")]
+    [TestCategory("MsTest Fluent")]
     public sealed class OptionsTests : ApiTestBase
     {
         private const string OptionsUrl = "api/v1/persons/echo-request";

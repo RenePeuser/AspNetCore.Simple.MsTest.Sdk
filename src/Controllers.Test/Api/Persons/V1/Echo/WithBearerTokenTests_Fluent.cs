@@ -20,8 +20,8 @@ namespace Controllers.Test.Api.Persons.V1.Echo
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Controllers")]
-    [TestCategory("Fluent")]
+    [TestCategory("MsTest Controllers")]
+    [TestCategory("MsTest Fluent")]
     public sealed class WithBearerTokenTests : ApiTestBase
     {
         private const string EchoAuthorizationUrl = "api/v1/persons/echo-authorization";

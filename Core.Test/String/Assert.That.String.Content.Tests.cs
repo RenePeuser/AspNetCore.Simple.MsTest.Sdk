@@ -6,7 +6,7 @@ namespace Core.Test.String
     /// Tests for Assert.That string content assertions: Contains, DoesNotContain, StartsWith, EndsWith
     /// </summary>
     [TestClass]
-    [TestCategory("String")]
+    [TestCategory("MsTest String")]
     public sealed class AssertThatStringContentTests
     {
         // ============================================================

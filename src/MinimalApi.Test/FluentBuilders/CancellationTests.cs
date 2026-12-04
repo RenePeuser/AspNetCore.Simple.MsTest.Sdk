@@ -20,9 +20,9 @@ namespace MinimalApi.Test.FluentBuilders
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("Cancellation")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest Cancellation")]
     public sealed class CancellationTests : ApiTestBase
     {
         private const string ProfileUrl = "api/v1/persons/1/profile";

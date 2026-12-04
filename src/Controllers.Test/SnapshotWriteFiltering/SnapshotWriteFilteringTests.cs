@@ -37,7 +37,7 @@ namespace Controllers.Test.SnapshotWriteFiltering
     /// proves is caused by the mechanism the test is about.
     /// </summary>
     [TestClass]
-    [TestCategory("SnapshotWriteFiltering")]
+    [TestCategory("MsTest SnapshotWriteFiltering")]
     public sealed class SnapshotWriteFilteringTests : ApiTestBase
     {
         // ============================================================

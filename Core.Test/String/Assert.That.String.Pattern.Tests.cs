@@ -7,7 +7,7 @@ namespace Core.Test.String
     /// Tests for Assert.That.Matches and Assert.That.DoesNotMatch
     /// </summary>
     [TestClass]
-    [TestCategory("String")]
+    [TestCategory("MsTest String")]
     public sealed class AssertThatStringPatternTests
     {
         // ============================================================

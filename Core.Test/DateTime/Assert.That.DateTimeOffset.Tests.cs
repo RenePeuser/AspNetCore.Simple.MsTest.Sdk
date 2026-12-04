@@ -6,7 +6,7 @@ namespace Core.Test.DateTimeOffsetAssertions
     /// Tests for Assert.That DateTimeOffset assertions: IsAfter, IsBefore, IsInRange, IsCloseTo, HasOffset, IsUtc, IsLocal
     /// </summary>
     [TestClass]
-    [TestCategory("DateTimeOffset")]
+    [TestCategory("MsTest DateTimeOffset")]
     public sealed class AssertThatDateTimeOffsetTests
     {
         // ============================================================

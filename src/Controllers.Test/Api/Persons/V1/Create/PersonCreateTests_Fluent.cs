@@ -1,6 +1,5 @@
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Controllers.Api.Persons;
 using Controllers.Test.Api.Persons.V1.Shared;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -13,8 +12,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
     public partial class PersonCreateTests
     {
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Should_Create_Person_With_Object()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -27,8 +26,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Should_Create_Person_With_Json()
         {
             return Client.AssertPost("api/v1/persons")
@@ -39,8 +38,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Should_Create_Person_Ignore_Id()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -54,9 +53,9 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("Fluent.StatusCode")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest Fluent.StatusCode")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Should_Create_Person_Without_Body_Comparison()
         {
             var person = TestHelpers.CreateValidPerson();

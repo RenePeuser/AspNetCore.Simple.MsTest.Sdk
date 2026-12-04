@@ -24,8 +24,8 @@ namespace Controllers.Test.ParameterizedSnapshot
     /// See PlaceholderJson for how both sides move into a parseable form and back.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
-    [TestCategory("ParameterizedSnapshot")]
+    [TestCategory("MsTest Controller")]
+    [TestCategory("MsTest ParameterizedSnapshot")]
     public sealed class ParameterizedSnapshotTests : ApiTestBase
     {
         private const string Snapshot = "Responses.ParameterizedPerson.json";
@@ -33,7 +33,7 @@ namespace Controllers.Test.ParameterizedSnapshot
         private const string PersonUrl = "api/v1/persons/1";
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task ASnapshotWithABareNumericParameterMustBeRecordable()
         {
             var snapshotPath = SnapshotPath();

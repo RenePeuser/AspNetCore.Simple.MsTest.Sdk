@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <LangVersion>14.0</LangVersion>
+        <IsTestProject>true</IsTestProject>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="MSTest" Version="4.5.3" />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\SpikeAssertions\SpikeAssertions.csproj" />
+    </ItemGroup>
+</Project>

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <TargetFramework>net10.0-windows</TargetFramework>
@@ -14,10 +14,21 @@
 
     <ItemGroup>
         <ProjectReference Include="..\src\AspNetCore.Simple.MsTest.Sdk\AspNetCore.Simple.MsTest.Sdk.csproj"/>
+        <!-- The package ships the core inside lib/, so its users see it; in this repo it is referenced directly. -->
+        <ProjectReference Include="..\src\AspNetCore.Simple.Test.Sdk\AspNetCore.Simple.Test.Sdk.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
         <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting"/>
+        <Using Include="AspNetCore.Simple.Test.Sdk"/>
+    </ItemGroup>
+
+    <!-- Every test of this project carries the category of its target framework, so one filter runs them all:
+         run dotnet test with the filter TestCategory=MsTest -->
+    <ItemGroup>
+        <AssemblyAttribute Include="Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute">
+            <_Parameter1>MsTest</_Parameter1>
+        </AssemblyAttribute>
     </ItemGroup>
 
 </Project>

@@ -26,9 +26,9 @@ namespace MinimalApi.Test.FluentBuilders
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("Builder")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest Builder")]
     public sealed class WithBearerTokenTests : ApiTestBase
     {
         private const string EchoAuthorizationUrl = "api/v1/persons/echo-authorization";

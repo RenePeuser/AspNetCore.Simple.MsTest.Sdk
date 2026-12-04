@@ -15,8 +15,8 @@ namespace MinimalApi.Test.Api.Errors
     /// Before this, only POST-AsError was covered (ErrorsEndpointsTests). PUT/PATCH send a throwaway body.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("DifferenceFilter")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest DifferenceFilter")]
     public class ErrorsAsErrorFilterTests : ApiTestBase
     {
         private const string WrongDetailFile = "ErrorResponseWrongDetail.json";
@@ -38,7 +38,7 @@ namespace MinimalApi.Test.Api.Errors
         // ============================================================
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public Task GetAsError_With_DifferenceFilter_Should_Ignore_Filtered_Difference()
         {
             return Client.AssertGetAsErrorAsync<ProblemDetails>("api/v1/errors/get-not-implemented",
@@ -47,7 +47,7 @@ namespace MinimalApi.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task GetAsError_With_DifferenceFilter_Should_Not_Hide_Unrelated_Difference()
         {
             await Assert.That.ThrowsExactlyAsync<AssertFailedException>(() => Client.AssertGetAsErrorAsync<ProblemDetails>("api/v1/errors/get-not-implemented",
@@ -63,7 +63,7 @@ namespace MinimalApi.Test.Api.Errors
         // ============================================================
 
         [TestMethod]
-        [TestCategory("DELETE")]
+        [TestCategory("MsTest DELETE")]
         public Task DeleteAsError_With_DifferenceFilter_Should_Ignore_Filtered_Difference()
         {
             return Client.AssertDeleteAsErrorAsync<ProblemDetails>("api/v1/errors/delete-not-implemented",
@@ -72,7 +72,7 @@ namespace MinimalApi.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("DELETE")]
+        [TestCategory("MsTest DELETE")]
         public async Task DeleteAsError_With_DifferenceFilter_Should_Not_Hide_Unrelated_Difference()
         {
             await Assert.That.ThrowsExactlyAsync<AssertFailedException>(() => Client.AssertDeleteAsErrorAsync<ProblemDetails>("api/v1/errors/delete-not-implemented",
@@ -88,7 +88,7 @@ namespace MinimalApi.Test.Api.Errors
         // ============================================================
 
         [TestMethod]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest PUT")]
         public Task PutAsError_With_DifferenceFilter_Should_Ignore_Filtered_Difference()
         {
             return Client.AssertPutAsErrorAsync<ProblemDetails>("api/v1/errors/put-not-implemented",
@@ -98,7 +98,7 @@ namespace MinimalApi.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest PUT")]
         public async Task PutAsError_With_DifferenceFilter_Should_Not_Hide_Unrelated_Difference()
         {
             await Assert.That.ThrowsExactlyAsync<AssertFailedException>(() => Client.AssertPutAsErrorAsync<ProblemDetails>("api/v1/errors/put-not-implemented",
@@ -115,7 +115,7 @@ namespace MinimalApi.Test.Api.Errors
         // ============================================================
 
         [TestMethod]
-        [TestCategory("PATCH")]
+        [TestCategory("MsTest PATCH")]
         public Task PatchAsError_With_DifferenceFilter_Should_Ignore_Filtered_Difference()
         {
             return Client.AssertPatchAsErrorAsync<ProblemDetails>("api/v1/errors/patch-not-implemented",
@@ -125,7 +125,7 @@ namespace MinimalApi.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("PATCH")]
+        [TestCategory("MsTest PATCH")]
         public async Task PatchAsError_With_DifferenceFilter_Should_Not_Hide_Unrelated_Difference()
         {
             await Assert.That.ThrowsExactlyAsync<AssertFailedException>(() => Client.AssertPatchAsErrorAsync<ProblemDetails>("api/v1/errors/patch-not-implemented",

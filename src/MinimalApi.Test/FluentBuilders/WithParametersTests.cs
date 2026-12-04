@@ -20,9 +20,9 @@ namespace MinimalApi.Test.FluentBuilders
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("WithParameters")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest WithParameters")]
     public sealed class WithParametersTests : ApiTestBase
     {
         private const string QueryByNameUrl = "api/v1/persons?name=$Name$";

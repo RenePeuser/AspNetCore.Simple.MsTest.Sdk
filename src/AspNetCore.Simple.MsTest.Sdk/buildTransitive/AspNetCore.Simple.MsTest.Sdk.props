@@ -1,0 +1,11 @@
+<Project>
+
+    <!-- The types every test uses (client.AssertGet(), the fluent chain, the settings) moved to the
+         framework-neutral core, namespace AspNetCore.Simple.Test.Sdk. Tests written before the move only import
+         AspNetCore.Simple.MsTest.Sdk, so the package imports the neutral namespace for them - their code
+         compiles unchanged. -->
+    <ItemGroup>
+        <Using Include="AspNetCore.Simple.Test.Sdk" />
+    </ItemGroup>
+
+</Project>

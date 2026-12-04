@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The framework-neutral core of the test sdk: the http assert pipeline, the rendered reports, the json
+         comparison and the asserts themselves, without a reference to any test framework. It is built as a real
+         assembly with a neutral namespace so it can be published later, but it is NOT a package today: the
+         test framework packages (AspNetCore.Simple.MsTest.Sdk, ...) ship it inside their lib folder. -->
+    <PropertyGroup>
+        <IsPackable>false</IsPackable>
+        <IsTestProject>false</IsTestProject>
+        <RootNamespace>AspNetCore.Simple.Test.Sdk</RootNamespace>
+        <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+        <NoWarn>CA1515;CA1707;CA1054;CA1062;CA2234;IDE0032;IDE0053;IDE0060;IDE0038;IDE0059;IDE0052</NoWarn>
+    </PropertyGroup>
+
+    <!-- Property group settings for source link -->
+    <PropertyGroup>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <DebugType>embedded</DebugType>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- The framework packages read the internals; unit tests of internals (api version detection, json diff) -->
+        <InternalsVisibleTo Include="AspNetCore.Simple.MsTest.Sdk" />
+        <InternalsVisibleTo Include="AspNetCore.Simple.XUnit.Sdk" />
+        <InternalsVisibleTo Include="Core.Test" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Asp.Versioning.Abstractions" />
+        <PackageReference Include="Asp.Versioning.Http" />
+        <PackageReference Include="Asp.Versioning.Mvc" />
+        <PackageReference Include="Extensions.Pack" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+        <PackageReference Include="Microsoft.AspNetCore.TestHost" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+        <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+        <PackageReference Include="System.CodeDom" />
+    </ItemGroup>
+
+</Project>

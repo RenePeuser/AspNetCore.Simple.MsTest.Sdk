@@ -13,6 +13,8 @@
 > **AI-friendly assertions that let your AI assistant fix your tests.**  
 > Every failure includes context (`because`), guidance (`fix`), and structured output. Human-readable. AI-parseable.
 
+> **Using xUnit?** The same engine is available as [`AspNetCore.Simple.XUnit.Sdk`](https://www.nuget.org/packages/AspNetCore.Simple.XUnit.Sdk/) for **xUnit v3**. The assert API is identical; only the test attributes differ (`[Fact]` / `[Theory]` instead of `[TestMethod]`).
+
 ---
 
 ```csharp
@@ -2469,6 +2471,10 @@ Valid values:
 - `Ai` - Structured JSON output
 - `Hybrid` - Both formats combined
 
+The mode applies to the api asserts and to every value assert with `because` / `fix` (`Assert.That.AreEqual`,
+`IsNull`, `Contains`, ...). For the value asserts the JSON carries `errorCode`, `title`, `problem`, `details`,
+`because`, `suggestedFix` and `alternativeFixes` plus the test location (`project`, `class`, `method`, `file`, `line`).
+
 ### Human Mode (Default)
 
 The traditional beautiful console output optimized for human debugging:
@@ -2783,6 +2789,24 @@ Full walkthrough, the complete method idea collection, and design notes:
 [`FluentAssertions/HOWTO.md`](src/AspNetCore.Simple.MsTest.Sdk/FluentAssertions/HOWTO.md) ·
 [`README.md`](src/AspNetCore.Simple.MsTest.Sdk/FluentAssertions/README.md) ·
 [`DESIGN_VISION.md`](src/AspNetCore.Simple.MsTest.Sdk/FluentAssertions/DESIGN_VISION.md).
+
+---
+
+## Claude Code skill in the package
+
+The packages ship a [Claude Code skill](https://code.claude.com/docs/en/skills) that teaches an AI assistant how to write
+and fix tests with the exact version you reference: `aspnetcore-simple-mstest-sdk` (MsTest package) and
+`aspnetcore-simple-xunit-sdk` (XUnit package). Tell the build where your repository root is, once, in the
+`Directory.Build.props`:
+
+```xml
+<PropertyGroup>
+  <ClaudeSkillsRoot>$(MSBuildThisFileDirectory)</ClaudeSkillsRoot>
+</PropertyGroup>
+```
+
+The next `dotnet build` copies the skill to `.claude/skills/`. Add `.claude/skills/aspnetcore-simple-*/` to your
+`.gitignore`, it is build output. Details: [docu/claude-skills-in-nuget.md](docu/claude-skills-in-nuget.md).
 
 ---
 

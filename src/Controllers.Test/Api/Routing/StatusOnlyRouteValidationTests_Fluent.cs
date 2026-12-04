@@ -14,8 +14,8 @@ namespace Controllers.Test.Api.Routing
     /// <para>Every positive case is paired with a test that MUST fail.</para>
     /// </summary>
     [TestClass]
-    [TestCategory("Controllers")]
-    [TestCategory("Fluent")]
+    [TestCategory("MsTest Controllers")]
+    [TestCategory("MsTest Fluent")]
     public sealed class StatusOnlyRouteValidationTests : ApiTestBase
     {
         private const string RouteFix = "Check that Produces(code) validates the ROUTE (validateRouteOnly) instead of skipping the endpoint validation.";

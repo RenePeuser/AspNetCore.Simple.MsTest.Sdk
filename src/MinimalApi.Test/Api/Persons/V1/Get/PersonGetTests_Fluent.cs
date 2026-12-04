@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MinimalApi.Api.Persons.V1;
 using MinimalApi.Test.Api.Persons.V1.Shared;
@@ -15,8 +14,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
     public partial class PersonGetTests
     {
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest GET")]
         public Task Fluent_Should_Get_All_Persons()
         {
             return Client.AssertGet("api/v1/persons")
@@ -26,8 +25,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest GET")]
         public Task Fluent_Should_Get_All_Persons_With_Filtering()
         {
             return Client.AssertGet("api/v1/persons")
@@ -38,8 +37,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest GET")]
         public Task Fluent_Should_Get_All_Persons_Ignore_Id()
         {
             return Client.AssertGet("api/v1/persons")
@@ -50,8 +49,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest GET")]
         public Task Fluent_Should_Get_All_Persons_With_Type_Safe_Property_Ignore()
         {
             return Client.AssertGet("api/v1/persons")
@@ -62,8 +61,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest GET")]
         public Task Fluent_Should_Get_Persons_By_Query_Parameter()
         {
             return Client.AssertGet("api/v1/persons?name=Son")

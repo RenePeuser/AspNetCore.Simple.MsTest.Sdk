@@ -1,6 +1,5 @@
 using System;
 using System.Net.Http;
-using AspNetCore.Simple.MsTest.Sdk;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MinimalApi.Test.Api.Persons.V1.Shared;

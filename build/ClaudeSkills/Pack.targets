@@ -1,0 +1,66 @@
+<Project>
+
+    <!--
+        Ships Claude Code skills inside the NuGet package of a project. Imported once for every project from the root
+        Directory.Build.targets; does nothing unless a project declares skills.
+
+        The skills have one source only: the root .claude/skills/ of this repository. A package lists the skills it
+        ships, as folder names below that folder:
+
+            <ItemGroup>
+                <ClaudeSkill Include="aspnetcore-simple-mstest-sdk" />
+            </ItemGroup>
+
+        dotnet pack then adds:
+            claude-skills/<folder>/**                the skill files; <folder> is flat and starts with 'aspnetcore-simple-'
+            build/<PackageId>.targets                Simple.ClaudeSkills.targets, copies the skills in the consumer build
+            buildTransitive/<PackageId>.targets      the same file, so projects that reference the package transitively get them too
+
+        Consumer side and conventions: docu/claude-skills-in-nuget.md
+    -->
+
+    <PropertyGroup>
+        <ClaudeSkillsSourceRoot Condition="'$(ClaudeSkillsSourceRoot)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', '.claude', 'skills'))</ClaudeSkillsSourceRoot>
+        <ClaudeSkillPrefix Condition="'$(ClaudeSkillPrefix)' == ''">aspnetcore-simple-</ClaudeSkillPrefix>
+        <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddClaudeSkillsToPackage</TargetsForTfmSpecificContentInPackage>
+    </PropertyGroup>
+
+    <Target Name="AddClaudeSkillsToPackage" Condition="'@(ClaudeSkill)' != ''">
+
+        <!-- NuGet imports exactly one build/<PackageId>.targets per package: ours would replace the project's own. -->
+        <Error Condition="Exists('$(MSBuildProjectDirectory)/build/$(PackageId).targets')"
+               Text="$(MSBuildProjectName) ships its own build/$(PackageId).targets and declares ClaudeSkill items. NuGet imports only one file with that name; import $(MSBuildThisFileDirectory)Simple.ClaudeSkills.targets from your targets file, or move your logic to build/$(PackageId).props." />
+
+        <ItemGroup>
+            <_ClaudeSkillToPack Include="@(ClaudeSkill)" />
+            <_ClaudeSkillToPack>
+                <SkillPath>$([System.String]::Copy('%(Identity)').Replace('\', '/').TrimEnd('/'))</SkillPath>
+            </_ClaudeSkillToPack>
+            <_ClaudeSkillToPack>
+                <Name>$([System.IO.Path]::GetFileName('%(SkillPath)'))</Name>
+            </_ClaudeSkillToPack>
+        </ItemGroup>
+
+        <Error Condition="!Exists('$(ClaudeSkillsSourceRoot)%(_ClaudeSkillToPack.SkillPath)/SKILL.md')"
+               Text="ClaudeSkill '%(_ClaudeSkillToPack.Identity)' of $(MSBuildProjectName) has no SKILL.md at $(ClaudeSkillsSourceRoot)%(_ClaudeSkillToPack.SkillPath)/. The Include is a folder below the root .claude/skills/ folder of this repository." />
+
+        <Error Condition="!$([System.String]::Copy('%(_ClaudeSkillToPack.Name)').StartsWith('$(ClaudeSkillPrefix)'))"
+               Text="ClaudeSkill '%(_ClaudeSkillToPack.Identity)' of $(MSBuildProjectName) is packed as '%(_ClaudeSkillToPack.Name)'. Shipped skill folders must start with '$(ClaudeSkillPrefix)', so consumers can ignore them with '.claude/skills/$(ClaudeSkillPrefix)*/' and they never collide with their own skills." />
+
+        <ItemGroup>
+            <_ClaudeSkillFile Include="$(ClaudeSkillsSourceRoot)%(_ClaudeSkillToPack.SkillPath)/**/*">
+                <SkillFolder>%(_ClaudeSkillToPack.Name)</SkillFolder>
+            </_ClaudeSkillFile>
+        </ItemGroup>
+
+        <!-- Forward slashes on purpose: backslashes in a PackagePath trigger NU5129 on non-Windows packs. -->
+        <ItemGroup>
+            <TfmSpecificPackageFile Include="@(_ClaudeSkillFile)" PackagePath="claude-skills/%(_ClaudeSkillFile.SkillFolder)/$([System.String]::Copy('%(_ClaudeSkillFile.RecursiveDir)').Replace('\', '/'))" />
+            <TfmSpecificPackageFile Include="$(MSBuildThisFileDirectory)Simple.ClaudeSkills.targets" PackagePath="build/$(PackageId).targets" />
+            <TfmSpecificPackageFile Include="$(MSBuildThisFileDirectory)Simple.ClaudeSkills.targets" PackagePath="buildTransitive/$(PackageId).targets" />
+        </ItemGroup>
+
+        <Message Importance="normal" Text="$(PackageId): packs Claude skills @(_ClaudeSkillToPack->'%(Name)', ', ')" />
+    </Target>
+
+</Project>

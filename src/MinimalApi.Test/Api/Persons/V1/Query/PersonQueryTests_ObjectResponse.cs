@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MinimalApi.Api.Persons.V1;
 
@@ -13,12 +12,12 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
     /// Uses the new AssertQueryAsync overloads that accept TResult expectedResponse instead of JSON strings.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public partial class PersonQueryTestsObjectResponse : ApiTestBase
     {
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest QUERY")]
         public Task ObjectResponse_Should_Query_Persons()
         {
             var queryRequest = new
@@ -41,8 +40,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest QUERY")]
         public Task ObjectResponse_Should_Query_Persons_With_Status_Code()
         {
             var queryRequest = new { Name = "Vegeta" };
@@ -64,8 +63,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest QUERY")]
         public Task ObjectResponse_Should_Query_Multiple_Persons()
         {
             var queryRequest = new { MinAge = 50 };

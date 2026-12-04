@@ -7,7 +7,7 @@ namespace Core.Test.Numeric
     /// IsEven, IsOdd, IsPositive, IsNegative, IsZero
     /// </summary>
     [TestClass]
-    [TestCategory("Numeric")]
+    [TestCategory("MsTest Numeric")]
     public sealed class AssertThatMathTests
     {
         // ============================================================

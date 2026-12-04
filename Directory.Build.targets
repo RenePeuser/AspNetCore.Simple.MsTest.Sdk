@@ -1,0 +1,6 @@
+<Project>
+
+    <!-- Packs the Claude Code skills a project declares with <ClaudeSkill> into its NuGet package, see docu/claude-skills-in-nuget.md -->
+    <Import Project="$(MSBuildThisFileDirectory)build\ClaudeSkills\Pack.targets" />
+
+</Project>

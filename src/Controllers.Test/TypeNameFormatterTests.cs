@@ -14,7 +14,7 @@ namespace Controllers.Test
     /// MinimalApi.Test (PersonGetTests_Native).
     /// </summary>
     [TestClass]
-    [TestCategory("TypeNameFormatter")]
+    [TestCategory("MsTest TypeNameFormatter")]
     public sealed class TypeNameFormatterTests : ApiTestBase
     {
         [TestMethod]

@@ -59,17 +59,36 @@ jobs:
       - name: Build (Debug for tests)
         run: dotnet build --configuration Debug --no-restore
 
-      - name: Test (Debug)
-        run: dotnet test --configuration Debug --no-build
+      # MSTest projects run through `dotnet test`.
+      - name: Test MSTest (Debug)
+        run: |
+          for project in Core.Test/Core.Test.csproj \
+            src/MinimalApi.Test/MinimalApi.Test.csproj \
+            src/Controllers.Test/Controllers.Test.csproj \
+            src/AspNetCore.Simple.MsTest.Sdk.Analyzers.Test/AspNetCore.Simple.MsTest.Sdk.Analyzers.Test.csproj \
+            src/AspNetCore.Simple.MsTest.Sdk.CodeFixes.Test/AspNetCore.Simple.MsTest.Sdk.CodeFixes.Test.csproj; do
+            dotnet test "$project" --configuration Debug --no-build
+          done
 
-      # Package build: SDK project only.
-      - name: Build (Release for package)
-        run: dotnet build src/AspNetCore.Simple.MsTest.Sdk/AspNetCore.Simple.MsTest.Sdk.csproj --configuration Release --no-restore
+      # xUnit v3 test projects are Microsoft.Testing.Platform executables; `dotnet test` (VSTest mode) is refused on .NET 10,
+      # so the built test assemblies are started directly. A failing test makes the process exit non-zero.
+      - name: Test xUnit (Debug)
+        run: |
+          dotnet src/MinimalApi.XUnit.Test/bin/Debug/net10.0/MinimalApi.XUnit.Test.dll
+          dotnet src/Controllers.XUnit.Test/bin/Debug/net10.0/Controllers.XUnit.Test.dll
+
+      # Package build: the packable SDK projects only (MsTest and xUnit).
+      - name: Build (Release for packages)
+        run: |
+          dotnet build src/AspNetCore.Simple.MsTest.Sdk/AspNetCore.Simple.MsTest.Sdk.csproj --configuration Release --no-restore
+          dotnet build src/AspNetCore.Simple.XUnit.Sdk/AspNetCore.Simple.XUnit.Sdk.csproj --configuration Release --no-restore
 
       - name: Pack
-        run: dotnet pack src/AspNetCore.Simple.MsTest.Sdk/AspNetCore.Simple.MsTest.Sdk.csproj --configuration Release --no-build --output ./nupkgs
+        run: |
+          dotnet pack src/AspNetCore.Simple.MsTest.Sdk/AspNetCore.Simple.MsTest.Sdk.csproj --configuration Release --no-build --output ./nupkgs
+          dotnet pack src/AspNetCore.Simple.XUnit.Sdk/AspNetCore.Simple.XUnit.Sdk.csproj --configuration Release --no-build --output ./nupkgs
 
-      - name: Upload NuGet Package as Artifact
+      - name: Upload NuGet Packages as Artifact
         uses: actions/upload-artifact@v4
         with:
           name: nuget-package
@@ -79,7 +98,7 @@ jobs:
 
       - name: Build Summary
         run: |
-          echo "## 📦 Package Built Successfully" >> $GITHUB_STEP_SUMMARY
+          echo "## 📦 Packages Built Successfully" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Version:** ${{ steps.gitversion.outputs.nuGetVersionV2 }}" >> $GITHUB_STEP_SUMMARY
           echo "**Branch:** ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
@@ -109,7 +128,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Download NuGet Package
+      - name: Download NuGet Packages
         uses: actions/download-artifact@v4
         with:
           name: nuget-package
@@ -159,6 +178,7 @@ jobs:
               printf 'Published from branch: %s\n' "$GITHUB_REF_NAME"
               printf 'Reason: %s\n\n' "${RELEASE_REASON:-Manual release}"
               printf 'https://www.nuget.org/packages/AspNetCore.Simple.MsTest.Sdk/%s\n' "$VERSION"
+              printf 'https://www.nuget.org/packages/AspNetCore.Simple.XUnit.Sdk/%s\n' "$VERSION"
             } > "$RUNNER_TEMP/release-notes.md"
             gh release create "$tag" --verify-tag --title "Release $VERSION" \
               --notes-file "$RUNNER_TEMP/release-notes.md"
@@ -172,5 +192,6 @@ jobs:
           echo "**Branch:** ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
           echo "**Type:** ${{ needs.build-and-pack.outputs.prerelease != '' && 'Preview (Alpha)' || 'Stable Release' }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "### 📦 NuGet Package" >> $GITHUB_STEP_SUMMARY
+          echo "### 📦 NuGet Packages" >> $GITHUB_STEP_SUMMARY
           echo "https://www.nuget.org/packages/AspNetCore.Simple.MsTest.Sdk/${{ needs.build-and-pack.outputs.version }}" >> $GITHUB_STEP_SUMMARY
+          echo "https://www.nuget.org/packages/AspNetCore.Simple.XUnit.Sdk/${{ needs.build-and-pack.outputs.version }}" >> $GITHUB_STEP_SUMMARY

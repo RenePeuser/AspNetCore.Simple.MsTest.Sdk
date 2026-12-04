@@ -6,7 +6,7 @@ namespace Core.Test.DateTimeAssertions
     /// Tests for Assert.That DateTime assertions: IsAfter, IsBefore, IsInRange, IsCloseTo
     /// </summary>
     [TestClass]
-    [TestCategory("DateTime")]
+    [TestCategory("MsTest DateTime")]
     public sealed class AssertThatDateTimeTests
     {
         // ============================================================

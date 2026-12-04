@@ -1,0 +1,64 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
+using Xunit.Sdk;
+
+namespace AspNetCore.Simple.XUnit.Sdk
+{
+    /// <summary>
+    /// NULL CHECK assertions for nullable value types.
+    ///
+    /// The overloads in Assert.That.Null.cs are constrained to 'where T : class', so an int?,
+    /// a DateTime? or any nullable struct would not bind. These carry the same output, so a test
+    /// does not have to fall back to a classic assert just because the value happens to be a struct.
+    /// </summary>
+    public sealed partial class AssertThat
+    {
+        /// <summary>
+        /// Asserts that the nullable value type has no value.
+        /// </summary>
+        /// <typeparam name="T">The underlying value type</typeparam>
+        /// <param name="value">The value to check</param>
+        /// <param name="because">Why this value should be null (context)</param>
+        /// <param name="fix">How to fix if assertion fails (guidance)</param>
+        /// <param name="valueName">Auto-captured variable name</param>
+        /// <param name="callerFilePath">Auto-captured file path</param>
+        /// <param name="callerMemberName">Auto-captured method name</param>
+        /// <param name="callerLineNumber">Auto-captured line number</param>
+        /// <exception cref="XunitException">Thrown when value has a value</exception>
+        public void IsNull<T>(T? value,
+                                     string because,
+                                     string fix,
+                                     [CallerArgumentExpression(nameof(value))]
+                                     string valueName = "",
+                                     [CallerFilePath] string callerFilePath = "",
+                                     [CallerMemberName] string callerMemberName = "",
+                                     [CallerLineNumber] int callerLineNumber = 0) where T : struct
+        {
+            TestAssertions.Instance.IsNull(value, because, fix, valueName, callerFilePath, callerMemberName, callerLineNumber, _callingAssembly);
+        }
+
+        /// <summary>
+        /// Asserts that the nullable value type has a value.
+        /// </summary>
+        /// <typeparam name="T">The underlying value type</typeparam>
+        /// <param name="value">The value to check</param>
+        /// <param name="because">Why this value should have a value (context)</param>
+        /// <param name="fix">How to fix if assertion fails (guidance)</param>
+        /// <param name="valueName">Auto-captured variable name</param>
+        /// <param name="callerFilePath">Auto-captured file path</param>
+        /// <param name="callerMemberName">Auto-captured method name</param>
+        /// <param name="callerLineNumber">Auto-captured line number</param>
+        /// <exception cref="XunitException">Thrown when value has no value</exception>
+        public void IsNotNull<T>([NotNull] T? value,
+                                        string because,
+                                        string fix,
+                                        [CallerArgumentExpression(nameof(value))]
+                                        string valueName = "",
+                                        [CallerFilePath] string callerFilePath = "",
+                                        [CallerMemberName] string callerMemberName = "",
+                                        [CallerLineNumber] int callerLineNumber = 0) where T : struct
+        {
+            TestAssertions.Instance.IsNotNull(value, because, fix, valueName, callerFilePath, callerMemberName, callerLineNumber, _callingAssembly);
+        }
+    }
+}

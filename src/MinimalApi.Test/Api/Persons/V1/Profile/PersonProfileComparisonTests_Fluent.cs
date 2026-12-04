@@ -27,8 +27,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
     public sealed class PersonProfileComparisonTests : ApiTestBase
     {
         private const string ProfileUrl = "api/v1/persons/1/profile";
@@ -67,7 +67,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         // ============================================================
 
         [TestMethod]
-        [TestCategory("IgnoreProperty")]
+        [TestCategory("MsTest IgnoreProperty")]
         public Task IgnoreProperty_Should_Ignore_Root_Property()
         {
             return Compare(Expected() with { Name = "Wrong" })
@@ -76,7 +76,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreProperty")]
+        [TestCategory("MsTest IgnoreProperty")]
         public async Task IgnoreProperty_On_Root_Should_Not_Ignore_Same_Name_In_Nested_Object()
         {
             var expected = Expected() with { Address = Expected().Address with { Name = "Wrong" } };
@@ -89,7 +89,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreProperty")]
+        [TestCategory("MsTest IgnoreProperty")]
         public Task IgnoreProperty_Should_Ignore_Nested_Property()
         {
             return Compare(Expected() with { Address = Expected().Address with { Name = "Wrong" } })
@@ -98,7 +98,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreProperty")]
+        [TestCategory("MsTest IgnoreProperty")]
         public async Task IgnoreProperty_On_Nested_Should_Not_Ignore_Root_Property()
         {
             await Assert.That.ThrowsExactlyAsync<AssertFailedException>(() => Compare(Expected() with { Name = "Wrong" })
@@ -109,7 +109,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreProperty")]
+        [TestCategory("MsTest IgnoreProperty")]
         public Task IgnoreProperty_With_Select_Should_Ignore_Property_In_Every_Element()
         {
             var expected = Expected() with
@@ -124,7 +124,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreProperty")]
+        [TestCategory("MsTest IgnoreProperty")]
         public async Task IgnoreProperty_With_Select_Should_Not_Ignore_Other_Element_Properties()
         {
             var expected = WithContact(Expected(), 0, new ProfileContact("Work", "wrong@example.com"));
@@ -137,7 +137,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreProperty")]
+        [TestCategory("MsTest IgnoreProperty")]
         public Task IgnoreProperty_With_Index_Should_Ignore_That_Element_Only()
         {
             return Compare(WithContact(Expected(), 1, new ProfileContact("Private", "wrong@example.com")))
@@ -146,7 +146,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreProperty")]
+        [TestCategory("MsTest IgnoreProperty")]
         public async Task IgnoreProperty_With_Index_Should_Not_Ignore_Other_Elements()
         {
             var expected = WithContact(Expected(), 0, new ProfileContact("Work", "wrong@example.com"));
@@ -159,7 +159,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreProperty")]
+        [TestCategory("MsTest IgnoreProperty")]
         public Task IgnoreProperty_Should_Honor_JsonPropertyName()
         {
             // ZipCode travels as "zip_code". Matching by the C# name would never hit and the test would fail.
@@ -169,7 +169,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreProperty")]
+        [TestCategory("MsTest IgnoreProperty")]
         public Task IgnoreProperty_On_Object_Should_Ignore_Its_Whole_Subtree()
         {
             return Compare(Expected() with { Address = new ProfileAddress("Wrong", "Wrong Street", "00000") })
@@ -178,7 +178,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreProperty")]
+        [TestCategory("MsTest IgnoreProperty")]
         public void IgnoreProperty_Should_Reject_Unsupported_Selector()
         {
             Assert.That.ThrowsExactly<ArgumentException>(() => Compare(Expected()).IgnoreProperty(p => p.Name.ToUpperInvariant()),
@@ -191,7 +191,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         // ============================================================
 
         [TestMethod]
-        [TestCategory("IgnorePaths")]
+        [TestCategory("MsTest IgnorePaths")]
         public Task IgnorePaths_Should_Ignore_Listed_Paths()
         {
             var expected = WithContact(Expected() with { Name = "Wrong" }, 0, new ProfileContact("Work", "wrong@example.com"));
@@ -202,7 +202,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnorePaths")]
+        [TestCategory("MsTest IgnorePaths")]
         public Task IgnorePaths_Should_Accept_The_Path_As_Shown_In_The_Differences_Table()
         {
             // The failure table prints the envelope path; copying it from there has to work as well.
@@ -212,7 +212,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnorePaths")]
+        [TestCategory("MsTest IgnorePaths")]
         public async Task IgnorePaths_Should_Not_Ignore_Unlisted_Paths()
         {
             var expected = WithContact(Expected(), 0, new ProfileContact("Wrong", "goku@capsule.corp"));
@@ -225,7 +225,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnorePaths")]
+        [TestCategory("MsTest IgnorePaths")]
         public async Task IgnorePaths_Should_Not_Treat_Prefix_Of_A_Name_As_Match()
         {
             // "addr" is a string prefix of "address" but not the same property.
@@ -237,7 +237,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnorePaths")]
+        [TestCategory("MsTest IgnorePaths")]
         public void IgnorePaths_Should_Reject_Empty_Path()
         {
             Assert.That.ThrowsExactly<ArgumentException>(() => Compare(Expected()).IgnorePaths(" "),
@@ -250,7 +250,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         // ============================================================
 
         [TestMethod]
-        [TestCategory("IgnoreDifferencesWhere")]
+        [TestCategory("MsTest IgnoreDifferencesWhere")]
         public Task IgnoreDifferencesWhere_Should_Ignore_Matching_Differences()
         {
             return Compare(Expected() with { Name = "Wrong" })
@@ -259,7 +259,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreDifferencesWhere")]
+        [TestCategory("MsTest IgnoreDifferencesWhere")]
         public async Task IgnoreDifferencesWhere_Should_Not_Ignore_Non_Matching_Differences()
         {
             // The old IgnoreDifferences(diffs => diffs.Where(d => d.MemberPath == "content.value.name")) KEPT only the name
@@ -273,7 +273,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreDifferencesWhere")]
+        [TestCategory("MsTest IgnoreDifferencesWhere")]
         public Task IgnoreDifferencesWhere_Calls_Should_Combine()
         {
             var expected = Expected() with
@@ -289,7 +289,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("IgnoreDifferencesWhere")]
+        [TestCategory("MsTest IgnoreDifferencesWhere")]
         public async Task IgnoreDifferencesWhere_Second_Call_Should_Not_Replace_First()
         {
             var expected = Expected() with
@@ -312,7 +312,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         // ============================================================
 
         [TestMethod]
-        [TestCategory("FilterDifferences")]
+        [TestCategory("MsTest FilterDifferences")]
         public Task FilterDifferences_Should_Drop_What_The_Filter_Removes()
         {
             return Compare(Expected() with { Address = Expected().Address with { Street = "Wrong" } })
@@ -321,7 +321,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Profile
         }
 
         [TestMethod]
-        [TestCategory("FilterDifferences")]
+        [TestCategory("MsTest FilterDifferences")]
         public async Task FilterDifferences_Should_Keep_What_The_Filter_Returns()
         {
             await Assert.That.ThrowsExactlyAsync<AssertFailedException>(() => Compare(Expected() with { Name = "Wrong" })

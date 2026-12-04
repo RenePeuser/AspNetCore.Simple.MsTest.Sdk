@@ -1,0 +1,64 @@
+using System;
+using System.Runtime.CompilerServices;
+using Xunit.Sdk;
+
+namespace AspNetCore.Simple.XUnit.Sdk
+{
+    /// <summary>
+    /// EXCEPTION assertions - Throws (Synchronous)
+    /// </summary>
+    public sealed partial class AssertThat
+    {
+        /// <summary>
+        /// Asserts that the action throws an exception of the specified type.
+        /// </summary>
+        /// <typeparam name="TException">The expected exception type</typeparam>
+        /// <param name="action">The action to execute</param>
+        /// <param name="because">Why this exception should be thrown (context)</param>
+        /// <param name="fix">How to fix if assertion fails (guidance)</param>
+        /// <param name="actionName">Auto-captured action expression</param>
+        /// <param name="callerFilePath">Auto-captured file path</param>
+        /// <param name="callerMemberName">Auto-captured method name</param>
+        /// <param name="callerLineNumber">Auto-captured line number</param>
+        /// <exception cref="XunitException">Thrown when action does not throw expected exception</exception>
+        /// <returns>The caught exception of type TException for further processing</returns>
+        public TException Throws<TException>(Action action,
+                                                    string because,
+                                                    string fix,
+                                                    [CallerArgumentExpression(nameof(action))]
+                                                    string actionName = "",
+                                                    [CallerFilePath] string callerFilePath = "",
+                                                    [CallerMemberName] string callerMemberName = "",
+                                                    [CallerLineNumber] int callerLineNumber = 0) where TException : Exception
+        {
+            return TestAssertions.Instance.Throws<TException>(action, because, fix, actionName, callerFilePath, callerMemberName, callerLineNumber, _callingAssembly);
+        }
+
+        /// <summary>
+        /// Asserts that the action throws an exception of the specified type with a specific message.
+        /// </summary>
+        /// <typeparam name="TException">The expected exception type</typeparam>
+        /// <param name="action">The action to execute</param>
+        /// <param name="expectedMessage">The expected exception message</param>
+        /// <param name="because">Why this exception should be thrown (context)</param>
+        /// <param name="fix">How to fix if assertion fails (guidance)</param>
+        /// <param name="actionName">Auto-captured action expression</param>
+        /// <param name="callerFilePath">Auto-captured file path</param>
+        /// <param name="callerMemberName">Auto-captured method name</param>
+        /// <param name="callerLineNumber">Auto-captured line number</param>
+        /// <exception cref="XunitException">Thrown when action does not throw expected exception or message does not match</exception>
+        /// <returns>The caught exception of type TException for further processing</returns>
+        public TException ThrowsWithMessage<TException>(Action action,
+                                                               string expectedMessage,
+                                                               string because,
+                                                               string fix,
+                                                               [CallerArgumentExpression(nameof(action))]
+                                                               string actionName = "",
+                                                               [CallerFilePath] string callerFilePath = "",
+                                                               [CallerMemberName] string callerMemberName = "",
+                                                               [CallerLineNumber] int callerLineNumber = 0) where TException : Exception
+        {
+            return TestAssertions.Instance.ThrowsWithMessage<TException>(action, expectedMessage, because, fix, actionName, callerFilePath, callerMemberName, callerLineNumber, _callingAssembly);
+        }
+    }
+}

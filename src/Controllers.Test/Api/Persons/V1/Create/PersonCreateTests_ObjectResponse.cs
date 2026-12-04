@@ -1,6 +1,5 @@
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Controllers.Api.Persons;
 using Controllers.Test.Api.Persons.V1.Shared;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -12,12 +11,12 @@ namespace Controllers.Test.Api.Persons.V1.Create
     /// Uses the new AssertPostAsync overloads that accept TResult expectedResponse instead of JSON strings.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
+    [TestCategory("MsTest Controller")]
     public partial class PersonCreateTestsObjectResponse : ApiTestBase
     {
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest POST")]
         public Task ObjectResponse_Should_Create_Person()
         {
             var personToCreate = TestHelpers.CreateValidPerson();
@@ -32,8 +31,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest POST")]
         public Task ObjectResponse_Should_Create_Person_With_Status_Code()
         {
             var personToCreate = TestHelpers.CreateValidPerson();
@@ -51,8 +50,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest POST")]
         public Task ObjectResponse_Should_Create_Person_Ignore_Id()
         {
             var personToCreate = TestHelpers.CreateValidPerson();

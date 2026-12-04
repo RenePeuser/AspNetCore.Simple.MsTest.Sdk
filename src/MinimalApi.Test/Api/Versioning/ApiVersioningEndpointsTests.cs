@@ -11,8 +11,8 @@ namespace MinimalApi.Test.Api.Versioning
     ///     endpoint is mapped to, not by the versions the whole version set declares ("1, 2").
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Api Versioning")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Api Versioning")]
     public class ApiVersioningEndpointsTests : ApiTestBase
     {
         [TestMethod]
