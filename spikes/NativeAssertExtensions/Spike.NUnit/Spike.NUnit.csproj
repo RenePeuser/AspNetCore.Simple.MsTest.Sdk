@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <LangVersion>14.0</LangVersion>
+        <IsTestProject>true</IsTestProject>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+        <PackageReference Include="NUnit" Version="5.0.0" />
+        <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+    </ItemGroup>
+    <!-- Attempt A (Assert.That on NUnit) does not compile; opt in to reproduce the error. -->
+    <ItemGroup Condition="'$(SpikeNUnitThat)' != 'true'">
+        <Compile Remove="AttemptA_That.cs" />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\SpikeAssertions\SpikeAssertions.csproj" />
+    </ItemGroup>
+</Project>
