@@ -13,7 +13,7 @@ namespace Core.Test.JsonDiffing
     /// - Property differences should trigger schema mismatch
     /// </summary>
     [TestClass]
-    [TestCategory("SchemaMismatch")]
+    [TestCategory("MsTest SchemaMismatch")]
     public sealed class SchemaMismatchDetectionTests
     {
         /// <summary>

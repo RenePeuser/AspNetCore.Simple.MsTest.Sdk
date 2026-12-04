@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MinimalApi.Api.Persons.V1;
 
@@ -11,12 +10,12 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
     /// Uses the new AssertPutAsync/AssertPatchAsync overloads that accept TResult expectedResponse instead of JSON strings.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public partial class PersonUpdateTestsObjectResponse : ApiTestBase
     {
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest PUT")]
         public Task ObjectResponse_Should_Update_Person_With_Put()
         {
             var personToUpdate = new Person(Id: 1,
@@ -35,8 +34,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest PUT")]
         public Task ObjectResponse_Should_Update_Person_With_Status_Code()
         {
             var personToUpdate = new Person(Id: 2,

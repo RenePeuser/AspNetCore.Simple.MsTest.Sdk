@@ -1,14 +1,13 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Controllers.Test.Api.Errors
 {
     [TestClass]
-    [TestCategory("Controller")]
+    [TestCategory("MsTest Controller")]
     public class ErrorsQueryController : ApiTestBase
     {
         [TestMethod]

@@ -22,8 +22,8 @@ namespace MinimalApi.Test.Classic
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Unauthorized")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Unauthorized")]
     public sealed class AsUnauthorizedTests : ApiTestBase
     {
         private const string RequiresTokenUrl = "api/v1/persons/requires-token";

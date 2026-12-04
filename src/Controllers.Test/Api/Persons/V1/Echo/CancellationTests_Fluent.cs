@@ -15,9 +15,9 @@ namespace Controllers.Test.Api.Persons.V1.Echo
     /// <see cref="OperationCanceledException"/>, not as an assertion failure about an API that did nothing wrong.
     /// </summary>
     [TestClass]
-    [TestCategory("Controllers")]
-    [TestCategory("Fluent")]
-    [TestCategory("Cancellation")]
+    [TestCategory("MsTest Controllers")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest Cancellation")]
     public sealed class CancellationTests : ApiTestBase
     {
         private const string PersonUrl = "api/v1/persons/2";

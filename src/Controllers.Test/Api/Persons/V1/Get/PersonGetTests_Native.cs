@@ -12,7 +12,7 @@ namespace Controllers.Test.Api.Persons.V1.Get
     /// Uses the classic AssertGetAsync extension methods.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
+    [TestCategory("MsTest Controller")]
     public partial class PersonGetTests : ApiTestBase
     {
         // ============================================================
@@ -20,8 +20,8 @@ namespace Controllers.Test.Api.Persons.V1.Get
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest GET")]
         public Task Native_Should_Get_All_Persons()
         {
             return Client.AssertGetAsync<IEnumerable<Person>>("api/v1/persons",
@@ -29,8 +29,8 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest GET")]
         public Task Native_Should_Get_All_Persons_With_Filtering()
         {
             return Client.AssertGetAsync<IEnumerable<Person>>("api/v1/persons",
@@ -39,8 +39,8 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest GET")]
         public Task Native_Should_Get_All_Persons_Ignore_Id()
         {
             return Client.AssertGetAsync<IEnumerable<Person>>("api/v1/persons",
@@ -49,8 +49,8 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest GET")]
         public Task Native_Should_Get_All_Persons_With_Status_Code()
         {
             return Client.AssertGetAsync<IEnumerable<Person>>("api/v1/persons",
@@ -59,8 +59,8 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest GET")]
         public Task Native_Should_Get_Persons_By_Query_Parameter()
         {
             return Client.AssertGetAsync<IEnumerable<Person>>("api/v1/persons?name=Son",
@@ -68,8 +68,8 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest GET")]
         public Task Native_Should_Get_All_Persons_With_Inline_Json()
         {
             return Client.AssertGetAsync<IEnumerable<Person>>("api/v1/persons",
@@ -78,8 +78,8 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest GET")]
         [DataRow("{dsdmsd")]
         [DataRow("[invalid")]
         [DataRow("{incomplete")]

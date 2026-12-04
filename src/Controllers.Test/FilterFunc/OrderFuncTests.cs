@@ -24,8 +24,8 @@ namespace Controllers.Test.FilterFunc
     /// without one the raw body must still be what is compared.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
-    [TestCategory("FilterFunc")]
+    [TestCategory("MsTest Controller")]
+    [TestCategory("MsTest FilterFunc")]
     public sealed class OrderFuncTests : ApiTestBase
     {
         private const string NormalizedName = "<normalized>";
@@ -57,7 +57,7 @@ namespace Controllers.Test.FilterFunc
         }
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public Task AFilterFuncMustNormalizeTheCurrentSideAsWell()
         {
             return Client.AssertGetAsync<Person>(PersonUrl,
@@ -66,7 +66,7 @@ namespace Controllers.Test.FilterFunc
         }
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public Task WithoutAFilterFuncTheRawResponseBodyMustStillBeCompared()
         {
             return Assert.That.ThrowsExactlyAsync<AssertFailedException>(() => Client.AssertGetAsync<Person>(PersonUrl, Snapshot),
@@ -96,7 +96,7 @@ namespace Controllers.Test.FilterFunc
         /// past them.
         /// </summary>
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public Task WithoutAFilterFuncAFieldTheResponseTypeDoesNotModelMustStillShowUpInTheDiff()
         {
             return Assert.That.ThrowsExactlyAsync<AssertFailedException>(() => Client.AssertGetAsync<PersonWithoutEmails>(LeanPersonUrl, UnmodelledSnapshot),

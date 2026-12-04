@@ -6,7 +6,7 @@ namespace Core.Test.ExceptionAssertions
     /// Tests for Assert.That.DoesNotThrow and Assert.That.DoesNotThrowAsync
     /// </summary>
     [TestClass]
-    [TestCategory("Exception")]
+    [TestCategory("MsTest Exception")]
     public sealed class AssertThatDoesNotThrowTests
     {
         // ============================================================

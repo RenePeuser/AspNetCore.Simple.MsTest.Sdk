@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MinimalApi.Api.Persons.V1;
 using MinimalApi.Test.Api.Persons.V1.Shared;
@@ -11,7 +10,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
     /// Uses the classic AssertPutAsync and AssertPatchAsync extension methods.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public partial class PersonUpdateTests : ApiTestBase
     {
         // ============================================================
@@ -19,8 +18,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("PATCH")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest PATCH")]
         public Task Native_Should_Patch_Person()
         {
             return Client.AssertPatchAsync<Person>("api/v1/persons",
@@ -29,8 +28,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("PATCH")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest PATCH")]
         public Task Native_Should_Patch_Person_With_Status_Code()
         {
             return Client.AssertPatchAsync<Person>("api/v1/persons",
@@ -44,8 +43,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest PUT")]
         public Task Native_Should_Put_Person()
         {
             return Client.AssertPutAsync<Person>("api/v1/persons",
@@ -54,8 +53,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest PUT")]
         public Task Native_Should_Put_Person_With_Status_Code()
         {
             return Client.AssertPutAsync<Person>("api/v1/persons",
@@ -65,8 +64,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest PUT")]
         public Task Native_Should_Put_Person_With_Inline_Json()
         {
             return Client.AssertPutAsync<Person?>("api/v1/persons",
@@ -77,8 +76,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("Native")]
-        [TestCategory("PATCH")]
+        [TestCategory("MsTest Native")]
+        [TestCategory("MsTest PATCH")]
         public Task Native_Should_Patch_Person_Ignore_Id()
         {
             return Client.AssertPatchAsync<Person>("api/v1/persons",

@@ -19,9 +19,9 @@ namespace MinimalApi.Test.FluentBuilders
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("Builder")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest Builder")]
     public sealed class FluentRequestStageTests : ApiTestBase
     {
         private const string EchoRequestUrl = "api/v1/persons/echo-request";

@@ -27,7 +27,7 @@ namespace Core.Test.Core
     /// (Core.Test runs MethodLevel parallelization).
     /// </summary>
     [TestClass]
-    [TestCategory("DifferenceFilter")]
+    [TestCategory("MsTest DifferenceFilter")]
     public sealed class AssertThatDifferenceFilteringTests
     {
         // The endpoint-free subject: two persons differing only in the fields a test chooses.
@@ -263,7 +263,7 @@ namespace Core.Test.Core
         private const string BaselineText = "\"alpha\nbeta\ngamma\"";
 
         [TestMethod]
-        [TestCategory("StringComparison")]
+        [TestCategory("MsTest StringComparison")]
         public void StringPath_NoFilter_WhenLineDiffers_ShouldFail()
         {
             // Line 2 differs and nothing drops it → fail.
@@ -274,7 +274,7 @@ namespace Core.Test.Core
         }
 
         [TestMethod]
-        [TestCategory("StringComparison")]
+        [TestCategory("MsTest StringComparison")]
         public void StringPath_PerAssertFilter_DropsSpecificLine_ShouldPass()
         {
             // Only line 2 differs; a filter that drops "Line 2" makes the assert pass.
@@ -287,7 +287,7 @@ namespace Core.Test.Core
         }
 
         [TestMethod]
-        [TestCategory("StringComparison")]
+        [TestCategory("MsTest StringComparison")]
         public void StringPath_PerAssertFilter_ShouldNotHideUnrelatedLine()
         {
             // Lines 2 and 3 differ; the filter only drops line 2, so line 3 still fails.
@@ -301,7 +301,7 @@ namespace Core.Test.Core
         }
 
         [TestMethod]
-        [TestCategory("StringComparison")]
+        [TestCategory("MsTest StringComparison")]
         public void StringPath_PerAssertFunc_DropsLine_ShouldPass()
         {
             // The list-transform func drops the differing line 2.

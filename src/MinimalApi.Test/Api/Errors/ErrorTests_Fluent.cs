@@ -12,9 +12,9 @@ namespace MinimalApi.Test.Api.Errors
     /// and OPTIONS.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("Errors")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest Errors")]
     public sealed class ErrorTestsFluent : ApiTestBase
     {
         // ============================================================
@@ -22,7 +22,7 @@ namespace MinimalApi.Test.Api.Errors
         // ============================================================
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task Fluent_Should_Compare_Anonymous_Expected_Object()
         {
             var expectedError = new
@@ -45,7 +45,7 @@ namespace MinimalApi.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task Fluent_Should_Fail_When_Anonymous_Expected_Object_Differs()
         {
             var expectedError = new
@@ -69,7 +69,7 @@ namespace MinimalApi.Test.Api.Errors
         // ============================================================
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task Fluent_Should_Fail_Endpoint_Validation_For_Mismatching_Type()
         {
             // The endpoint declares Produces<Person>(200); <object> is a mismatch. This is the baseline
@@ -85,7 +85,7 @@ namespace MinimalApi.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public Task Fluent_Should_Skip_Endpoint_Validation()
         {
             return Client.AssertGet("api/v1/persons/1")
@@ -95,7 +95,7 @@ namespace MinimalApi.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public Task Fluent_Should_Skip_Endpoint_Validation_After_Expected_Response()
         {
             // The skip covers the response type, so it may also come last - after the comparison config.
@@ -108,7 +108,7 @@ namespace MinimalApi.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task Fluent_Skip_On_A_Stored_Response_Stage_Does_Not_Leak_Into_A_Sibling()
         {
             var baseResponse = Client.AssertGet("api/v1/persons/1")
@@ -129,7 +129,7 @@ namespace MinimalApi.Test.Api.Errors
         // ============================================================
 
         [TestMethod]
-        [TestCategory("OPTIONS")]
+        [TestCategory("MsTest OPTIONS")]
         public async Task Fluent_Options_Should_Fail_When_Endpoint_Does_Not_Answer_NoContent()
         {
             // The sample api maps no OPTIONS handler, so the call cannot answer 204. A failing assert is

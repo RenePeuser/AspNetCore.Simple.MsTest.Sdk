@@ -11,8 +11,8 @@ namespace MinimalApi.Test.Api.Versioning
     ///     where it reads the version from instead of guessing; no test setting is involved.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Api Versioning")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Api Versioning")]
     public class ApiVersionReaderDetectionTests : ApiTestBase
     {
         private const string NumberUrl = "api/versioning-header/number";

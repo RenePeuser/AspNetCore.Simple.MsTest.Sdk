@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Controllers.Api.Persons;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -12,13 +11,13 @@ namespace Controllers.Test.Api.Errors
     /// Uses the new AssertXAsErrorAsync overloads that accept TResult expectedResponse instead of JSON strings.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
-    [TestCategory("Errors")]
+    [TestCategory("MsTest Controller")]
+    [TestCategory("MsTest Errors")]
     public partial class ErrorTestsObjectResponse : ApiTestBase
     {
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
         public Task ObjectResponse_Should_Handle_NotFound_Error_On_Get()
         {
             var expectedError = new
@@ -36,8 +35,8 @@ namespace Controllers.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest POST")]
         public Task ObjectResponse_Should_Handle_BadRequest_Error_On_Post()
         {
             var invalidPerson = new { Name = "" };
@@ -56,8 +55,8 @@ namespace Controllers.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest PUT")]
         public Task ObjectResponse_Should_Handle_NotFound_Error_On_Put()
         {
             var personToUpdate = new
@@ -80,8 +79,8 @@ namespace Controllers.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("DELETE")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest DELETE")]
         public Task ObjectResponse_Should_Handle_NotFound_Error_On_Delete()
         {
             var expectedError = new
@@ -97,8 +96,8 @@ namespace Controllers.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest QUERY")]
         public Task ObjectResponse_Should_Handle_BadRequest_Error_On_Query()
         {
             // Note: Invalid fields are ignored by model binding, so we test that it returns success

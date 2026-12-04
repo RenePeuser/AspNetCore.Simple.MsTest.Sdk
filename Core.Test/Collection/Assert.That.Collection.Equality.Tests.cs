@@ -6,7 +6,7 @@ namespace Core.Test.Collection
     /// Tests for Assert.That.AreEqual and Assert.That.AreEquivalent (collection equality/equivalence)
     /// </summary>
     [TestClass]
-    [TestCategory("Collection")]
+    [TestCategory("MsTest Collection")]
     public sealed class AssertThatCollectionEqualityTests
     {
         // ============================================================

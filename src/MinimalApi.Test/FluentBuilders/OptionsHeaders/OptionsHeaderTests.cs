@@ -22,9 +22,9 @@ namespace MinimalApi.Test.FluentBuilders.OptionsHeaders
     /// <para>Every positive case is paired with a test that MUST fail.</para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("OPTIONS")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest OPTIONS")]
     public sealed class OptionsHeaderTests : ApiTestBase
     {
         private const string OptionsUrl = "api/v1/persons/echo-request";

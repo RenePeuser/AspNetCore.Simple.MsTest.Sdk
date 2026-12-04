@@ -11,9 +11,9 @@ namespace Controllers.Test.Api.Errors
     /// and OPTIONS.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
-    [TestCategory("Fluent")]
-    [TestCategory("Errors")]
+    [TestCategory("MsTest Controller")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest Errors")]
     public sealed class ErrorTestsFluent : ApiTestBase
     {
         // ============================================================
@@ -21,7 +21,7 @@ namespace Controllers.Test.Api.Errors
         // ============================================================
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task Fluent_Should_Compare_Anonymous_Expected_Object()
         {
             var expectedError = new
@@ -44,7 +44,7 @@ namespace Controllers.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task Fluent_Should_Fail_When_Anonymous_Expected_Object_Differs()
         {
             var expectedError = new

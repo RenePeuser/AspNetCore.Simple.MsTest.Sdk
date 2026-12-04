@@ -19,7 +19,7 @@ namespace Controllers.Test.Api.Persons.V1.Get
     /// <c>IgnoreIdDifferences</c> in <see cref="ApiTestBase"/>, so <c>id</c> differences are already ignored.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
+    [TestCategory("MsTest Controller")]
     public partial class PersonGetTestsDifferenceFilter : ApiTestBase
     {
         private const string PersonUrl = "api/v1/persons/1";
@@ -36,9 +36,9 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_Should_Ignore_Filtered_Difference()
         {
             var expectedPerson = ExpectedPerson(age: 42);
@@ -50,9 +50,9 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest DifferenceFilter")]
         public async Task PerAssertFilter_Should_Not_Hide_Unrelated_Difference()
         {
             var expectedPerson = ExpectedPerson(name: "WrongName");
@@ -67,9 +67,9 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_That_Ignores_Everything_Should_Pass()
         {
             var expectedPerson = new Person(Id: 123,
@@ -85,9 +85,9 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task DifferenceFilterOnly_Twin_Should_Ignore_Filtered_Difference()
         {
             // Exercises the differenceFilter-only twin (no differenceFunc).

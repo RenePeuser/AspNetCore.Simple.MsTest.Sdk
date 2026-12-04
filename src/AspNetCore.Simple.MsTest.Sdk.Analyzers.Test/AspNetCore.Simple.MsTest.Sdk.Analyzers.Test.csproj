@@ -28,4 +28,12 @@
         <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting"/>
     </ItemGroup>
 
+    <!-- Every test of this project carries the category of its target framework, so one filter runs them all:
+         run dotnet test with the filter TestCategory=MsTest -->
+    <ItemGroup>
+        <AssemblyAttribute Include="Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute">
+            <_Parameter1>MsTest</_Parameter1>
+        </AssemblyAttribute>
+    </ItemGroup>
+
 </Project>

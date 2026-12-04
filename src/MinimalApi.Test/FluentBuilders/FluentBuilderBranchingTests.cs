@@ -25,9 +25,9 @@ namespace MinimalApi.Test.FluentBuilders
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("Builder")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest Builder")]
     public sealed class FluentBuilderBranchingTests : ApiTestBase
     {
         private const string EchoHeaderUrl = "api/v1/persons/echo-header";

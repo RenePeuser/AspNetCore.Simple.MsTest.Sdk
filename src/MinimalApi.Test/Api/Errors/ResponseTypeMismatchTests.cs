@@ -12,8 +12,8 @@ namespace MinimalApi.Test.Api.Errors
     /// when ResponseType was null and only ResponseTypesByStatusCode was populated.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Response Type Mismatch")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Response Type Mismatch")]
     public class ResponseTypeMismatchTests : ApiTestBase
     {
         /// <summary>

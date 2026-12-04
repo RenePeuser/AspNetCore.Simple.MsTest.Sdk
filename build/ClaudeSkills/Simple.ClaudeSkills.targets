@@ -1,0 +1,95 @@
+<Project>
+
+    <!--
+        Claude Code skills of the AspNetCore.Simple.* test sdk packages. Packed into every package that ships skills, as
+        build/<PackageId>.targets and buildTransitive/<PackageId>.targets, and imported by NuGet into the consumer project.
+
+        On build it copies the package's skills (claude-skills/** next to this file) to <ClaudeSkillsRoot>/.claude/skills/,
+        where Claude Code finds them. Each package adds one item; the target below is the same in every package, so it can be
+        defined several times without one package hiding the skills of another.
+
+        Consumer settings (e.g. in Directory.Build.props):
+            ClaudeSkillsRoot   folder that holds .claude/ – usually the repository root:
+                                   <ClaudeSkillsRoot>$(MSBuildThisFileDirectory)</ClaudeSkillsRoot>
+                               not set: the solution folder when a solution is built, otherwise nothing is copied
+            ClaudeSkillsDir    full target folder, overrides ClaudeSkillsRoot (default <ClaudeSkillsRoot>.claude/skills/)
+            CopyClaudeSkills   false switches the copy off
+
+        Files a newer package version no longer contains are deleted on the next build (manifest in obj/).
+        Docs: https://github.com/RenePeuser/AspNetCore.Simple.MsTest.Sdk/blob/master/docu/claude-skills-in-nuget.md
+    -->
+
+    <ItemGroup>
+        <SimpleSdkClaudeSkillPackage Include="$(MSBuildThisFileName)"
+                                   SkillsDirectory="$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', 'claude-skills'))" />
+    </ItemGroup>
+
+    <Target Name="CopySimpleSdkClaudeSkills"
+            BeforeTargets="Build"
+            Condition="'$(CopyClaudeSkills)' != 'false' and '$(DesignTimeBuild)' != 'true' and '@(SimpleSdkClaudeSkillPackage)' != ''">
+
+        <PropertyGroup>
+            <_SimpleSdkClaudeSkillsRoot>$(ClaudeSkillsRoot)</_SimpleSdkClaudeSkillsRoot>
+            <_SimpleSdkClaudeSkillsRoot Condition="'$(_SimpleSdkClaudeSkillsRoot)' == '' and '$(SolutionDir)' != '' and '$(SolutionDir)' != '*Undefined*'">$(SolutionDir)</_SimpleSdkClaudeSkillsRoot>
+            <_SimpleSdkClaudeSkillsDir>$(ClaudeSkillsDir)</_SimpleSdkClaudeSkillsDir>
+            <_SimpleSdkClaudeSkillsDir Condition="'$(_SimpleSdkClaudeSkillsDir)' == '' and '$(_SimpleSdkClaudeSkillsRoot)' != ''">$([MSBuild]::NormalizeDirectory('$(_SimpleSdkClaudeSkillsRoot)', '.claude', 'skills'))</_SimpleSdkClaudeSkillsDir>
+            <_SimpleSdkClaudeSkillsDir Condition="'$(_SimpleSdkClaudeSkillsDir)' != ''">$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(_SimpleSdkClaudeSkillsDir)'))</_SimpleSdkClaudeSkillsDir>
+            <_SimpleSdkClaudeSkillsManifestDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'claude-skills'))</_SimpleSdkClaudeSkillsManifestDir>
+        </PropertyGroup>
+
+        <Message Condition="'$(_SimpleSdkClaudeSkillsDir)' == ''"
+                 Importance="normal"
+                 Text="Claude skills of @(SimpleSdkClaudeSkillPackage, ', ') not copied: set ClaudeSkillsRoot (e.g. in Directory.Build.props) or build the solution. Switch off with CopyClaudeSkills=false." />
+
+        <ItemGroup Condition="'$(_SimpleSdkClaudeSkillsDir)' != ''">
+            <_SimpleSdkClaudeSkillFile Include="%(SimpleSdkClaudeSkillPackage.SkillsDirectory)**/*"
+                                     Package="%(SimpleSdkClaudeSkillPackage.Identity)" />
+            <_SimpleSdkClaudeSkillFile>
+                <Destination>$(_SimpleSdkClaudeSkillsDir)%(RecursiveDir)%(Filename)%(Extension)</Destination>
+            </_SimpleSdkClaudeSkillFile>
+            <_SimpleSdkClaudeSkillDestination Include="@(_SimpleSdkClaudeSkillFile->'%(Destination)')" />
+        </ItemGroup>
+
+        <Copy Condition="'$(_SimpleSdkClaudeSkillsDir)' != ''"
+              SourceFiles="@(_SimpleSdkClaudeSkillFile)"
+              DestinationFiles="@(_SimpleSdkClaudeSkillFile->'%(Destination)')"
+              SkipUnchangedFiles="true"
+              Retries="3"
+              RetryDelayMilliseconds="200" />
+
+        <!-- Stale files: copied by an older version of a package that is still referenced, no longer in the current one. -->
+        <ReadLinesFromFile Condition="'$(_SimpleSdkClaudeSkillsDir)' != '' and Exists('$(_SimpleSdkClaudeSkillsManifestDir)%(SimpleSdkClaudeSkillPackage.Identity).files')"
+                           File="$(_SimpleSdkClaudeSkillsManifestDir)%(SimpleSdkClaudeSkillPackage.Identity).files">
+            <Output TaskParameter="Lines" ItemName="_SimpleSdkClaudeSkillPreviousFile" />
+        </ReadLinesFromFile>
+
+        <ItemGroup Condition="'$(_SimpleSdkClaudeSkillsDir)' != ''">
+            <_SimpleSdkClaudeSkillStaleFile Include="@(_SimpleSdkClaudeSkillPreviousFile)" Exclude="@(_SimpleSdkClaudeSkillDestination)" />
+        </ItemGroup>
+
+        <Delete Condition="'@(_SimpleSdkClaudeSkillStaleFile)' != ''" Files="@(_SimpleSdkClaudeSkillStaleFile)" />
+
+        <!-- A skill folder left without any file (skill removed from the package) goes too; folders with own files stay. -->
+        <ItemGroup Condition="'@(_SimpleSdkClaudeSkillStaleFile)' != ''">
+            <_SimpleSdkClaudeSkillStaleFile>
+                <RelativePath>$([MSBuild]::MakeRelative('$(_SimpleSdkClaudeSkillsDir)', '%(FullPath)').Replace('\', '/'))</RelativePath>
+            </_SimpleSdkClaudeSkillStaleFile>
+            <_SimpleSdkClaudeSkillStaleDirectory Include="@(_SimpleSdkClaudeSkillStaleFile->'%(RootDir)%(Directory)')" />
+            <_SimpleSdkClaudeSkillStaleDirectory Include="$(_SimpleSdkClaudeSkillsDir)$([System.String]::Copy('%(_SimpleSdkClaudeSkillStaleFile.RelativePath)').Substring(0, $([System.String]::Copy('%(_SimpleSdkClaudeSkillStaleFile.RelativePath)').IndexOf('/'))))"
+                                               Condition="!$([System.String]::Copy('%(_SimpleSdkClaudeSkillStaleFile.RelativePath)').StartsWith('..')) and $([System.String]::Copy('%(_SimpleSdkClaudeSkillStaleFile.RelativePath)').Contains('/'))" />
+        </ItemGroup>
+
+        <RemoveDir Condition="'@(_SimpleSdkClaudeSkillStaleDirectory)' != '' and Exists('%(_SimpleSdkClaudeSkillStaleDirectory.FullPath)') and $([System.IO.Directory]::GetFiles('%(_SimpleSdkClaudeSkillStaleDirectory.FullPath)', '*', System.IO.SearchOption.AllDirectories).Length) == 0"
+                   Directories="%(_SimpleSdkClaudeSkillStaleDirectory.FullPath)" />
+
+        <MakeDir Condition="'$(_SimpleSdkClaudeSkillsDir)' != ''" Directories="$(_SimpleSdkClaudeSkillsManifestDir)" />
+
+        <!-- One manifest per package (batched on Package), so a package that is removed from the project keeps its files. -->
+        <WriteLinesToFile Condition="'@(_SimpleSdkClaudeSkillDestination)' != ''"
+                          File="$(_SimpleSdkClaudeSkillsManifestDir)%(_SimpleSdkClaudeSkillDestination.Package).files"
+                          Lines="@(_SimpleSdkClaudeSkillDestination)"
+                          Overwrite="true"
+                          WriteOnlyWhenDifferent="true" />
+    </Target>
+
+</Project>

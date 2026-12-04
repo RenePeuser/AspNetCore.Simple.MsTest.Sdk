@@ -21,7 +21,7 @@ namespace Core.Test.Core
     ///     (3) is observable because a failed snapshot lookup names the assembly it searched.
     /// </summary>
     [TestClass]
-    [TestCategory("CallingAssembly")]
+    [TestCategory("MsTest CallingAssembly")]
     public sealed class AssertThatCallingAssemblyOverloadsTests
     {
         private const string MissingSnapshot = "ThisSnapshotDoesNotExist.json";
@@ -42,6 +42,10 @@ namespace Core.Test.Core
         private static readonly Assembly ForeignAssembly = typeof(Assert).Assembly;
 
         private static readonly Assembly SdkAssembly = typeof(AssertObjectExtensions).Assembly;
+
+        // The framework-neutral core is part of "the SDK" as well: the logic runs in there since the split, so a
+        // delegation that lost the caller would now name THIS assembly instead of the MSTest one.
+        private static readonly Assembly CoreAssembly = typeof(TestAssertions).Assembly;
 
         private static readonly (string Key, object? Value)[] NoParameters = [];
 
@@ -362,6 +366,10 @@ namespace Core.Test.Core
             AssertNotSearched(message,
                               SdkAssembly,
                               "delegating on without capturing the caller makes the SDK search its own manifest");
+
+            AssertNotSearched(message,
+                              CoreAssembly,
+                              "delegating on without capturing the caller makes the core search its own manifest");
         }
 
         // ============================================================

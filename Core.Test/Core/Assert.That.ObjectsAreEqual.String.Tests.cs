@@ -7,8 +7,8 @@ namespace Core.Test.Core
     /// Tests for Assert.That.ObjectsAreEqual with string values - especially edge cases
     /// </summary>
     [TestClass]
-    [TestCategory("ObjectsAreEqual")]
-    [TestCategory("String")]
+    [TestCategory("MsTest ObjectsAreEqual")]
+    [TestCategory("MsTest String")]
     public sealed class AssertThatObjectsAreEqualStringTests
     {
         [TestMethod]

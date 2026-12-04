@@ -13,7 +13,7 @@ namespace Controllers.Test.Settings
     /// showed up as a snapshot mismatch.
     /// </summary>
     [TestClass]
-    [TestCategory("Settings")]
+    [TestCategory("MsTest Settings")]
     public sealed class TestSdkSettingsRegistrationTests
     {
         [TestMethod]

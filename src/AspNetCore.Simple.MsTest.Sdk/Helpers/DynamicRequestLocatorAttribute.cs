@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
-using System.Linq;
 using System.Reflection;
-using Extensions.Pack;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AspNetCore.Simple.MsTest.Sdk
@@ -74,55 +71,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// </returns>
         public IEnumerable<object[]> GetData(MethodInfo methodInfo)
         {
-            // Use the specified _requestFolder or compute it from the declaring type.
-            var declaringType = methodInfo.DeclaringType;
-
-            if (declaringType.IsNull())
-            {
-                yield break;
-            }
-
-            if (declaringType.FullName.IsNullOrWhiteSpace())
-            {
-                yield break;
-            }
-
-            // This handles generic test class use cases
-            var fullName = declaringType.FullName.Split('[').First();
-
-            var folderPath = fullName.Replace($".{declaringType.Name}", string.Empty);
-            var currentPath = $"{folderPath}.Requests";
-
-            // Fetch all manifest resource names from the assembly.
-            var manifestResourceNames = declaringType.Assembly.GetManifestResourceNames();
-
-            // Filter to only include JSON files that contain the computed or provided path.
-            var useCases = manifestResourceNames.Where(file => file.Contains(currentPath) && file.EndWith(".json"))
-                                                .Select(item => item.Split('.').TakeLast(2).Aggregate((a,
-                                                                                                       b) => $"{a}.{b}"))
-                                                .ToImmutableList();
-
-            // Yield each identified use case as a separate test input.
-            foreach (var useCase in useCases)
-            {
-                var parameters = GetParams(useCase, Parameters).ToArray();
-
-                yield return parameters;
-            }
-
-            yield break;
-
-            // Local function to combine the JSON resource with the extra parameters.
-            static IEnumerable<object> GetParams(string request,
-                                                 object[] parameters)
-            {
-                yield return request;
-
-                foreach (var param in parameters)
-                {
-                    yield return param;
-                }
-            }
+            return RequestCaseData.Dynamic(methodInfo, Parameters);
         }
 
         /// <summary>
@@ -136,15 +85,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         public string GetDisplayName(MethodInfo methodInfo,
                                      object?[]? data)
         {
-            if (data is null)
-            {
-                return methodInfo.Name;
-            }
-
-            // Flatten the data items into a comma-separated string and combine with the method name.
-            var dataDisplay = string.Join(", ", data.Select(item => item?.ToString() ?? "null"));
-
-            return $"{methodInfo.Name} ({dataDisplay})";
+            return RequestCaseData.DisplayName(methodInfo, data);
         }
     }
 }

@@ -6,7 +6,7 @@ namespace Core.Test.String
     /// Tests for Assert.That.HasLength and Assert.That.HasLengthInRange
     /// </summary>
     [TestClass]
-    [TestCategory("String")]
+    [TestCategory("MsTest String")]
     public sealed class AssertThatStringLengthTests
     {
         // ============================================================

@@ -16,8 +16,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
     public partial class PersonCreateTests
     {
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Should_Create_Person_With_Emails()
         {
             var person = TestHelpers.CreatePersonWithEmails();
@@ -30,8 +30,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Should_Create_Person_Ignore_Id()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -45,8 +45,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Should_Create_Person_With_Type_Safe_Property_Ignore()
         {
             var person = TestHelpers.CreatePersonWithEmails();
@@ -60,8 +60,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public async Task Fluent_Should_Create_Person_Without_Body_Comparison()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -82,8 +82,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Accepts_Object_Should_Create_Person()
         {
             // IHttpRequestConfiguring.Accepts<T>(T) — C# object serialized to JSON.
@@ -97,8 +97,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_AcceptsFromJsonString_Should_Create_Person()
         {
             // IHttpRequestConfiguring.AcceptsFromJsonString(string) — raw JSON body, used verbatim.
@@ -113,8 +113,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_AcceptsFromEmbeddedJson_Should_Create_Person()
         {
             // IHttpRequestConfiguring.AcceptsFromEmbeddedJson(string) — embedded resource file name.
@@ -130,8 +130,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_ExpectedResponse_Object_Should_Match()
         {
             // IHttpResponseConfiguring.ExpectedResponse(TResult) — expected body from a C# object.
@@ -145,8 +145,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_ExpectedResponseFromJsonString_Should_Match()
         {
             // IHttpResponseConfiguring.ExpectedResponseFromJsonString(string) — expected body as raw JSON.
@@ -163,8 +163,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_ExpectedResponseFromEmbeddedJson_Should_Match()
         {
             // IHttpResponseConfiguring.ExpectedResponseFromEmbeddedJson(string) — expected body from embedded file.
@@ -182,8 +182,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_WithParameter_Should_Substitute_Placeholders()
         {
             // IHttpRequestConfiguring.WithParameter(key, value) — naked names, SDK adds the delimiters.
@@ -197,8 +197,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_WithParameters_Tuples_Should_Substitute_Placeholders()
         {
             // IHttpRequestConfiguring.WithParameters(params (string, object?)[]) — many params at once.
@@ -211,8 +211,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_WithParameters_Object_Should_Substitute_Placeholders()
         {
             // IHttpRequestConfiguring.WithParameters(object) — params from an object's public properties (§10.1.1).
@@ -233,8 +233,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_WithHeader_Should_Create_Person()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -248,9 +248,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("GET")]
-        [TestCategory("Header")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest Header")]
         public async Task Fluent_WithHeader_Should_Reach_Endpoint_On_Typed_Path()
         {
             // The header used to be collected by the builder and then silently dropped: the typed path
@@ -270,9 +270,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("GET")]
-        [TestCategory("Header")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest Header")]
         public async Task Fluent_Without_Header_Should_Reach_Endpoint_Without_It()
         {
             // Counter-test: proves the assertion above measures the header and not a constant.
@@ -291,8 +291,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_IgnoreProperty_Should_Ignore_Nested_Property()
         {
             // The differ reports qualified paths ("content.value.emails[0].emailAddress"), never the bare
@@ -316,8 +316,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_IgnoreProperty_Twice_Should_Compose()
         {
             // Both ignores have to survive. They used to share one field, so the second call threw the
@@ -340,8 +340,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public async Task Fluent_IgnoreProperty_Should_Not_Hide_Unrelated_Difference()
         {
             // Ignoring Name must not also swallow FirstName. Matching the path segment by "contains"
@@ -365,8 +365,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public async Task Fluent_Produces_Typed_Int_Overload_Should_Create_Person()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -383,8 +383,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Produces_BodyLess_Should_Assert_Status_Only()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -397,8 +397,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Produces_BodyLess_Int_Overload_Should_Assert_Status_Only()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -415,8 +415,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_FilterResponse_Should_Normalize_Before_Comparison()
         {
             // The endpoint echoes the posted emails back in send order (alf, abc). The expected object
@@ -438,8 +438,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_WriteSnapshot_Disabled_Should_Compare_Normally()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -459,9 +459,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
-        [TestCategory("IgnoreDifferencesWhere")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
+        [TestCategory("MsTest IgnoreDifferencesWhere")]
         public Task Fluent_IgnoreDifferencesWhere_Should_Ignore_Filtered_Difference()
         {
             // The endpoint echoes the posted person back. The expected object has a deliberately wrong
@@ -479,9 +479,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
-        [TestCategory("IgnoreDifferencesWhere")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
+        [TestCategory("MsTest IgnoreDifferencesWhere")]
         public async Task Fluent_IgnoreDifferencesWhere_Should_Not_Hide_Unrelated_Difference()
         {
             // Name is wrong; the filter only drops age differences, so the name difference must still fail.

@@ -1,6 +1,5 @@
 using System;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 
 namespace Controllers.Test.ErrorHandling
 {

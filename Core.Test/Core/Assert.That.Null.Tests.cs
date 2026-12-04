@@ -6,7 +6,7 @@ namespace Core.Test.Core
     /// Tests for Assert.That.IsNull and Assert.That.IsNotNull
     /// </summary>
     [TestClass]
-    [TestCategory("Null")]
+    [TestCategory("MsTest Null")]
     public sealed class AssertThatNullTests
     {
         // ============================================================

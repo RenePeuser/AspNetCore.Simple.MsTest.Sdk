@@ -13,7 +13,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
     /// wrong field in the expected object is only tolerated when the filter drops it.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public partial class PersonCreateTestsDifferenceFilter : ApiTestBase
     {
         private static Person PersonToCreate()
@@ -26,9 +26,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("POST")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest POST")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_Should_Ignore_Filtered_Difference()
         {
             var personToCreate = PersonToCreate();
@@ -44,9 +44,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("POST")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest POST")]
+        [TestCategory("MsTest DifferenceFilter")]
         public async Task PerAssertFilter_Should_Not_Hide_Unrelated_Difference()
         {
             var personToCreate = PersonToCreate();

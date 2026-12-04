@@ -19,9 +19,9 @@ namespace MinimalApi.Test.Api.Errors
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("Error")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest Error")]
     public sealed class ErrorsEndpointsTestsFluent : ApiTestBase
     {
         private const string NotImplementedUrl = "api/v1/errors/not-implemented";
@@ -96,7 +96,7 @@ namespace MinimalApi.Test.Api.Errors
         // ============================================================
 
         [TestMethod]
-        [TestCategory("IgnoreDifferencesWhere")]
+        [TestCategory("MsTest IgnoreDifferencesWhere")]
         public Task Fluent_IgnoreDifferencesWhere_Should_Ignore_Filtered_Difference_On_Error_Path()
         {
             // ErrorResponseWrongDetail.json carries a deliberately wrong "detail"; the filter drops it.
@@ -108,7 +108,7 @@ namespace MinimalApi.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("IgnoreDifferencesWhere")]
+        [TestCategory("MsTest IgnoreDifferencesWhere")]
         public async Task Fluent_IgnoreDifferencesWhere_Should_Not_Hide_Unrelated_Difference_On_Error_Path()
         {
             // The filter only drops "title" differences, so the wrong "detail" must still fail.

@@ -10,7 +10,7 @@ namespace Controllers.Test.Settings
     /// container: without the consumer's settings and without any endpoint to validate against.
     /// </summary>
     [TestClass]
-    [TestCategory("Settings")]
+    [TestCategory("MsTest Settings")]
     public sealed class ServiceProviderHandoverTests : ApiTestBase
     {
         [TestMethod]

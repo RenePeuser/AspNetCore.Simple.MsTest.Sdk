@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Controllers.Api.Persons;
 using Controllers.Test.Api.Persons.V1.Shared;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -14,8 +13,8 @@ namespace Controllers.Test.Api.Persons.V1.Query
     public partial class PersonQueryTests
     {
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest QUERY")]
         public Task Fluent_Should_Query_All_Persons()
         {
             return Client.AssertQuery("api/v1/persons")
@@ -25,8 +24,8 @@ namespace Controllers.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest QUERY")]
         public Task Fluent_Should_Query_All_Persons_With_Filtering()
         {
             return Client.AssertQuery("api/v1/persons")
@@ -37,8 +36,8 @@ namespace Controllers.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest QUERY")]
         public Task Fluent_Should_Query_All_Persons_Ignore_Id()
         {
             return Client.AssertQuery("api/v1/persons")
@@ -49,8 +48,8 @@ namespace Controllers.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("QUERY")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest QUERY")]
         public Task Fluent_Should_Query_All_Persons_Without_Body_Comparison()
         {
             return Client.AssertQuery("api/v1/persons")

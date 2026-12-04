@@ -19,8 +19,8 @@ namespace Controllers.Test.ParameterizedSnapshot
     ///     plausible looking value change in the git diff a week later.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
-    [TestCategory("ParameterizedSnapshot")]
+    [TestCategory("MsTest Controller")]
+    [TestCategory("MsTest ParameterizedSnapshot")]
     public sealed class PlaceholderLostOnRecordTests : ApiTestBase
     {
         private const string Snapshot = "Responses.PlaceholderAtRisk.json";
@@ -28,7 +28,7 @@ namespace Controllers.Test.ParameterizedSnapshot
         private const string PersonUrl = "api/v1/persons/1";
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task ARecordingThatWouldDropAPlaceholderMustBeRefused()
         {
             var snapshotPath = SnapshotPath();
@@ -73,7 +73,7 @@ namespace Controllers.Test.ParameterizedSnapshot
         ///     failure text. It restores the fixture on the way out, so running it leaves nothing behind.
         /// </summary>
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         [Ignore("Demo - comment this Ignore out to read the refusal report, then put it back. MsTest skips an ignored test even when it is started on its own, so the attribute really has to go for the run. It fails by design and restores its fixture.")]
         public async Task Demo_ShowTheRefusalReport()
         {

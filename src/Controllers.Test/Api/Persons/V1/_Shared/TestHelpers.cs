@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using AspNetCore.Simple.MsTest.Sdk;
 using Controllers.Api.Persons;
 
 namespace Controllers.Test.Api.Persons.V1.Shared

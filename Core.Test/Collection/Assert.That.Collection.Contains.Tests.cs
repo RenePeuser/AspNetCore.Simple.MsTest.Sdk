@@ -6,7 +6,7 @@ namespace Core.Test.Collection
     /// Tests for Assert.That.Contains, DoesNotContain, ContainsAll, and ContainsAny
     /// </summary>
     [TestClass]
-    [TestCategory("Collection")]
+    [TestCategory("MsTest Collection")]
     public sealed class AssertThatCollectionContainsTests
     {
         // ============================================================

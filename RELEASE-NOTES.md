@@ -1,5 +1,42 @@
 # Release Notes
 
+## 10.4.0 - xUnit v3 package
+
+**New package `AspNetCore.Simple.XUnit.Sdk`** - the same API snapshot testing for xUnit v3 (`xunit.v3`).
+xUnit v2 is not supported.
+
+- The assert API is identical to the MSTest package: `Client.Assert*`, the fluent chain, `DynamicRequestLocator`,
+  `EnumTestCase`, snapshot files, `TestSdkSettings`, `OutputMode` and the `Assert.That` asserts with `because` / `fix`.
+- Test attributes are xUnit's: `[Fact]` / `[Theory]`; the data attributes feed a `[Theory]`.
+- Ships the fluent-API analyzer (`MSTESTSDK001` / `MSTESTSDK002`) and a Claude Code skill, like the MSTest package.
+- Both packages are built, tested and published by the same pipeline with the same version.
+- xUnit v3 test projects are executables; start them directly (`dotnet <test>.dll`), `dotnet test` in VSTest mode is
+  refused by .NET 10.
+
+## 10.3.1 - OutputMode for every failure
+
+**`OutputMode.Ai` and `OutputMode.Hybrid` were ignored by most failures.**
+Only the api asserts (`Client.Assert*`, `ObjectsAreEqual`) switched format. Every assert with `because` / `fix`
+(equality, collections, strings, numbers, dates, null, type, throws, ...), the error handlers (missing snapshot,
+broken json, ...), the endpoint validation, the fluent usage errors and the json type mismatch always failed with
+the human text.
+
+### Fixed: structured failures for every assert with because / fix
+
+- **`Ai`** - the failure message is one JSON: `errorCode` (e.g. `EQUALITY_FAILED_VALUES_NOT_EQUAL`), `severity`,
+  `title`, `project`, `class`, `method`, `file`, `line`, `problem`, `details` (the detail lines as text), `because`,
+  `suggestedFix` and `alternativeFixes`.
+- **`Hybrid`** - the human text followed by the same JSON, separated like the api asserts.
+- **`Human`** - unchanged.
+- **Freehand failures** (error handlers, endpoint validation, fluent usage errors, json type mismatch, `Fail`, file
+  localizer errors) pass one gate before they are thrown. In `Ai` it is turned into `errorCode`, `severity`, `title`,
+  the test location (`project`, `class`, `method`, `file`, `line`) and the titled `sections`, each with its
+  `Key : Value` lines as `fields` and the raw `lines`. `Hybrid` appends that JSON to the human text.
+- **Preparation errors are assertion failures.** A snapshot reference the file localizer rejects (no embedded
+  resources, ambiguous or multiple matches) and a missing `.json` extension were thrown as a raw
+  `InvalidOperationException` before the assert even ran - outside the error handling, so they escaped as a crash
+  of the test instead of a failed assertion. They now fail like every other assert and honour the `OutputMode`.
+
 ## 10.3.0 - Endpoint validation for side-by-side api versions
 
 **Your api calls were always correct - the endpoint validator was not.** The request went to the right endpoint and

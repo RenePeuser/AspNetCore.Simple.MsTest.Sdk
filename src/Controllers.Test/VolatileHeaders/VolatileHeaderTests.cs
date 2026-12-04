@@ -23,7 +23,7 @@ namespace Controllers.Test.VolatileHeaders
     /// swap in its own list.
     /// </summary>
     [TestClass]
-    [TestCategory("VolatileHeaders")]
+    [TestCategory("MsTest VolatileHeaders")]
     public sealed class VolatileHeaderTests : ApiTestBase
     {
         private const string Url = "api/v1/sdk-scenarios/volatile-headers";

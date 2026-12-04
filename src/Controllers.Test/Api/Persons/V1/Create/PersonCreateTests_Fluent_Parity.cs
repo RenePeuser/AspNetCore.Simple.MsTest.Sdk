@@ -26,8 +26,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_AcceptsFromJsonString_Should_Create_Person()
         {
             const string bodyJson = /*lang=json,strict*/
@@ -45,8 +45,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_ExpectedResponse_Object_Should_Match()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -59,8 +59,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_ExpectedResponseFromJsonString_Should_Match()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -80,8 +80,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_WithParameter_Should_Substitute_Placeholders()
         {
             return Client.AssertPost("api/v1/persons")
@@ -94,8 +94,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_WithParameters_Tuples_Should_Substitute_Placeholders()
         {
             return Client.AssertPost("api/v1/persons")
@@ -107,8 +107,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_WithParameters_Object_Should_Substitute_Placeholders()
         {
             return Client.AssertPost("api/v1/persons")
@@ -128,9 +128,9 @@ namespace Controllers.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("GET")]
-        [TestCategory("Header")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest Header")]
         public async Task Fluent_WithHeader_Should_Reach_Action_On_Typed_Path()
         {
             var echo = await Client.AssertGet("api/v1/persons/echo-header")
@@ -145,9 +145,9 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("GET")]
-        [TestCategory("Header")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest Header")]
         public async Task Fluent_Without_Header_Should_Reach_Action_Without_It()
         {
             var echo = await Client.AssertGet("api/v1/persons/echo-header")
@@ -165,8 +165,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public async Task Fluent_Produces_Typed_Int_Overload_Should_Create_Person()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -183,8 +183,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Produces_BodyLess_Should_Assert_Status_Only()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -196,8 +196,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_Produces_BodyLess_Int_Overload_Should_Assert_Status_Only()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -209,8 +209,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_BodyLess_Should_Resolve_Embedded_Body()
         {
             // The body-less path used to post the file NAME instead of its content.
@@ -225,9 +225,9 @@ namespace Controllers.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
-        [TestCategory("IgnoreDifferencesWhere")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
+        [TestCategory("MsTest IgnoreDifferencesWhere")]
         public Task Fluent_IgnoreDifferencesWhere_Should_Ignore_Filtered_Difference()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -242,9 +242,9 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
-        [TestCategory("IgnoreDifferencesWhere")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
+        [TestCategory("MsTest IgnoreDifferencesWhere")]
         public async Task Fluent_IgnoreDifferencesWhere_Should_Not_Hide_Unrelated_Difference()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -265,8 +265,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public Task Fluent_IgnoreProperty_Twice_Should_Compose()
         {
             var person = TestHelpers.CreateValidPerson();
@@ -287,8 +287,8 @@ namespace Controllers.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest POST")]
         public async Task Fluent_IgnoreProperty_Should_Not_Hide_Unrelated_Difference()
         {
             var person = TestHelpers.CreateValidPerson();

@@ -8,7 +8,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace Controllers.Test.Api.Errors
 {
     [TestClass]
-    [TestCategory("Controller")]
+    [TestCategory("MsTest Controller")]
     public class ErrorsController : ApiTestBase
     {
         [TestMethod]

@@ -8,7 +8,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace MinimalApi.Test.Api.Errors
 {
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public class ErrorsEndpointsTests : ApiTestBase
     {
         [TestMethod]
@@ -71,7 +71,7 @@ namespace MinimalApi.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task DifferenceFilter_Only_Should_Ignore_Filtered_Difference()
         {
             // The expected file intentionally has a wrong "detail" value; the standalone
@@ -83,7 +83,7 @@ namespace MinimalApi.Test.Api.Errors
         }
 
         [TestMethod]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest DifferenceFilter")]
         public async Task DifferenceFilter_Only_Should_Not_Hide_Unrelated_Difference()
         {
             // The filter only drops "detail" differences, so a wrong "title" must still fail.

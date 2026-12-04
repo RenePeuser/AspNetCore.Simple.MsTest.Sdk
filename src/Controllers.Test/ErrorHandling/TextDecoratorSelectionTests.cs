@@ -19,7 +19,7 @@ namespace Controllers.Test.ErrorHandling
     /// wired to a static field frozen at type init and did not - the same run showed both.
     /// </summary>
     [TestClass]
-    [TestCategory("ErrorHandling")]
+    [TestCategory("MsTest ErrorHandling")]
     public sealed partial class TextDecoratorSelectionTests
     {
         [GeneratedRegex(@"\x1b\[[0-9;]*m", RegexOptions.Compiled)]

@@ -6,7 +6,7 @@ using Newtonsoft.Json.Linq;
 namespace Core.Test.JsonDiffing
 {
     [TestClass]
-    [TestCategory("JsonDiffer")]
+    [TestCategory("MsTest JsonDiffer")]
     public sealed class JsonDifferTests
     {
         private const string NormalizationFix = "Check the normalization in JsonDiffer.FindDifferences: it has to compare parsed JTokens instead of raw strings, and object property order must not count as a difference. Whatever shows up in the Details above is a formatting artefact that leaked into the comparison.";

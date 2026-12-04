@@ -24,14 +24,14 @@ namespace Controllers.Test.ParameterizedSnapshot
     /// same json path as a template - placeholder as wildcard, everything around it fixed - brings it back.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
-    [TestCategory("ParameterizedSnapshot")]
+    [TestCategory("MsTest Controller")]
+    [TestCategory("MsTest ParameterizedSnapshot")]
     public sealed class PlaceholderSpellingTests : ApiTestBase
     {
         private const string Snapshot = "Responses.PersonNotFoundTemplate.json";
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task RecordingMustKeepEachPlaceholderSpelledAsTheSnapshotSpellsIt()
         {
             var snapshotPath = SnapshotPath();

@@ -8,7 +8,7 @@ namespace Core.Test.Core
     /// Tests for line ending normalization in JSON comparisons
     /// </summary>
     [TestClass]
-    [TestCategory("LineEndings")]
+    [TestCategory("MsTest LineEndings")]
     public sealed class AssertThatLineEndingsTests
     {
         [TestMethod]

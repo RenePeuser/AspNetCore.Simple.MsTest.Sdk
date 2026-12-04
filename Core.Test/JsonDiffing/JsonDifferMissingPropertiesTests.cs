@@ -10,8 +10,8 @@ namespace Core.Test.JsonDiffing
     /// - Detecting properties in expected that are missing in response/current
     /// </summary>
     [TestClass]
-    [TestCategory("JsonDiffer")]
-    [TestCategory("MissingProperties")]
+    [TestCategory("MsTest JsonDiffer")]
+    [TestCategory("MsTest MissingProperties")]
     public sealed class JsonDifferMissingPropertiesTests
     {
         private const string ExtraBecause = "A property only the current response carries means the api returned something the snapshot does not describe. Missing it means a growing contract goes unnoticed until it breaks somewhere else.";

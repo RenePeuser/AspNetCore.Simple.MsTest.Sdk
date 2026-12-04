@@ -15,15 +15,15 @@ namespace Controllers.Test.Api.Persons.V1.Delete
     /// The dynamic <c>deletedAt</c> timestamp is omitted from the expected JSON.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
+    [TestCategory("MsTest Controller")]
     public partial class PersonDeleteTestsDifferenceFilter : ApiTestBase
     {
         private const string DeleteUrl = "api/v1/persons/1/with-response";
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("DELETE")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest DELETE")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_Should_Ignore_Filtered_Difference()
         {
             // firstName is intentionally wrong; the filter drops firstName differences.
@@ -42,9 +42,9 @@ namespace Controllers.Test.Api.Persons.V1.Delete
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("DELETE")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest DELETE")]
+        [TestCategory("MsTest DifferenceFilter")]
         public async Task PerAssertFilter_Should_Not_Hide_Unrelated_Difference()
         {
             // name is wrong; the filter only ignores firstName, so the name difference must still fail.
@@ -66,9 +66,9 @@ namespace Controllers.Test.Api.Persons.V1.Delete
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("DELETE")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest DELETE")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_That_Ignores_Everything_Should_Pass()
         {
             var expectedResponse = /*lang=json,strict*/ """

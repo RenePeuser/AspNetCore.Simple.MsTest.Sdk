@@ -2,7 +2,6 @@ using System.Collections.Immutable;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MinimalApi.Api.Persons.V1;
 using MinimalApi.Test.Api.Persons.V1.Shared;
@@ -14,12 +13,12 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
     /// Uses the new AssertGetAsync overloads that accept TResult expectedResponse instead of JSON strings.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public partial class PersonGetTestsObjectResponse : ApiTestBase
     {
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
         public Task ObjectResponse_Should_Get_Single_Person()
         {
             var expectedPerson = new Person(Id: 1,
@@ -33,8 +32,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
         public Task ObjectResponse_Should_Get_Person_With_Status_Code()
         {
             var expectedPerson = new Person(Id: 1,
@@ -50,8 +49,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
         public Task ObjectResponse_Should_Get_Person_With_Filter()
         {
             // Test uses differenceFunc instead of filterFunc to ignore emails differences
@@ -67,8 +66,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
         public Task ObjectResponse_Should_Get_Person_Ignore_Id()
         {
             var expectedPerson = new Person(Id: 0,

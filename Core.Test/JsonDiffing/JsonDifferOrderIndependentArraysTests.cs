@@ -15,8 +15,8 @@ namespace Core.Test.JsonDiffing
     /// </summary>
     [TestClass]
     [DoNotParallelize] // JsonDifferences.Of with a predicate swaps the global settings.
-    [TestCategory("JsonDiffer")]
-    [TestCategory("OrderIndependentArrays")]
+    [TestCategory("MsTest JsonDiffer")]
+    [TestCategory("MsTest OrderIndependentArrays")]
     public sealed class JsonDifferOrderIndependentArraysTests
     {
 

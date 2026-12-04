@@ -19,8 +19,8 @@ namespace Controllers.Test.Api.Persons.V1.Echo
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Controllers")]
-    [TestCategory("Fluent")]
+    [TestCategory("MsTest Controllers")]
+    [TestCategory("MsTest Fluent")]
     public sealed class WithQueryParameterTests : ApiTestBase
     {
         private const string EchoQueryUrl = "api/v1/persons/echo-query";

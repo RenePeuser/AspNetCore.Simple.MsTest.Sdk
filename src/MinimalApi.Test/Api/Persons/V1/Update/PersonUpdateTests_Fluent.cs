@@ -1,6 +1,5 @@
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MinimalApi.Api.Persons.V1;
 using MinimalApi.Test.Api.Persons.V1.Shared;
@@ -17,8 +16,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("PATCH")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest PATCH")]
         public Task Fluent_Should_Patch_Person()
         {
             return Client.AssertPatch("api/v1/persons")
@@ -29,8 +28,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("PATCH")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest PATCH")]
         public Task Fluent_Should_Patch_Person_Ignore_Id()
         {
             return Client.AssertPatch("api/v1/persons")
@@ -42,8 +41,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("PATCH")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest PATCH")]
         public Task Fluent_Should_Patch_Person_With_Type_Safe_Property_Ignore()
         {
             return Client.AssertPatch("api/v1/persons")
@@ -59,8 +58,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest PUT")]
         public Task Fluent_Should_Put_Person()
         {
             return Client.AssertPut("api/v1/persons")
@@ -71,8 +70,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest PUT")]
         public Task Fluent_Should_Put_Person_Ignore_Id()
         {
             return Client.AssertPut("api/v1/persons")
@@ -84,8 +83,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest PUT")]
         public Task Fluent_Should_Put_Person_With_Type_Safe_Property_Ignore()
         {
             return Client.AssertPut("api/v1/persons")
@@ -101,8 +100,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("PATCH")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest PATCH")]
         public Task Fluent_BodyLess_Patch_Should_Resolve_Embedded_Body()
         {
             // Two things at once, both of which the body-less path used to get wrong because it sent the
@@ -116,8 +115,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("PUT")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest PUT")]
         public Task Fluent_BodyLess_Put_Should_Resolve_Placeholders_In_Body()
         {
             return Client.AssertPut("api/v1/persons")

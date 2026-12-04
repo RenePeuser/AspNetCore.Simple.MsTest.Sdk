@@ -1,7 +1,6 @@
 using System.Collections.Immutable;
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Controllers.Api.Persons;
 using Controllers.Test.Api.Persons.V1.Shared;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -13,12 +12,12 @@ namespace Controllers.Test.Api.Persons.V1.Get
     /// Uses the new AssertGetAsync overloads that accept TResult expectedResponse instead of JSON strings.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
+    [TestCategory("MsTest Controller")]
     public partial class PersonGetTestsObjectResponse : ApiTestBase
     {
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
         public Task ObjectResponse_Should_Get_Single_Person()
         {
             var expectedPerson = new Person(Id: 1,
@@ -32,8 +31,8 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
         public Task ObjectResponse_Should_Get_Person_With_Status_Code()
         {
             var expectedPerson = new Person(Id: 1,
@@ -49,8 +48,8 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
         public Task ObjectResponse_Should_Get_Person_With_Filter()
         {
             var expectedPerson = new Person(Id: 999,
@@ -64,8 +63,8 @@ namespace Controllers.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
         public Task ObjectResponse_Should_Get_Person_Ignore_Id()
         {
             var expectedPerson = new Person(Id: 0,

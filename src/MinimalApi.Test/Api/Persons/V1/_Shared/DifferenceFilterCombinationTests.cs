@@ -21,8 +21,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Shared
     /// The assembly-wide <see cref="TestSdkSettings.DifferenceFunc"/> already ignores <c>id</c>.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("DifferenceFilter")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest DifferenceFilter")]
     public partial class DifferenceFilterCombinationTests : ApiTestBase
     {
         private const string PersonUrl = "api/v1/persons/1";
@@ -52,7 +52,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Shared
         // ============================================================
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public Task FilterFunc_And_DifferenceFunc_And_DifferenceFilter_Should_All_Apply()
         {
             // firstName wrong (dropped by differenceFunc) and age wrong (dropped by differenceFilter);
@@ -67,7 +67,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Shared
         }
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task FilterFunc_And_DifferenceFunc_And_DifferenceFilter_Should_Not_Hide_Unrelated()
         {
             // Same three mechanisms, but now "name" also differs and nothing drops it → must still fail.
@@ -88,7 +88,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Shared
         // ============================================================
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public Task Parameters_Combined_With_DifferenceFilter_Should_Apply()
         {
             // No placeholders to resolve here, but this exercises the (parameters, differenceFilter)
@@ -106,7 +106,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Shared
         // ============================================================
 
         [TestMethod]
-        [TestCategory("POST")]
+        [TestCategory("MsTest POST")]
         public Task PostAsError_With_DifferenceFilter_Should_Ignore_Filtered_Difference()
         {
             // The expected file intentionally has a wrong "detail"; the filter drops that difference.
@@ -116,7 +116,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Shared
         }
 
         [TestMethod]
-        [TestCategory("POST")]
+        [TestCategory("MsTest POST")]
         public async Task PostAsError_With_DifferenceFilter_Should_Not_Hide_Unrelated_Difference()
         {
             // The filter only drops "detail"; a wrong "title" must still fail.

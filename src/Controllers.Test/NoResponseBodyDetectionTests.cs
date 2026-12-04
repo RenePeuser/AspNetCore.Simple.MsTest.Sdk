@@ -15,7 +15,7 @@ namespace Controllers.Test
     /// GET api/v1/persons/{id}.
     /// </summary>
     [TestClass]
-    [TestCategory("NoResponseBody")]
+    [TestCategory("MsTest NoResponseBody")]
     public sealed class NoResponseBodyDetectionTests : ApiTestBase
     {
         private const string Url = "api/v1/sdk-scenarios/bodyless/1";

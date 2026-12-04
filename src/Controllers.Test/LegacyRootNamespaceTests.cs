@@ -22,7 +22,7 @@ namespace Controllers.Test
     /// without a physical file - and that silently disabled write response.
     /// </summary>
     [TestClass]
-    [TestCategory("LegacyRootNamespace")]
+    [TestCategory("MsTest LegacyRootNamespace")]
     public sealed class LegacyRootNamespaceTests
     {
         private const string ExpectedResourceName = "Pulse.Legacy.Root.Legacy.V1.Results.LegacyRootNamespace.json";

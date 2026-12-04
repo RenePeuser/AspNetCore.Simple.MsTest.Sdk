@@ -22,14 +22,14 @@ namespace Controllers.Test.ParameterizedSnapshot
     /// already failing.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
-    [TestCategory("ParameterizedSnapshot")]
+    [TestCategory("MsTest Controller")]
+    [TestCategory("MsTest ParameterizedSnapshot")]
     public sealed class UnresolvedParameterTests : ApiTestBase
     {
         private const string PersonUrl = "api/v1/persons/1";
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task AQuotedPlaceholderWithoutAParameterMustSayWhichOneIsMissing()
         {
             var exception = await Assert.That
@@ -50,7 +50,7 @@ namespace Controllers.Test.ParameterizedSnapshot
         }
 
         [TestMethod]
-        [TestCategory("GET")]
+        [TestCategory("MsTest GET")]
         public async Task ABarePlaceholderWithoutAParameterMustSayWhichOneIsMissing()
         {
             var exception = await Assert.That
@@ -69,7 +69,7 @@ namespace Controllers.Test.ParameterizedSnapshot
         }
 
         [TestMethod]
-        [TestCategory("POST")]
+        [TestCategory("MsTest POST")]
         public Task APlaceholderThatIsRealDataMustNotBeReported()
         {
             // The api echoes the person back, so $SurveyLink$ arrives in the response exactly as it was

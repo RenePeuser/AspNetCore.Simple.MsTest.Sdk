@@ -6,7 +6,7 @@ namespace Core.Test.Core
     /// Tests for Assert.That.IsOfType, Assert.That.IsNotOfType, and Assert.That.IsAssignableTo
     /// </summary>
     [TestClass]
-    [TestCategory("Type")]
+    [TestCategory("MsTest Type")]
     public sealed class AssertThatTypeTests
     {
         // ============================================================

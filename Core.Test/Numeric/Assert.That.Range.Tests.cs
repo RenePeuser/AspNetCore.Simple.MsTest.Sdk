@@ -6,7 +6,7 @@ namespace Core.Test.Numeric
     /// Tests for Assert.That.IsInRange and Assert.That.IsOutOfRange
     /// </summary>
     [TestClass]
-    [TestCategory("Numeric")]
+    [TestCategory("MsTest Numeric")]
     public sealed class AssertThatRangeTests
     {
         // ============================================================

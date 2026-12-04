@@ -15,7 +15,7 @@ namespace Controllers.Test.ErrorHandling
     /// The missing payload and the broken http snapshot are covered in SnapshotResolutionTests.
     /// </summary>
     [TestClass]
-    [TestCategory("ErrorHandling")]
+    [TestCategory("MsTest ErrorHandling")]
     public sealed class ErrorHandlerSelectionTests : ApiTestBase
     {
         private const string CatchAllHeading = "UNEXPECTED TEST SDK ERROR";

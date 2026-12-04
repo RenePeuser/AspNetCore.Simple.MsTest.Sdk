@@ -6,7 +6,7 @@ namespace Core.Test.Collection
     /// Tests for Assert.That.IsEmpty, Assert.That.IsNotEmpty, and Assert.That.IsNullOrEmpty
     /// </summary>
     [TestClass]
-    [TestCategory("Collection")]
+    [TestCategory("MsTest Collection")]
     public sealed class AssertThatCollectionNullTests
     {
         // ============================================================

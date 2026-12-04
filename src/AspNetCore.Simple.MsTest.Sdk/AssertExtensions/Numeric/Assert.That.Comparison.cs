@@ -1,8 +1,6 @@
 using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Text;
-using AspNetCore.Simple.MsTest.Sdk.AssertExtensions.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AspNetCore.Simple.MsTest.Sdk
@@ -26,6 +24,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="callerMemberName">Auto-captured method name</param>
         /// <param name="callerLineNumber">Auto-captured line number</param>
         /// <exception cref="AssertFailedException">Thrown when value is not greater than threshold</exception>
+        [MethodImpl(MethodImplOptions.NoInlining)]
         public static void IsGreaterThan<T>(this Assert _,
                                             T value,
                                             T threshold,
@@ -37,26 +36,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
                                             [CallerMemberName] string callerMemberName = "",
                                             [CallerLineNumber] int callerLineNumber = 0) where T : IComparable<T>
         {
-            var callingAssembly = Assembly.GetCallingAssembly();
-
-            if (value.CompareTo(threshold) > 0)
-            {
-                return;
-            }
-
-            var output = BuildComparisonOutput(comparisonType: "GREATER THAN",
-                                               comparisonSymbol: ">",
-                                               value: value,
-                                               threshold: threshold,
-                                               valueName: valueName,
-                                               because: because,
-                                               fix: fix,
-                                               callerFilePath: callerFilePath,
-                                               callerMemberName: callerMemberName,
-                                               callerLineNumber: callerLineNumber,
-                                               callingAssembly: callingAssembly);
-
-            throw new AssertFailedException(output);
+            TestAssertions.Instance.IsGreaterThan(value, threshold, because, fix, valueName, callerFilePath, callerMemberName, callerLineNumber, Assembly.GetCallingAssembly());
         }
 
         /// <summary>
@@ -73,6 +53,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="callerMemberName">Auto-captured method name</param>
         /// <param name="callerLineNumber">Auto-captured line number</param>
         /// <exception cref="AssertFailedException">Thrown when value is not greater than or equal to threshold</exception>
+        [MethodImpl(MethodImplOptions.NoInlining)]
         public static void IsGreaterThanOrEqual<T>(this Assert _,
                                                    T value,
                                                    T threshold,
@@ -84,26 +65,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
                                                    [CallerMemberName] string callerMemberName = "",
                                                    [CallerLineNumber] int callerLineNumber = 0) where T : IComparable<T>
         {
-            var callingAssembly = Assembly.GetCallingAssembly();
-
-            if (value.CompareTo(threshold) >= 0)
-            {
-                return;
-            }
-
-            var output = BuildComparisonOutput(comparisonType: "GREATER THAN OR EQUAL",
-                                               comparisonSymbol: ">=",
-                                               value: value,
-                                               threshold: threshold,
-                                               valueName: valueName,
-                                               because: because,
-                                               fix: fix,
-                                               callerFilePath: callerFilePath,
-                                               callerMemberName: callerMemberName,
-                                               callerLineNumber: callerLineNumber,
-                                               callingAssembly: callingAssembly);
-
-            throw new AssertFailedException(output);
+            TestAssertions.Instance.IsGreaterThanOrEqual(value, threshold, because, fix, valueName, callerFilePath, callerMemberName, callerLineNumber, Assembly.GetCallingAssembly());
         }
 
         /// <summary>
@@ -120,6 +82,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="callerMemberName">Auto-captured method name</param>
         /// <param name="callerLineNumber">Auto-captured line number</param>
         /// <exception cref="AssertFailedException">Thrown when value is not less than threshold</exception>
+        [MethodImpl(MethodImplOptions.NoInlining)]
         public static void IsLessThan<T>(this Assert _,
                                          T value,
                                          T threshold,
@@ -131,26 +94,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
                                          [CallerMemberName] string callerMemberName = "",
                                          [CallerLineNumber] int callerLineNumber = 0) where T : IComparable<T>
         {
-            var callingAssembly = Assembly.GetCallingAssembly();
-
-            if (value.CompareTo(threshold) < 0)
-            {
-                return;
-            }
-
-            var output = BuildComparisonOutput(comparisonType: "LESS THAN",
-                                               comparisonSymbol: "<",
-                                               value: value,
-                                               threshold: threshold,
-                                               valueName: valueName,
-                                               because: because,
-                                               fix: fix,
-                                               callerFilePath: callerFilePath,
-                                               callerMemberName: callerMemberName,
-                                               callerLineNumber: callerLineNumber,
-                                               callingAssembly: callingAssembly);
-
-            throw new AssertFailedException(output);
+            TestAssertions.Instance.IsLessThan(value, threshold, because, fix, valueName, callerFilePath, callerMemberName, callerLineNumber, Assembly.GetCallingAssembly());
         }
 
         /// <summary>
@@ -167,6 +111,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="callerMemberName">Auto-captured method name</param>
         /// <param name="callerLineNumber">Auto-captured line number</param>
         /// <exception cref="AssertFailedException">Thrown when value is not less than or equal to threshold</exception>
+        [MethodImpl(MethodImplOptions.NoInlining)]
         public static void IsLessThanOrEqual<T>(this Assert _,
                                                 T value,
                                                 T threshold,
@@ -178,83 +123,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
                                                 [CallerMemberName] string callerMemberName = "",
                                                 [CallerLineNumber] int callerLineNumber = 0) where T : IComparable<T>
         {
-            var callingAssembly = Assembly.GetCallingAssembly();
-
-            if (value.CompareTo(threshold) <= 0)
-            {
-                return;
-            }
-
-            var output = BuildComparisonOutput(comparisonType: "LESS THAN OR EQUAL",
-                                               comparisonSymbol: "<=",
-                                               value: value,
-                                               threshold: threshold,
-                                               valueName: valueName,
-                                               because: because,
-                                               fix: fix,
-                                               callerFilePath: callerFilePath,
-                                               callerMemberName: callerMemberName,
-                                               callerLineNumber: callerLineNumber,
-                                               callingAssembly: callingAssembly);
-
-            throw new AssertFailedException(output);
-        }
-
-        // Private helper for building comparison assertion output
-        private static string BuildComparisonOutput<T>(string comparisonType,
-                                                       string comparisonSymbol,
-                                                       T value,
-                                                       T threshold,
-                                                       string valueName,
-                                                       string because,
-                                                       string fix,
-                                                       string callerFilePath,
-                                                       string callerMemberName,
-                                                       int callerLineNumber,
-                                                       Assembly callingAssembly) where T : IComparable<T>
-        {
-            var assertOutputHelper = HttpClientAssertExtensions.GetService<IAssertOutputHelper>(callingAssembly);
-            var sb = new StringBuilder();
-
-            // Header
-            var title = $"COMPARISON FAILED - EXPECTED {comparisonType}";
-            assertOutputHelper.BuildHeader(sb, title);
-
-            // Test Information
-            assertOutputHelper.BuildTestInfoSection(sb, callerFilePath, callerMemberName,
-                                                    callerLineNumber);
-
-            // Problem
-            var problem = $"Expected value to be {comparisonType.ToLowerInvariant()} threshold but comparison failed.";
-            assertOutputHelper.BuildProblemSection(sb, problem);
-
-            // Details
-            assertOutputHelper.BuildDetailsSectionHeader(sb);
-            sb.AppendLine($"{"Variable",-10} : {valueName}");
-            sb.AppendLine($"{"Type",-10} : {typeof(T).Name}");
-            sb.AppendLine($"{"Actual",-10} : {value?.ToString() ?? "null"}");
-            sb.AppendLine($"{"Threshold",-10} : {threshold?.ToString() ?? "null"}");
-            sb.AppendLine($"{"Expected",-10} : {valueName} {comparisonSymbol} {threshold}");
-            sb.AppendLine($"{"Result",-10} : Failed ({value} is not {comparisonSymbol} {threshold})");
-            sb.AppendLine();
-
-            // Context (Why)
-            assertOutputHelper.BuildContextSection(sb, because);
-
-            // Fix (How)
-            var additionalOptions = new[]
-                                    {
-                                        $"Verify that '{valueName}' is calculated correctly to meet the condition", $"Check if the threshold value '{threshold}' is appropriate for this scenario", $"Review the logic that produces '{valueName}' to ensure it satisfies {valueName} {comparisonSymbol} {threshold}",
-                                        "Consider boundary conditions and edge cases in the code under test"
-                                    };
-
-            assertOutputHelper.BuildFixSection(sb, fix,
-                                               additionalOptions);
-
-            // Footer
-            assertOutputHelper.BuildFooter(sb);
-
-            return sb.ToString();
+            TestAssertions.Instance.IsLessThanOrEqual(value, threshold, because, fix, valueName, callerFilePath, callerMemberName, callerLineNumber, Assembly.GetCallingAssembly());
         }
     }
 }

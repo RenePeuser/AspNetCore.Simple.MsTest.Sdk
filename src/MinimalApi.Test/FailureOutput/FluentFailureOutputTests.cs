@@ -18,9 +18,9 @@ namespace MinimalApi.Test.FailureOutput
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("FailureOutput")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest FailureOutput")]
     public sealed class FluentFailureOutputTests : ApiTestBase
     {
         private const string ProfileUrl = "api/v1/persons/1/profile";

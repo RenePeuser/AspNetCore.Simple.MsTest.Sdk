@@ -12,7 +12,7 @@ namespace Core.Test.Core
     /// The comparison must always see the options as they are NOW, never a copy taken before that.
     /// </summary>
     [TestClass]
-    [TestCategory("JsonComparison")]
+    [TestCategory("MsTest JsonComparison")]
     [DoNotParallelize] // GlobalTestSdkSettings swaps the global settings.
     public sealed class JsonComparisonLateConfiguredOptionsTests
     {

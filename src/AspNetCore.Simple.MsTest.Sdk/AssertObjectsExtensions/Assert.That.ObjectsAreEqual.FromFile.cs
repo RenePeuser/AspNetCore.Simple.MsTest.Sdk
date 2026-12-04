@@ -529,56 +529,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
                                               [CallerMemberName] string callerMemberName = "",
                                               [CallerLineNumber] int callerLineNumber = 0)
         {
-            // Resolve embedded files once here - this avoids duplicate resolution later in the pipeline
-            var expectedFile = HttpClientAssertExtensions.GetService<IEmbeddedFileLocalizer>(callingAssembly).LocalizeResponseFile(expectedObjectAsJson, callerFilePath, callingAssembly);
-
-            // Resolve parameters in expected JSON once here - ready-to-use for comparison
-            var resolvedExpectedJson = HttpClientAssertExtensions.GetService<IParameterReplacer>(callingAssembly).ResolveParameters(expectedFile.Content, parameters);
-
-            var targetIsPrimitiveType = typeof(T).IsPrimitive || typeof(T).EqualsTo(typeof(string));
-
-            // For string types, parse the JSON to get the expected value
-            T? expectedValue = default;
-
-            if (typeof(T) == typeof(string) && !string.IsNullOrEmpty(resolvedExpectedJson))
-            {
-                try
-                {
-                    expectedValue = (T?)(object?)System.Text.Json.JsonSerializer.Deserialize<string>(resolvedExpectedJson);
-                }
-#pragma warning disable CA1031 // Do not catch general exception types
-                catch (System.Text.Json.JsonException)
-#pragma warning restore CA1031
-                {
-                    // If parsing fails, keep default
-                }
-            }
-
-            // Create context with preprocessed data - no further logic needed in AssertService
-            var context = new ObjectAssertContext<T>
-            {
-                CallerFilePath = callerFilePath,
-                CallerLineNumber = callerLineNumber,
-                CallerMemberName = callerMemberName,
-                CallingAssembly = callingAssembly,
-                Current = currentObject,
-                CurrentObject = currentObject,
-                CurrentResultParameterName = currentResultParameterName,
-                DifferenceFunc = differenceFunc,
-                DifferenceFilter = differenceFilter ?? (static _ => true),
-                ExpectedType = typeof(T),
-                ExpectedObjectAsJson = expectedObjectAsJson,
-                ExpectedResultFile = expectedFile,
-                ExpectedResultParameterName = expectedResultParameterName,
-                OrderFunc = orderFunc,
-                Parameters = parameters,
-                ResolvedExpectedJson = resolvedExpectedJson,
-                TypeIsPrimitiveType = targetIsPrimitiveType,
-                WriteResponse = writeResponse,
-                Expected = expectedValue,
-            };
-
-            ObjectsAreEqual(assert, context);
+            TestAssertions.Instance.ObjectsAreEqualToJson(expectedObjectAsJson, currentObject, orderFunc, title, callingAssembly, differenceFunc, curl, parameters, differenceFilter, writeResponse, expectedResultParameterName, currentResultParameterName, callerFilePath, callerMemberName, callerLineNumber);
         }
 
         // ============================================================

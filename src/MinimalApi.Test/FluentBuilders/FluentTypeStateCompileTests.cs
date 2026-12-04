@@ -28,9 +28,9 @@ namespace MinimalApi.Test.FluentBuilders
     /// </para>
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("Builder")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest Builder")]
     public sealed class FluentTypeStateCompileTests
     {
         private const string TypeStateFix = "Check the return types of the fluent entry points and of Accepts…: GET/DELETE return IHttpRequestConfiguring (no Accepts…), POST/PUT/PATCH/QUERY return IHttpBodyRequestConfiguring, and every Accepts… returns IHttpRequestConfiguring.";
@@ -212,6 +212,7 @@ namespace MinimalApi.Test.FluentBuilders
                            using System.Net.Http;
                            using System.Threading.Tasks;
                            using AspNetCore.Simple.MsTest.Sdk;
+                           using AspNetCore.Simple.Test.Sdk;
 
                            public static class Probe
                            {
@@ -244,7 +245,10 @@ namespace MinimalApi.Test.FluentBuilders
         {
             var platform = ((string?)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES") ?? string.Empty).Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries);
 
+            // Both assemblies of the package: the core (neutral namespace, as the package's Using brings it in)
+            // and the MSTest assembly (the namespace existing users still import).
             return platform.Append(typeof(IHttpRequestConfiguring).Assembly.Location)
+                           .Append(typeof(AssertThat).Assembly.Location)
                            .DistinctBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase)
                            .Select(path => (MetadataReference)MetadataReference.CreateFromFile(path))
                            .ToImmutableArray();

@@ -1,7 +1,5 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Text;
-using AspNetCore.Simple.MsTest.Sdk.AssertExtensions.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AspNetCore.Simple.MsTest.Sdk
@@ -27,6 +25,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
         /// <param name="callerMemberName">Auto-captured method name</param>
         /// <param name="callerLineNumber">Auto-captured line number</param>
         /// <exception cref="AssertFailedException">Always thrown</exception>
+        [MethodImpl(MethodImplOptions.NoInlining)]
         public static void Fail(this Assert _,
                                 string because,
                                 string fix,
@@ -35,31 +34,7 @@ namespace AspNetCore.Simple.MsTest.Sdk
                                 [CallerMemberName] string callerMemberName = "",
                                 [CallerLineNumber] int callerLineNumber = 0)
         {
-            var callingAssembly = Assembly.GetCallingAssembly();
-
-
-            var assertOutputHelper = HttpClientAssertExtensions.GetService<IAssertOutputHelper>(callingAssembly);
-            var sb = new StringBuilder();
-
-            assertOutputHelper.BuildHeader(sb, "ASSERTION FAILED - UNREACHABLE STATE");
-
-            assertOutputHelper.BuildTestInfoSection(sb, callerFilePath, callerMemberName,
-                                                    callerLineNumber);
-
-            assertOutputHelper.BuildProblemSection(sb, "The test reached a point it was never supposed to reach.");
-
-            if (!string.IsNullOrWhiteSpace(details))
-            {
-                assertOutputHelper.BuildDetailsSectionHeader(sb);
-                sb.AppendLine(details);
-                sb.AppendLine();
-            }
-
-            assertOutputHelper.BuildContextSection(sb, because);
-            assertOutputHelper.BuildFixSection(sb, fix);
-            assertOutputHelper.BuildFooter(sb);
-
-            throw new AssertFailedException(sb.ToString());
+            TestAssertions.Instance.Fail(because, fix, details, callerFilePath, callerMemberName, callerLineNumber, Assembly.GetCallingAssembly());
         }
     }
 }

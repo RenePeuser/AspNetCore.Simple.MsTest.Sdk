@@ -1,6 +1,5 @@
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MinimalApi.Api.Persons.V1;
 using MinimalApi.Test.Api.Persons.V1.Shared;
@@ -12,12 +11,12 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
     /// Uses the new AssertPostAsync overloads that accept TResult expectedResponse instead of JSON strings.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public partial class PersonCreateTestsObjectResponse : ApiTestBase
     {
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest POST")]
         public Task ObjectResponse_Should_Create_Person()
         {
             var personToCreate = TestHelpers.CreateValidPerson();
@@ -32,8 +31,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest POST")]
         public Task ObjectResponse_Should_Create_Person_With_Status_Code()
         {
             var personToCreate = TestHelpers.CreateValidPerson();
@@ -51,8 +50,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest POST")]
         public Task ObjectResponse_Should_Create_Person_Ignore_Id()
         {
             var personToCreate = TestHelpers.CreateValidPerson();
@@ -70,8 +69,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Create
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("POST")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest POST")]
         public Task Test_CSharp_Response_Creation()
         {
             var personToCreate = TestHelpers.CreateValidPerson();

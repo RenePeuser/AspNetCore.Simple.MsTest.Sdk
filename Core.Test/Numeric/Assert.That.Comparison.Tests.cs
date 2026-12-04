@@ -6,7 +6,7 @@ namespace Core.Test.Numeric
     /// Tests for Assert.That comparison methods: IsGreaterThan, IsGreaterThanOrEqual, IsLessThan, IsLessThanOrEqual
     /// </summary>
     [TestClass]
-    [TestCategory("Numeric")]
+    [TestCategory("MsTest Numeric")]
     public sealed class AssertThatComparisonTests
     {
         // ============================================================

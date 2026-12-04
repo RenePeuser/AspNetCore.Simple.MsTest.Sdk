@@ -20,7 +20,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
     /// already ignored before the filter runs.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public partial class PersonGetTestsDifferenceFilter : ApiTestBase
     {
         private const string PersonUrl = "api/v1/persons/1";
@@ -36,9 +36,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_Should_Ignore_Filtered_Difference()
         {
             // expected age is wrong (42 vs 99) - the per-assert filter drops the age difference
@@ -51,9 +51,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest DifferenceFilter")]
         public async Task PerAssertFilter_Should_Not_Hide_Unrelated_Difference()
         {
             // Name is wrong; the filter only ignores age, so the name difference must still fail the assert.
@@ -74,9 +74,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest DifferenceFilter")]
         public async Task GlobalFilter_Should_Ignore_Filtered_Difference()
         {
             // The global DifferenceFilter lives in the one TestSdkSettings instance - set it for this test
@@ -98,9 +98,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task GlobalFunc_And_PerAssertFilter_Should_Combine()
         {
             // id is wrong (ignored by the global IgnoreIdDifferences func) AND age is wrong
@@ -119,9 +119,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Get
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("GET")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest GET")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_That_Ignores_Everything_Should_Pass()
         {
             // Every field differs, but a filter that keeps nothing makes the assert pass.

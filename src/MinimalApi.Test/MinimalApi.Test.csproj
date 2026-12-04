@@ -22,6 +22,8 @@
 
     <ItemGroup>
         <ProjectReference Include="..\AspNetCore.Simple.MsTest.Sdk\AspNetCore.Simple.MsTest.Sdk.csproj"/>
+        <!-- The package ships the core inside lib/, so its users see it; in this repo it is referenced directly. -->
+        <ProjectReference Include="..\AspNetCore.Simple.Test.Sdk\AspNetCore.Simple.Test.Sdk.csproj"/>
         <ProjectReference Include="..\MinimalApi\MinimalApi.csproj"/>
         <ProjectReference Include="..\AspNetCore.Simple.MsTest.Sdk.Analyzers\AspNetCore.Simple.MsTest.Sdk.Analyzers.csproj"
                           OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
@@ -39,6 +41,20 @@
         <Analyzer Include="..\AspNetCore.Simple.MsTest.Sdk.Analyzers\bin\$(Configuration)\netstandard2.0\AspNetCore.Simple.MsTest.Sdk.Analyzers.dll"/>
         <Analyzer Include="..\AspNetCore.Simple.MsTest.Sdk.CodeFixes\bin\$(Configuration)\netstandard2.0\AspNetCore.Simple.MsTest.Sdk.CodeFixes.dll"/>
         <Analyzer Include="..\AspNetCore.Simple.MsTest.Sdk.CodeFixes\bin\$(Configuration)\netstandard2.0\System.Composition*.dll"/>
+    </ItemGroup>
+
+
+    <!-- Same as the package ships for its users: the neutral namespace of the core. -->
+    <ItemGroup>
+        <Using Include="AspNetCore.Simple.Test.Sdk"/>
+    </ItemGroup>
+
+    <!-- Every test of this project carries the category of its target framework, so one filter runs them all:
+         run dotnet test with the filter TestCategory=MsTest -->
+    <ItemGroup>
+        <AssemblyAttribute Include="Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute">
+            <_Parameter1>MsTest</_Parameter1>
+        </AssemblyAttribute>
     </ItemGroup>
 
 </Project>

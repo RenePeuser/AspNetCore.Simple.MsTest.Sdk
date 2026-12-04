@@ -24,7 +24,7 @@ namespace Controllers.Test.Rendering
     /// </summary>
     [TestClass]
     [DoNotParallelize]
-    [TestCategory("OutputRendering")]
+    [TestCategory("MsTest OutputRendering")]
     public sealed class OutputRenderingTests : ApiTestBase
     {
         // 500 ProblemDetails while the test expects success - an UNEXPECTED STATUS CODE output strategy.

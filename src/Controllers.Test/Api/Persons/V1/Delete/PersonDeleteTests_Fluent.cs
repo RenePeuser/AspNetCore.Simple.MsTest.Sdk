@@ -1,6 +1,5 @@
 using System.Net;
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Controllers.Api.Persons;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -13,8 +12,8 @@ namespace Controllers.Test.Api.Persons.V1.Delete
     public partial class PersonDeleteTests
     {
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("DELETE")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest DELETE")]
         public Task Fluent_Should_Delete_Person_NoContent()
         {
             return Client.AssertDelete("api/v1/persons/1")
@@ -23,8 +22,8 @@ namespace Controllers.Test.Api.Persons.V1.Delete
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("DELETE")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest DELETE")]
         public Task Fluent_Should_Delete_Person_With_Url_Placeholder()
         {
             // The body-less path used to send the url verbatim, so "$Id$" reached the server and 404'd.
@@ -35,8 +34,8 @@ namespace Controllers.Test.Api.Persons.V1.Delete
         }
 
         [TestMethod]
-        [TestCategory("Fluent")]
-        [TestCategory("DELETE")]
+        [TestCategory("MsTest Fluent")]
+        [TestCategory("MsTest DELETE")]
         public Task Fluent_Should_Delete_Person_With_Typed_Response()
         {
             // deletedAt is a wall-clock timestamp — the snapshot keeps a placeholder for it.

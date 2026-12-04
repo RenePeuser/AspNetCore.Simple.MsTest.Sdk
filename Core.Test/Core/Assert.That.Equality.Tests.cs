@@ -6,7 +6,7 @@ namespace Core.Test.Core
     /// Tests for Assert.That.AreEqual, AreNotEqual, AreSame, and AreNotSame
     /// </summary>
     [TestClass]
-    [TestCategory("Equality")]
+    [TestCategory("MsTest Equality")]
     public sealed class AssertThatEqualityTests
     {
         // ============================================================

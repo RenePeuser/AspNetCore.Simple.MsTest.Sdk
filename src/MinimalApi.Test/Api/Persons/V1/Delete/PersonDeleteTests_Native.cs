@@ -13,8 +13,8 @@ namespace MinimalApi.Test.Api.Persons.V1.Delete
     /// Tests both 204 NoContent and 200 OK with response body variants.
     /// </summary>
     [TestClass]
-    [TestCategory("MinimalApi")]
-    [TestCategory("DELETE")]
+    [TestCategory("MsTest MinimalApi")]
+    [TestCategory("MsTest DELETE")]
     public partial class PersonDeleteTests : ApiTestBase
     {
         // ============================================================
@@ -22,7 +22,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Delete
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Native")]
+        [TestCategory("MsTest Native")]
         public Task Native_Should_Delete_Person_NoContent()
         {
             // Non-generic AssertDeleteAsync expects 204 NoContent by default
@@ -30,7 +30,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Delete
         }
 
         [TestMethod]
-        [TestCategory("Native")]
+        [TestCategory("MsTest Native")]
         public Task Native_Should_Delete_Person_NoContent_With_Explicit_Status_Code()
         {
             // Explicit 204 validation
@@ -43,7 +43,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Delete
         // ============================================================
 
         [TestMethod]
-        [TestCategory("Native")]
+        [TestCategory("MsTest Native")]
         public Task Native_Should_Delete_Person_With_Response()
         {
             // Generic AssertDeleteAsync<T> expects typed response with 200 OK
@@ -53,7 +53,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Delete
         }
 
         [TestMethod]
-        [TestCategory("Native")]
+        [TestCategory("MsTest Native")]
         public Task Native_Should_Delete_Person_With_Response_Ignore_Response_Content()
         {
             // Just validate endpoint exists and returns correct type, ignore response content
@@ -61,7 +61,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Delete
         }
 
         [TestMethod]
-        [TestCategory("Native")]
+        [TestCategory("MsTest Native")]
         public Task Native_Should_Delete_Person_With_Response_Ignore_With_Explicit_Status()
         {
             // Validate endpoint + explicit status code, ignore response content

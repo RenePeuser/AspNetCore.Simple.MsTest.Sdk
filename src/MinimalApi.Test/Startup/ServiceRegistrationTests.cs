@@ -10,7 +10,7 @@ using MinimalApi.Test;
 namespace Sdc.Console.Test.Startup
 {
     [TestClass]
-    [TestCategory("Startup - ServiceRegistrations")]
+    [TestCategory("MsTest Startup - ServiceRegistrations")]
     public class ServiceRegistrationTests : ApiTestBase
     {
         [TestMethod]

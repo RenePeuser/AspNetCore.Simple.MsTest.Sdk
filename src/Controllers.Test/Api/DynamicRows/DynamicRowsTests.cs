@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using AspNetCore.Simple.MsTest.Sdk;
 using Controllers.Api.DynamicRows;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -22,8 +21,8 @@ namespace Controllers.Test.Api.DynamicRows
     /// stays red however often it is re-recorded. See <c>ComparisonJsonOptions</c>.
     /// </summary>
     [TestClass]
-    [TestCategory("Controller")]
-    [TestCategory("DictionaryPayload")]
+    [TestCategory("MsTest Controller")]
+    [TestCategory("MsTest DictionaryPayload")]
     public sealed class DynamicRowsTests : ApiTestBase
     {
         [TestMethod]

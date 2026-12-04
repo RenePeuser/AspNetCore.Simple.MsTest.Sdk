@@ -5,7 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace MinimalApi.Test.Api.NativeTypes
 {
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public class NativeTypesEndpointsTests : ApiTestBase
     {
         [TestMethod]

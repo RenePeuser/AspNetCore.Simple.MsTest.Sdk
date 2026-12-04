@@ -13,7 +13,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
     /// expected object is only tolerated when the filter drops it.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public partial class PersonUpdateTestsDifferenceFilter : ApiTestBase
     {
         private static Person PersonToUpdate()
@@ -26,9 +26,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("PUT")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest PUT")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task Put_PerAssertFilter_Should_Ignore_Filtered_Difference()
         {
             var personToUpdate = PersonToUpdate();
@@ -44,9 +44,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("PUT")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest PUT")]
+        [TestCategory("MsTest DifferenceFilter")]
         public async Task Put_PerAssertFilter_Should_Not_Hide_Unrelated_Difference()
         {
             var personToUpdate = PersonToUpdate();
@@ -65,9 +65,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("PATCH")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest PATCH")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task Patch_PerAssertFilter_Should_Ignore_Filtered_Difference()
         {
             var personToPatch = PersonToUpdate();
@@ -83,9 +83,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Update
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("PATCH")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest PATCH")]
+        [TestCategory("MsTest DifferenceFilter")]
         public async Task Patch_PerAssertFilter_Should_Not_Hide_Unrelated_Difference()
         {
             var personToPatch = PersonToUpdate();

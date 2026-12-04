@@ -22,7 +22,7 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
     /// ignored before the filter runs.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
+    [TestCategory("MsTest Minimal Api")]
     public partial class PersonQueryTestsDifferenceFilter : ApiTestBase
     {
         private const string SearchUrl = "api/v1/persons/search";
@@ -44,9 +44,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("QUERY")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest QUERY")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_Should_Ignore_Filtered_Difference()
         {
             var queryRequest = new
@@ -66,9 +66,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("QUERY")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest QUERY")]
+        [TestCategory("MsTest DifferenceFilter")]
         public async Task PerAssertFilter_Should_Not_Hide_Unrelated_Difference()
         {
             var queryRequest = new
@@ -91,9 +91,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("QUERY")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest QUERY")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task PerAssertFilter_That_Ignores_Everything_Should_Pass()
         {
             var queryRequest = new
@@ -120,9 +120,9 @@ namespace MinimalApi.Test.Api.Persons.V1.Query
         }
 
         [TestMethod]
-        [TestCategory("ObjectResponse")]
-        [TestCategory("QUERY")]
-        [TestCategory("DifferenceFilter")]
+        [TestCategory("MsTest ObjectResponse")]
+        [TestCategory("MsTest QUERY")]
+        [TestCategory("MsTest DifferenceFilter")]
         public Task DifferenceFilterOnly_Twin_Should_Ignore_Filtered_Difference()
         {
             var queryRequest = new

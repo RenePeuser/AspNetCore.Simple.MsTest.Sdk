@@ -5,7 +5,7 @@ namespace AspNetCore.Simple.MsTest.Sdk.Analyzers.Test
     ///
     /// <para>
     /// The analyzers key off the <c>[FluentBuilder]</c> attribute by its full display name
-    /// (<c>AspNetCore.Simple.MsTest.Sdk.FluentBuilderAttribute</c>), NOT off the real
+    /// (<c>AspNetCore.Simple.Test.Sdk.FluentBuilderAttribute</c>), NOT off the real
     /// SDK assembly. So the tests declare that exact type here and build only against this stub —
     /// isolated, fast, and free of the ASP.NET dependency graph.
     /// </para>
@@ -31,13 +31,13 @@ namespace AspNetCore.Simple.MsTest.Sdk.Analyzers.Test
                                      using System.Threading;
                                      using System.Threading.Tasks;
 
-                                     namespace AspNetCore.Simple.MsTest.Sdk
+                                     namespace AspNetCore.Simple.Test.Sdk
                                      {
                                          [AttributeUsage(AttributeTargets.Interface | AttributeTargets.Class, Inherited = true)]
                                          public sealed class FluentBuilderAttribute : Attribute { }
                                      }
 
-                                     namespace AspNetCore.Simple.MsTest.Sdk
+                                     namespace AspNetCore.Simple.Test.Sdk
                                      {
                                          [FluentBuilder]
                                          public interface IHttpBodyRequestConfiguring
@@ -89,7 +89,7 @@ namespace AspNetCore.Simple.MsTest.Sdk.Analyzers.Test
 
                                      namespace TestApp
                                      {
-                                         using AspNetCore.Simple.MsTest.Sdk;
+                                         using AspNetCore.Simple.Test.Sdk;
 
                                          public class Person { public int Id { get; set; } public string? Name { get; set; } }
 

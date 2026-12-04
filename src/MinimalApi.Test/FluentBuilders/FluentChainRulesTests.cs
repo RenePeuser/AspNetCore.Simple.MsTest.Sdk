@@ -22,9 +22,9 @@ namespace MinimalApi.Test.FluentBuilders
     /// filters compose. Every positive case is paired with a test that MUST fail.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Fluent")]
-    [TestCategory("Builder")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Fluent")]
+    [TestCategory("MsTest Builder")]
     public sealed class FluentChainRulesTests : ApiTestBase
     {
         private const string QueryByNameUrl = "api/v1/persons?name=$Name$";

@@ -12,8 +12,8 @@ namespace MinimalApi.Test.Api.Versioning
     ///     AMBIGUOUS ENDPOINT MATCH, or the version is ignored and the wrong response type is accepted.
     /// </summary>
     [TestClass]
-    [TestCategory("Minimal Api")]
-    [TestCategory("Api Versioning")]
+    [TestCategory("MsTest Minimal Api")]
+    [TestCategory("MsTest Api Versioning")]
     public class ApiVersioningQueryAndHeaderTests : ApiTestBase
     {
         private const string QueryUrl = "api/versioning-query/number";

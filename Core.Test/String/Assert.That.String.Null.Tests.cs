@@ -6,7 +6,7 @@ namespace Core.Test.String
     /// Tests for Assert.That string null/empty/whitespace methods
     /// </summary>
     [TestClass]
-    [TestCategory("String")]
+    [TestCategory("MsTest String")]
     public sealed class AssertThatStringNullTests
     {
         // ============================================================
