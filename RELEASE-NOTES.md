@@ -2,7 +2,7 @@
 
 ## 10.4.0 - xUnit v3 package
 
-**New package `AspNetCore.Simple.XUnit.Sdk`** - the same API snapshot testing for xUnit v3 (`xunit.v3`).
+**New package `AspNetCore.Simple.XUnit.V3.Sdk`** - the same API snapshot testing for xUnit v3 (`xunit.v3`).
 xUnit v2 is not supported.
 
 - The assert API is identical to the MSTest package: `Client.Assert*`, the fluent chain, `DynamicRequestLocator`,

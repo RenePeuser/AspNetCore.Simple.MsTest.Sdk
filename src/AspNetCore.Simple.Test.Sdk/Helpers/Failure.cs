@@ -24,7 +24,7 @@ namespace AspNetCore.Simple.Test.Sdk
         private static readonly string[] KnownAdapterAssemblies =
         [
             "AspNetCore.Simple.MsTest.Sdk",
-            "AspNetCore.Simple.XUnit.Sdk",
+            "AspNetCore.Simple.XUnit.V3.Sdk",
             "AspNetCore.Simple.NUnit.Sdk",
         ];
 

@@ -73,11 +73,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "XUnit", "XUnit", "{3E9D40D1
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "NUnit", "NUnit", "{ADCEFF5F-01A4-46FA-862E-9AB2B9C82582}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AspNetCore.Simple.XUnit.Sdk", "src\AspNetCore.Simple.XUnit.Sdk\AspNetCore.Simple.XUnit.Sdk.csproj", "{7597F1C0-FFC9-457D-9801-50C4F16EBCC6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AspNetCore.Simple.XUnit.V3.Sdk", "src\AspNetCore.Simple.XUnit.V3.Sdk\AspNetCore.Simple.XUnit.V3.Sdk.csproj", "{7597F1C0-FFC9-457D-9801-50C4F16EBCC6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MinimalApi.XUnit.Test", "src\MinimalApi.XUnit.Test\MinimalApi.XUnit.Test.csproj", "{9574EB6B-E331-4584-99D7-B51B73EFA7A5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MinimalApi.XUnit.V3.Test", "src\MinimalApi.XUnit.V3.Test\MinimalApi.XUnit.V3.Test.csproj", "{9574EB6B-E331-4584-99D7-B51B73EFA7A5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Controllers.XUnit.Test", "src\Controllers.XUnit.Test\Controllers.XUnit.Test.csproj", "{86F5AE1A-7E20-4B88-8A36-615F20366591}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Controllers.XUnit.V3.Test", "src\Controllers.XUnit.V3.Test\Controllers.XUnit.V3.Test.csproj", "{86F5AE1A-7E20-4B88-8A36-615F20366591}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -13,7 +13,7 @@
 > **AI-friendly assertions that let your AI assistant fix your tests.**  
 > Every failure includes context (`because`), guidance (`fix`), and structured output. Human-readable. AI-parseable.
 
-> **Using xUnit?** The same engine is available as [`AspNetCore.Simple.XUnit.Sdk`](https://www.nuget.org/packages/AspNetCore.Simple.XUnit.Sdk/) for **xUnit v3**. The assert API is identical; only the test attributes differ (`[Fact]` / `[Theory]` instead of `[TestMethod]`).
+> **Using xUnit?** The same engine is available as [`AspNetCore.Simple.XUnit.V3.Sdk`](https://www.nuget.org/packages/AspNetCore.Simple.XUnit.V3.Sdk/) for **xUnit v3**. The assert API is identical; only the test attributes differ (`[Fact]` / `[Theory]` instead of `[TestMethod]`).
 
 ---
 
@@ -2796,7 +2796,7 @@ Full walkthrough, the complete method idea collection, and design notes:
 
 The packages ship a [Claude Code skill](https://code.claude.com/docs/en/skills) that teaches an AI assistant how to write
 and fix tests with the exact version you reference: `aspnetcore-simple-mstest-sdk` (MsTest package) and
-`aspnetcore-simple-xunit-sdk` (XUnit package). Tell the build where your repository root is, once, in the
+`aspnetcore-simple-xunit-v3-sdk` (XUnit package). Tell the build where your repository root is, once, in the
 `Directory.Build.props`:
 
 ```xml

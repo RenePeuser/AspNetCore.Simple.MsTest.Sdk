@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsTestProject>true</IsTestProject>
+        <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+        <NoWarn>CA1515;CA1707;CA1054;CA1062;IDE0053;CA1861;CA2007;xUnit1051;xUnit1030;xUnit1004</NoWarn>
+    </PropertyGroup>
+
+    <!--Embedded files area-->
+    <ItemGroup>
+        <EmbeddedResource Include="**\*.txt" Exclude="bin\**\*;obj\**\*" />
+        <EmbeddedResource Include="**\*.json" Exclude="bin\**\*;obj\**\*;appsettings*.json;Legacy\**\*" />
+
+        <!-- Regression fixture for legacy projects whose RootNamespace differs from the AssemblyName.
+             LogicalName pins a resource name that does NOT start with "Controllers.XUnit.V3.Test.", so the
+             resource name cannot be mapped to its file on disk by stripping the assembly name.
+             See IResourceRootNamespaceResolver / LegacyRootNamespaceTests. -->
+        <EmbeddedResource Include="Legacy\V1\Results\LegacyRootNamespace.json" LogicalName="Pulse.Legacy.Root.Legacy.V1.Results.LegacyRootNamespace.json" />
+        <EmbeddedResource Include="**\*.sh" Exclude="bin\**\*;obj\**\*" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+        <PackageReference Include="Microsoft.Bcl.Cryptography" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" />
+        <PackageReference Include="xunit.runner.visualstudio" />
+        <PackageReference Include="xunit.v3" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\AspNetCore.Simple.XUnit.V3.Sdk\AspNetCore.Simple.XUnit.V3.Sdk.csproj" />
+
+        <!-- The package ships the core inside lib/, so its users see it; in this repo it is referenced directly. -->
+        <ProjectReference Include="..\AspNetCore.Simple.Test.Sdk\AspNetCore.Simple.Test.Sdk.csproj" />
+        <ProjectReference Include="..\AspNetCore.Simple.MsTest.Sdk.Analyzers\AspNetCore.Simple.MsTest.Sdk.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+        <ProjectReference Include="..\AspNetCore.Simple.MsTest.Sdk.CodeFixes\AspNetCore.Simple.MsTest.Sdk.CodeFixes.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+        <ProjectReference Include="..\Controllers\Controllers.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="appsettings.test.json">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+
+    <!-- Same as the package ships for its users: the neutral namespace of the core. -->
+    <ItemGroup>
+        <Using Include="AspNetCore.Simple.Test.Sdk" />
+        <Using Include="AspNetCore.Simple.XUnit.V3.Sdk" />
+    </ItemGroup>
+
+    <!-- Every test of this project carries the category of its target framework, so one filter runs them all:
+         <test>.exe -filter "/[XUnit=*]"  (empty trait value, so it shows as plain "XUnit" in the Test Explorer, like the MSTest categories) -->
+    <ItemGroup>
+        <AssemblyAttribute Include="Xunit.TraitAttribute">
+            <_Parameter1>XUnit</_Parameter1>
+            <_Parameter2></_Parameter2>
+        </AssemblyAttribute>
+    </ItemGroup>
+
+</Project>
