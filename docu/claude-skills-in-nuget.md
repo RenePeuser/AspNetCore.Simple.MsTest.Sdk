@@ -1,6 +1,6 @@
 # Claude Code skills in the NuGet packages
 
-`AspNetCore.Simple.MsTest.Sdk` and `AspNetCore.Simple.XUnit.Sdk` ship the [Claude Code skill](https://code.claude.com/docs/en/skills)
+`AspNetCore.Simple.MsTest.Sdk` and `AspNetCore.Simple.XUnit.V3.Sdk` ship the [Claude Code skill](https://code.claude.com/docs/en/skills)
 that explains how to use them **inside the `.nupkg`**. Code and skill come from one repository, one release and one
 version: a consumer on a given package version gets the skill of exactly that version.
 
@@ -17,7 +17,7 @@ NuGet with `PackageReference` never copies files into the consumer repository (t
 | Package | Skill (folder = `name` in `SKILL.md`) |
 |---|---|
 | `AspNetCore.Simple.MsTest.Sdk` | `aspnetcore-simple-mstest-sdk` |
-| `AspNetCore.Simple.XUnit.Sdk` | `aspnetcore-simple-xunit-sdk` |
+| `AspNetCore.Simple.XUnit.V3.Sdk` | `aspnetcore-simple-xunit-v3-sdk` |
 
 The skill is named like its package, so it is obvious where it comes from. Each skill consists of `SKILL.md` (rules,
 setup, how to write and fix tests) and `REFERENCE.md` (failure types, settings, `Assert.That` list).
@@ -90,7 +90,7 @@ Rules:
 ### Trying it locally
 
 ```bash
-dotnet pack src/AspNetCore.Simple.XUnit.Sdk/AspNetCore.Simple.XUnit.Sdk.csproj -c Release -o ./tmp-feed
+dotnet pack src/AspNetCore.Simple.XUnit.V3.Sdk/AspNetCore.Simple.XUnit.V3.Sdk.csproj -c Release -o ./tmp-feed
 ```
 
 Reference the package from a scratch project with `./tmp-feed` as source and build it with

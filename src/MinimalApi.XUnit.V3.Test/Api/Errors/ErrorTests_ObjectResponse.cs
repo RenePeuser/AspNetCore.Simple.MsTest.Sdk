@@ -1,0 +1,109 @@
+using System.Collections.Generic;
+using System.Net;
+using System.Threading.Tasks;
+using MinimalApi.Api.Persons.V1;
+using Xunit;
+
+namespace MinimalApi.XUnit.V3.Test.Api.Errors
+{
+    /// <summary>
+    /// Tests for error handling using object-based expectedResponse.
+    /// Uses the new AssertXAsErrorAsync overloads that accept TResult expectedResponse instead of JSON strings.
+    /// </summary>
+    [Trait("XUnit Minimal Api", "")]
+    [Trait("XUnit Errors", "")]
+    public partial class ErrorTestsObjectResponse : ApiTestBase
+    {
+        [Fact]
+        [Trait("XUnit ObjectResponse", "")]
+        [Trait("XUnit GET", "")]
+        public Task ObjectResponse_Should_Handle_NotFound_Error_On_Get()
+        {
+            var expectedError = new
+            {
+                Title = "Person for given Id does not exist",
+                Status = 404,
+                Detail = "The person with the Id: 999 does not exist",
+                Id = 999
+            };
+
+            return Client.AssertGetAsErrorAsync("api/v1/persons/999",
+                                                expectedError,
+                                                skipEndpointValidation: true,
+                                                expectedHttpStatusCode: HttpStatusCode.NotFound);
+        }
+
+        [Fact]
+        [Trait("XUnit ObjectResponse", "")]
+        [Trait("XUnit POST", "")]
+        public Task ObjectResponse_Should_Handle_BadRequest_Error_On_Post()
+        {
+            var invalidPerson = new { Name = "" };
+
+            var expectedError = new
+            {
+                StatusCode = 400,
+                Message = "Invalid request"
+            };
+
+            return Client.AssertPostAsErrorAsync("api/v1/persons",
+                                                 invalidPerson,
+                                                 expectedError,
+                                                 skipEndpointValidation: true,
+                                                 expectedHttpStatusCode: HttpStatusCode.BadRequest);
+        }
+
+        [Fact]
+        [Trait("XUnit ObjectResponse", "")]
+        [Trait("XUnit PUT", "")]
+        public Task ObjectResponse_Should_Handle_NotFound_Error_On_Put()
+        {
+            var personToUpdate = new
+            {
+                Name = "Test",
+                Age = 30
+            };
+
+            var expectedError = new
+            {
+                StatusCode = 404,
+                Message = "Person not found"
+            };
+
+            return Client.AssertPutAsErrorAsync("api/v1/persons/999",
+                                                personToUpdate,
+                                                expectedError,
+                                                skipEndpointValidation: true,
+                                                expectedHttpStatusCode: HttpStatusCode.NotFound);
+        }
+
+        [Fact]
+        [Trait("XUnit ObjectResponse", "")]
+        [Trait("XUnit DELETE", "")]
+        public Task ObjectResponse_Should_Handle_NotFound_Error_On_Delete()
+        {
+            var expectedError = new
+            {
+                StatusCode = 404,
+                Message = "Person not found"
+            };
+
+            return Client.AssertDeleteAsErrorAsync("api/v1/persons/999",
+                                                   expectedError,
+                                                   skipEndpointValidation: true,
+                                                   expectedHttpStatusCode: HttpStatusCode.NotFound);
+        }
+
+        [Fact]
+        [Trait("XUnit ObjectResponse", "")]
+        [Trait("XUnit QUERY", "")]
+        public Task ObjectResponse_Should_Handle_BadRequest_Error_On_Query()
+        {
+            // Note: Invalid fields are ignored by model binding, so we test that it returns success
+            // This test verifies the endpoint handles unknown fields gracefully
+            return Client.AssertQueryAsync<IEnumerable<Person>>(url: "api/v1/persons/search",
+                                                                payloadAsJson: /*lang=json,strict*/ "{\"name\":\"\",\"minAge\":null,\"maxAge\":null}",
+                                                                writeResponse: false);
+        }
+    }
+}

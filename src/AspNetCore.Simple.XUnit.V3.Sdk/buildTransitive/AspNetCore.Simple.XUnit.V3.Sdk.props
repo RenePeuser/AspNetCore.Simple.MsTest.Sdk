@@ -1,0 +1,10 @@
+<Project>
+
+    <!-- The types every test uses live in the framework-neutral core; the xUnit entry points (Assert.That, the
+         data attributes) live in AspNetCore.Simple.XUnit.V3.Sdk. Both namespaces are imported for the tests. -->
+    <ItemGroup>
+        <Using Include="AspNetCore.Simple.Test.Sdk" />
+        <Using Include="AspNetCore.Simple.XUnit.V3.Sdk" />
+    </ItemGroup>
+
+</Project>
