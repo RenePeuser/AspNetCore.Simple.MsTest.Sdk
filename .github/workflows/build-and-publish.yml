@@ -69,15 +69,25 @@ jobs:
             src/Controllers.Test/Controllers.Test.csproj \
             src/AspNetCore.Simple.MsTest.Sdk.Analyzers.Test/AspNetCore.Simple.MsTest.Sdk.Analyzers.Test.csproj \
             src/AspNetCore.Simple.MsTest.Sdk.CodeFixes.Test/AspNetCore.Simple.MsTest.Sdk.CodeFixes.Test.csproj; do
-            dotnet test "$project" --configuration Debug --no-build
+            dotnet test "$project" --configuration Debug --no-build \
+              --logger "trx;LogFileName=$(basename "$project" .csproj).trx" --results-directory test-results/mstest
           done
+
+      - name: MSTest summary
+        if: always()
+        run: python3 .github/scripts/trx_summary.py "MSTest" test-results/mstest
 
       # xUnit v3 test projects are Microsoft.Testing.Platform executables; `dotnet test` (VSTest mode) is refused on .NET 10,
       # so the built test assemblies are started directly. A failing test makes the process exit non-zero.
       - name: Test xUnit (Debug)
         run: |
-          dotnet src/MinimalApi.XUnit.V3.Test/bin/Debug/net10.0/MinimalApi.XUnit.V3.Test.dll
-          dotnet src/Controllers.XUnit.V3.Test/bin/Debug/net10.0/Controllers.XUnit.V3.Test.dll
+          mkdir -p test-results/xunit
+          dotnet src/MinimalApi.XUnit.V3.Test/bin/Debug/net10.0/MinimalApi.XUnit.V3.Test.dll -result-trx test-results/xunit/MinimalApi.XUnit.V3.Test.trx
+          dotnet src/Controllers.XUnit.V3.Test/bin/Debug/net10.0/Controllers.XUnit.V3.Test.dll -result-trx test-results/xunit/Controllers.XUnit.V3.Test.trx
+
+      - name: xUnit summary
+        if: always()
+        run: python3 .github/scripts/trx_summary.py "xUnit v3" test-results/xunit
 
       # TUnit projects are Microsoft.Testing.Platform executables as well and are started directly, too.
       - name: Test TUnit (Debug)
