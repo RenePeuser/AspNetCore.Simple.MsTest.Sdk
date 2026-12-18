@@ -28,6 +28,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Must run before GitVersion setup: `dotnet tool install` resolves the SDK via
+      # global.json (pinned, rollForward disabled), so the pinned SDK has to exist first.
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
       - name: Install GitVersion
         uses: gittools/actions/gitversion/setup@v3.1.1
         with:
@@ -43,11 +50,6 @@ jobs:
           echo "NuGetVersionV2: ${{ steps.gitversion.outputs.nuGetVersionV2 }}"
           echo "PreReleaseTag: ${{ steps.gitversion.outputs.preReleaseTag }}"
           echo "Is PreRelease: ${{ steps.gitversion.outputs.preReleaseTag != '' }}"
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          global-json-file: global.json
 
       - name: Restore
         run: dotnet restore
