@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <!--
+        The MinimalApi sample with XML as its ONLY transport format. Minimal api speaks json only, so
+        XmlSupport adds the three missing pieces: BindAsync reads XML request bodies, a group filter writes
+        every result as XML, the error middleware writes application/problem+xml.
+        Same routes as src/MinimalApi - the sdk has to test it without the tests changing.
+    -->
+    <PropertyGroup>
+        <NoWarn>CA1515;CA1024;CA1873;CA1000;CA1002;CA1812;CA1062</NoWarn>
+        <RootNamespace>MinimalApi.Xml</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Asp.Versioning.Http" />
+        <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" />
+        <PackageReference Include="AspNetCore.HealthChecks.UI.Client" />
+        <PackageReference Include="AspNetCore.HealthChecks.Uris" />
+        <PackageReference Include="AspNetCore.Simple.Sdk" />
+        <PackageReference Include="Extensions.Pack" />
+        <PackageReference Include="KubernetesClient" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+        <PackageReference Include="Microsoft.Bcl.Cryptography" />
+        <PackageReference Include="Swashbuckle.AspNetCore" />
+    </ItemGroup>
+
+</Project>

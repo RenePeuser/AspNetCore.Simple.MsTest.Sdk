@@ -1005,6 +1005,12 @@ namespace AspNetCore.Simple.Test.Sdk
 
         private static bool IsRawJson(string input)
         {
+            // Inline XML (AcceptsFromXmlString) is raw content as well - never a file reference
+            if (Serializer.Xml.XmlMediaType.LooksLikeXml(input))
+            {
+                return true;
+            }
+
             var trimmed = input.TrimStart();
 
             // Check for JSON objects and arrays

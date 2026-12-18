@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <!--
+        The Controllers sample api with XML as its ONLY transport format: the json formatters are removed,
+        requests and responses go through XmlSerializer, errors come back as application/problem+xml.
+        Same routes as src/Controllers - the sdk has to test it without the tests changing.
+    -->
+    <PropertyGroup>
+        <NoWarn>CA1515;CA1024;CA1002;CA2227;CA1819</NoWarn>
+        <RootNamespace>Controllers.Xml</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AspNetCore.Simple.Sdk" />
+        <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    </ItemGroup>
+</Project>

@@ -99,8 +99,19 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
             // not this method's business, and an unresolved reference was already rejected above.
             if (file.IsNull() ||
                 file.Resolved.IsFalse() ||
-                resolvedContent.IsNullOrWhiteSpace() ||
-                file.EmbeddedFileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase).IsFalse())
+                resolvedContent.IsNullOrWhiteSpace())
+            {
+                return;
+            }
+
+            if (file.EmbeddedFileName.EndsWith(".xml", StringComparison.OrdinalIgnoreCase))
+            {
+                EnsureWellFormedXml(file, resolvedContent, isPayload);
+
+                return;
+            }
+
+            if (file.EmbeddedFileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase).IsFalse())
             {
                 return;
             }
@@ -118,6 +129,30 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
                                                        resolvedContent,
                                                        isPayload,
                                                        exception);
+            }
+        }
+
+        private static void EnsureWellFormedXml(EmbeddedFileInfo file,
+                                                string resolvedContent,
+                                                bool isPayload)
+        {
+            try
+            {
+                _ = System.Xml.Linq.XDocument.Parse(resolvedContent);
+            }
+            catch (System.Xml.XmlException exception)
+            {
+                var kind = isPayload ? "PAYLOAD" : "SNAPSHOT";
+                var path = file.EmbeddedFile?.FullName;
+                var location = path.IsNotNullOrWhiteSpace() ? $"file:///{path.Replace('\\', '/')}:{exception.LineNumber}" : file.EmbeddedFileName;
+
+                throw Failure.Create($"""
+
+
+                                      {kind} IS NOT WELL-FORMED XML
+                                      File   : {location}
+                                      Parser : {exception.Message}
+                                      """);
             }
         }
     }

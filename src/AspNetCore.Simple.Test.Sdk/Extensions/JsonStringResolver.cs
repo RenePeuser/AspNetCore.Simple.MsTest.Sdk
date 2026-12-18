@@ -115,7 +115,7 @@ namespace AspNetCore.Simple.Test.Sdk
                                                        .Trim('"');
 
             // 5. If it is a json file then read the content of the file
-            if (trimmedJsonValue.EndWith(".json"))
+            if (trimmedJsonValue.EndWith(".json") || trimmedJsonValue.EndWith(".xml"))
             {
                 if (throwOnMissing.IsFalse())
                 {

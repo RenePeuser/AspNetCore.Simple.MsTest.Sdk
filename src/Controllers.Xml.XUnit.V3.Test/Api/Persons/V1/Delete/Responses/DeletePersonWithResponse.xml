@@ -1,0 +1,7 @@
+<DeletePersonResponse>
+  <Id>1</Id>
+  <Name>Son</Name>
+  <FirstName>Goku</FirstName>
+  <Deleted>true</Deleted>
+  <DeletedAt>2026-12-18T17:01:11.3777468Z</DeletedAt>
+</DeletePersonResponse>

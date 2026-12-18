@@ -9,6 +9,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <EmbeddedResource Include="**\*.txt" Exclude="bin\**\*;obj\**\*" />
         <EmbeddedResource Include="**\*.json" Exclude="bin\**\*;obj\**\*;appsettings*.json" />
     </ItemGroup>
 

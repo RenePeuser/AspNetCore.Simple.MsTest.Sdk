@@ -58,6 +58,8 @@ namespace AspNetCore.Simple.Test.Sdk
             var expectedResultFile = context.ExpectedResultFile;
             var targetIsPrimitiveType = context.TypeIsPrimitiveType;
 
+            RecordXmlSnapshot(context);
+
             // Get current result from context (already deserialized in AssertableHttpClient)
             var currentResult = context.CurrentResult;
 
@@ -156,6 +158,28 @@ namespace AspNetCore.Simple.Test.Sdk
             // Delegate to AssertService - it handles schema checks, value comparison, diff finding, and output building
             // Note: Exception handling (including TestSdkProblemDetailsException) is now done globally in AssertableHttpClient.AssertAsync
             assertService.ObjectsAreEqual(objectAssertContext);
+        }
+
+        /// <summary>
+        /// Write response for an *.xml snapshot: the file takes the XML the api wrote - see
+        /// <see cref="XmlSnapshotWriter"/>. The json writers only know *.json files.
+        /// </summary>
+        private void RecordXmlSnapshot<TResult>(HttpResponseContext<TResult> context)
+        {
+            var file = context.ExpectedResultFile;
+
+            if (Serializer.Xml.ContentFormats.OfFileName(file.EmbeddedFileName) != Serializer.Xml.ContentFormat.Xml ||
+                context.XmlContent.IsNullOrWhiteSpace() ||
+                context.CallingAssembly.IsCompiledInDebug().IsFalse() ||
+                writeResponseService.ShouldWriteResponse(context.WriteResponse, context.CallingAssembly).IsFalse())
+            {
+                return;
+            }
+
+            XmlSnapshotWriter.Write(file.EmbeddedFile,
+                                    context.XmlContent,
+                                    context.Parameters,
+                                    text => parameterReplacementService.ResolveParameters(text, context.Parameters));
         }
 
         private string BuildExpectedResultJson<TResult>(HttpResponseContext<TResult> context,

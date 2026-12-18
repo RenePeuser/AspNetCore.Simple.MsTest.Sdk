@@ -122,8 +122,8 @@ namespace AspNetCore.Simple.Test.Sdk
             // Fetch all manifest resource names from the assembly.
             var manifestResourceNames = declaringType.Assembly.GetManifestResourceNames();
 
-            // Filter to only include JSON files that contain the computed or provided path.
-            var useCases = manifestResourceNames.Where(file => file.Contains(currentPath) && file.EndWith(".json"))
+            // Filter to only include JSON (or, for an XML api, XML) files that contain the computed or provided path.
+            var useCases = manifestResourceNames.Where(file => file.Contains(currentPath) && (file.EndWith(".json") || file.EndWith(".xml")))
                                                 .Select(item => item.Split('.').TakeLast(2).Aggregate((a,
                                                                                                        b) => $"{a}.{b}"))
                                                 .ToImmutableList();

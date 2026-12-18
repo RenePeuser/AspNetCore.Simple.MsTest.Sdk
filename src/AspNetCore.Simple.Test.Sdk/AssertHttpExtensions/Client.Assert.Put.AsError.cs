@@ -29,7 +29,7 @@ namespace AspNetCore.Simple.Test.Sdk
                                                          parameters: [],
                                                          callingAssembly: callingAssembly,
                                                          writeResponse: writeResponse,
-                                                         expectedResultParameterName: expectedResult.Contains(".json") ? expectedResult : nameof(expectedResult),
+                                                         expectedResultParameterName: (expectedResult.Contains(".json") || expectedResult.Contains(".xml")) ? expectedResult : nameof(expectedResult),
                                                          callerFilePath: callerFilePath,
                                                          skipEndpointValidation: skipEndpointValidation,
                                                          expectedHttpStatusCode: expectedHttpStatusCode,

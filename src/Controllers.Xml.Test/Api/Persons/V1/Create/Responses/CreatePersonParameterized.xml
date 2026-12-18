@@ -1,0 +1,7 @@
+<Person>
+  <Id>1</Id>
+  <Name>$Name$</Name>
+  <FirstName>Goku</FirstName>
+  <Age>$Age$</Age>
+  <Emails />
+</Person>

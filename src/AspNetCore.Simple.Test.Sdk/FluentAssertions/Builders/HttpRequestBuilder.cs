@@ -1,14 +1,14 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Linq;
-using System.Net.Http;
 using System.Net;
+using System.Net.Http;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
-using System;
 using Argument.Check;
 
 namespace AspNetCore.Simple.Test.Sdk
@@ -64,6 +64,9 @@ namespace AspNetCore.Simple.Test.Sdk
         // engine would capture the builder's internal field expression instead.
         private string _bodyExpression = string.Empty;
 
+        // AcceptsMultipart: a multipart/form-data body. Excludes _body - the chain sets one body at most.
+        private MultipartForm? _multipartForm;
+
         internal HttpRequestBuilder(HttpClient client,
                                     HttpMethod method,
                                     string url,
@@ -115,6 +118,37 @@ namespace AspNetCore.Simple.Test.Sdk
             Throw.IfNullOrWhiteSpace(embeddedFileName);
 
             return WithBody(embeddedFileName, embeddedFileNameExpression);
+        }
+
+        public IHttpRequestConfiguring AcceptsFromXmlString(string bodyXml,
+                                                            [CallerArgumentExpression(nameof(bodyXml))] string bodyXmlExpression = "")
+        {
+            Throw.IfNullOrWhiteSpace(bodyXml);
+
+            // A payload starting with '<' is sent as application/xml unchanged - see XmlRequestBodyResolver
+            if (!Serializer.Xml.XmlMediaType.LooksLikeXml(bodyXml))
+            {
+                throw new ArgumentException($"AcceptsFromXmlString needs XML (starting with '<'), but got: {bodyXml}. Use AcceptsFromJsonString for json.", nameof(bodyXml));
+            }
+
+            return WithBody(bodyXml, bodyXmlExpression);
+        }
+
+        public IHttpRequestConfiguring AcceptsMultipart(Action<IMultipartFormConfiguring> configureForm,
+                                                        [CallerArgumentExpression(nameof(configureForm))] string configureFormExpression = "")
+        {
+            Throw.IfNull(configureForm);
+
+            var formBuilder = new MultipartFormBuilder(_callingAssembly, HttpClientAssertExtensions.JsonSerializerOptionsFor(_callingAssembly));
+            configureForm(formBuilder);
+
+            var form = formBuilder.Build();
+
+            return With(copy =>
+                        {
+                            copy._multipartForm = form;
+                            copy._bodyExpression = configureFormExpression;
+                        });
         }
 
         // ============================================================
@@ -497,7 +531,10 @@ namespace AspNetCore.Simple.Test.Sdk
                                               _callerLineNumber,
                                               statusCode,
                                               skipEndpointValidation: false,
-                                              validateRouteOnly: false);
+                                              validateRouteOnly: false)
+            {
+                MultipartForm = _multipartForm
+            };
         }
 
         public IHttpResponseConfiguring<T> Produces<T>(int statusCode)
@@ -514,7 +551,10 @@ namespace AspNetCore.Simple.Test.Sdk
                                               _callerMemberName,
                                               _callerLineNumber,
                                               statusCode,
-                                              skipEndpointValidation: false);
+                                              skipEndpointValidation: false)
+            {
+                MultipartForm = _multipartForm
+            };
         }
 
         public IHttpExpectationConfiguring Produces(int statusCode)

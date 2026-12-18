@@ -1,7 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Runtime.CompilerServices;
-using System;
 
 namespace AspNetCore.Simple.Test.Sdk
 {
@@ -53,6 +53,28 @@ namespace AspNetCore.Simple.Test.Sdk
         /// <summary>Sets the request body from an embedded-resource JSON file name.</summary>
         IHttpRequestConfiguring AcceptsFromEmbeddedJson(string embeddedFileName,
                                                         [CallerArgumentExpression(nameof(embeddedFileName))] string embeddedFileNameExpression = "");
+
+        /// <summary>
+        /// Sends <paramref name="bodyXml"/> exactly as written, as <c>application/xml</c> - for an XML api, or to
+        /// prove how it treats a body the sdk would never produce (invalid XML, an unknown element).
+        /// <para>
+        /// Not needed for a normal XML api: <c>Accepts(obj)</c>, <c>AcceptsFromJsonString</c> and
+        /// <c>AcceptsFromEmbeddedJson</c> are sent as XML automatically when the endpoint reads XML only.
+        /// </para>
+        /// </summary>
+        IHttpRequestConfiguring AcceptsFromXmlString(string bodyXml,
+                                                     [CallerArgumentExpression(nameof(bodyXml))] string bodyXmlExpression = "");
+
+        /// <summary>
+        /// Sends a <c>multipart/form-data</c> body - text fields, json parts and files - built in the lambda:
+        /// <code>
+        /// .AcceptsMultipart(form => form.WithField("description", "Contract")
+        ///                               .WithFile("file", bytes, "contract.pdf"))
+        /// </code>
+        /// The form needs at least one part. The curl output shows it as <c>--form</c> arguments.
+        /// </summary>
+        IHttpRequestConfiguring AcceptsMultipart(Action<IMultipartFormConfiguring> configureForm,
+                                                 [CallerArgumentExpression(nameof(configureForm))] string configureFormExpression = "");
 
         // ============================================================
         // Parameters / headers — same as IHttpRequestConfiguring, but the body stays open.

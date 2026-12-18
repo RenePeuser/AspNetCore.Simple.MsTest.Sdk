@@ -105,8 +105,15 @@ namespace AspNetCore.Simple.Test.Sdk
     /// Inherits from ObjectAssertContext to reuse comparison logic.
     /// </summary>
     /// <typeparam name="TResult">The expected result type</typeparam>
-    public record HttpAssertContext<TResult> : ObjectAssertContext<TResult>, IHttpAssertContext
+    public record HttpAssertContext<TResult> : ObjectAssertContext<TResult>, IHttpAssertContext, IMultipartFormCarrier
     {
+        /// <summary>
+        /// The multipart/form-data body of a fluent <c>AcceptsMultipart</c> chain - sent instead of the payload.
+        /// </summary>
+        internal MultipartForm? MultipartForm { get; init; }
+
+        MultipartForm? IMultipartFormCarrier.MultipartForm => MultipartForm;
+
         /// <summary>
         /// The HttpClient instance to use for making the request.
         /// </summary>

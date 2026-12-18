@@ -91,6 +91,25 @@ namespace AspNetCore.Simple.Test.Sdk
                 yield return $"--header '{requestMessageHeader.Key}: {requestMessageHeader.Value.Flatten(", ")}'";
             }
 
+            if (httpRequestMessage.Options.TryGetValue(HttpRequestMessageBuilder.SentMultipartForm, out var sentMultipartForm))
+            {
+                // curl sets "Content-Type: multipart/form-data; boundary=…" itself for --form
+                foreach (var formArgument in sentMultipartForm.ToCurlArguments())
+                {
+                    yield return formArgument;
+                }
+
+                yield break;
+            }
+
+            if (httpRequestMessage.Options.TryGetValue(HttpRequestMessageBuilder.SentXmlBody, out var sentXmlBody))
+            {
+                yield return "--header 'Content-Type: application/xml'";
+                yield return $"--data-raw '{sentXmlBody}'";
+
+                yield break;
+            }
+
             if (payloadAsJson.IsNotNullOrWhiteSpace())
             {
                 string flattenedJson;

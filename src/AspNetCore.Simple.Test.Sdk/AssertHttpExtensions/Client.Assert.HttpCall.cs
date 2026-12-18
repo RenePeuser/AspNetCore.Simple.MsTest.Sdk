@@ -8,6 +8,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using AspNetCore.Simple.Test.Sdk.Serializer.Xml;
 using AspNetCore.Simple.Test.Sdk.Validation;
 using Extensions.Pack;
 
@@ -35,6 +36,7 @@ namespace AspNetCore.Simple.Test.Sdk
                                                        HttpStatusCode? expectedHttpStatusCode = null,
                                                        IReadOnlyDictionary<string, string>? requestHeaders = null,
                                                        bool fluentParameters = false,
+                                                       MultipartForm? multipartForm = null,
                                                        CancellationToken cancellationToken = default,
                                                        [CallerMemberName] string callerMemberName = "",
                                                        [CallerLineNumber] int callerLineNumber = 0)
@@ -96,6 +98,7 @@ namespace AspNetCore.Simple.Test.Sdk
                 IgnoreResponse = false,
                 SkipEndpointValidation = skipEndpointValidation,
                 ValidateRouteOnly = validateRouteOnly,
+                MultipartForm = multipartForm,
                 ExpectedHttpStatusCode = expectedHttpStatusCode,
                 Expected = null,
                 RequestHeaders = requestHeaders,
@@ -261,6 +264,7 @@ namespace AspNetCore.Simple.Test.Sdk
                                                                          Predicate<Difference>? differenceFilter = null,
                                                                          IReadOnlyDictionary<string, string>? requestHeaders = null,
                                                                          bool fluentParameters = false,
+                                                                         MultipartForm? multipartForm = null,
                                                                          CancellationToken cancellationToken = default,
                                                                          [CallerArgumentExpression(nameof(payloadAsJson))]
                                                                          string payloadAsJsonParameterName = "",
@@ -311,7 +315,7 @@ namespace AspNetCore.Simple.Test.Sdk
             // object - it is an empty snapshot waiting to be written. Treating it as one routes the
             // request to the C# writer, which refuses *.json, while both json writers refuse the
             // generator mode: no writer claims the request and the snapshot is silently never written.
-            var expectationIsSnapshotFile = expectedResultFile.EmbeddedFileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase);
+            var expectationIsSnapshotFile = ContentFormats.OfFileName(expectedResultFile.EmbeddedFileName) != ContentFormat.Unknown;
 
             var detectedIsEmptyAnonymous = (isEmptyAnonymous ?? (resolvedExpectedJson == "{}")) &&
                                            expectationIsSnapshotFile.IsFalse();
@@ -352,6 +356,7 @@ namespace AspNetCore.Simple.Test.Sdk
                 IgnoreResponse = ignoreResponse,
                 SkipEndpointValidation = skipEndpointValidation,
                 ValidateRouteOnly = validateRouteOnly,
+                MultipartForm = multipartForm,
                 ExpectedHttpStatusCode = expectedHttpStatusCode,
                 Expected = default,
                 IsEmptyAnonymousObjectForCodeGeneration = detectedIsEmptyAnonymous,

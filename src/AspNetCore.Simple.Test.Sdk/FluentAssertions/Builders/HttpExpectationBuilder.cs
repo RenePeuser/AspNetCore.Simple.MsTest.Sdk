@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Linq;
-using System.Net.Http;
 using System.Net;
+using System.Net.Http;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -42,6 +42,9 @@ namespace AspNetCore.Simple.Test.Sdk
         private readonly string? _body;
 
         private readonly string _bodyExpression;
+
+        // The AcceptsMultipart form - set by the request builder, copied along by MemberwiseClone.
+        internal MultipartForm? MultipartForm { get; init; }
 
         private readonly ImmutableList<(string Key, object? Value)> _parameters;
 
@@ -94,7 +97,10 @@ namespace AspNetCore.Simple.Test.Sdk
                                                                      _callerLineNumber,
                                                                      _expectedStatusCode,
                                                                      _skipEndpointValidation,
-                                                                     validateRouteOnly: true);
+                                                                     validateRouteOnly: true)
+            {
+                MultipartForm = MultipartForm
+            };
 
             return responseBuilder.ExpectedResponse(expected, expectedExpression);
         }
@@ -135,7 +141,8 @@ namespace AspNetCore.Simple.Test.Sdk
                                                cancellationToken: cancellationToken,
                                                fluentParameters: true,
                                                callerMemberName: _callerMemberName,
-                                               callerLineNumber: _callerLineNumber);
+                                               callerLineNumber: _callerLineNumber,
+                                               multipartForm: MultipartForm);
         }
     }
 }

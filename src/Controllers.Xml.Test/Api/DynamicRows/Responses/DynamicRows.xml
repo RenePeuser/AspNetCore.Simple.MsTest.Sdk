@@ -1,0 +1,12 @@
+<DynamicRowsResponse>
+  <Page>
+    <Items>
+      <Item>
+        <Transition>FC_TOP_GBS_SMO</Transition>
+        <Comment>Volume increase ME</Comment>
+        <Amount>30499.0</Amount>
+      </Item>
+    </Items>
+    <TotalItems>1</TotalItems>
+  </Page>
+</DynamicRowsResponse>

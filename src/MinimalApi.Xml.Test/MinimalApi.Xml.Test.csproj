@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!-- POC: the MinimalApi suite, unchanged, against the XML-only variant of the api. -->
+        <RootNamespace>MinimalApi.Xml.Test</RootNamespace>
+        <NoWarn>CA1515;CA1707;CA1054;CA1062;MSTEST0016;IDE0053</NoWarn>
+    </PropertyGroup>
+
+    <!--Embedded files area-->
+    <ItemGroup>
+        <EmbeddedResource Include="**\*.txt" Exclude="bin\**\*;obj\**\*"/>
+        <EmbeddedResource Include="**\*.xml" Exclude="bin\**\*;obj\**\*" />
+        <EmbeddedResource Include="**\*.json" Exclude="bin\**\*;obj\**\*;appsettings*.json"/>
+        <EmbeddedResource Include="**\*.sh" Exclude="bin\**\*;obj\**\*"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing"/>
+        <PackageReference Include="MSTest"/>
+        <PackageReference Include="coverlet.collector">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\AspNetCore.Simple.MsTest.Sdk\AspNetCore.Simple.MsTest.Sdk.csproj"/>
+        <!-- The package ships the core inside lib/, so its users see it; in this repo it is referenced directly. -->
+        <ProjectReference Include="..\AspNetCore.Simple.Test.Sdk\AspNetCore.Simple.Test.Sdk.csproj"/>
+        <ProjectReference Include="..\MinimalApi.Xml\MinimalApi.Xml.csproj"/>
+        <ProjectReference Include="..\AspNetCore.Simple.MsTest.Sdk.Analyzers\AspNetCore.Simple.MsTest.Sdk.Analyzers.csproj"
+                          OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
+        <!-- CodeFixes as an Analyzer asset too, so the MSTESTSDK001 lightbulb quick-fix ("await …ExecuteAsync()")
+             shows up live in VS/Rider within THIS solution — not just the red squiggle. The analyzer alone
+             produces the diagnostic; without this reference there is no fix to offer. -->
+        <ProjectReference Include="..\AspNetCore.Simple.MsTest.Sdk.CodeFixes\AspNetCore.Simple.MsTest.Sdk.CodeFixes.csproj"
+                          OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="Exists('..\AspNetCore.Simple.MsTest.Sdk.Analyzers\bin\$(Configuration)\netstandard2.0\AspNetCore.Simple.MsTest.Sdk.Analyzers.dll') and Exists('..\AspNetCore.Simple.MsTest.Sdk.CodeFixes\bin\$(Configuration)\netstandard2.0\AspNetCore.Simple.MsTest.Sdk.CodeFixes.dll')">
+        <!-- Explicit Analyzer items make design-time/live Roslyn load the local analyzer + code-fix outputs
+             (and the MEF dependency DLLs) directly, instead of relying only on project-to-project analyzer
+             references that are sufficient for build but can fail to light up editor squiggles/lightbulbs. -->
+        <Analyzer Include="..\AspNetCore.Simple.MsTest.Sdk.Analyzers\bin\$(Configuration)\netstandard2.0\AspNetCore.Simple.MsTest.Sdk.Analyzers.dll"/>
+        <Analyzer Include="..\AspNetCore.Simple.MsTest.Sdk.CodeFixes\bin\$(Configuration)\netstandard2.0\AspNetCore.Simple.MsTest.Sdk.CodeFixes.dll"/>
+        <Analyzer Include="..\AspNetCore.Simple.MsTest.Sdk.CodeFixes\bin\$(Configuration)\netstandard2.0\System.Composition*.dll"/>
+    </ItemGroup>
+
+
+    <!-- Same as the package ships for its users: the neutral namespace of the core. -->
+    <ItemGroup>
+        <Using Include="AspNetCore.Simple.Test.Sdk"/>
+    </ItemGroup>
+
+    <!-- Every test of this project carries the category of its target framework, so one filter runs them all:
+         run dotnet test with the filter TestCategory=MsTest -->
+    <ItemGroup>
+        <AssemblyAttribute Include="Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute">
+            <_Parameter1>MsTest</_Parameter1>
+        </AssemblyAttribute>
+    </ItemGroup>
+
+</Project>

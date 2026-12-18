@@ -73,7 +73,7 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
             {
                 // Primitive type: Allow literal values like "String only" or "42"
                 // But if it looks like a file reference (contains dots/slashes), require .json
-                if (LooksLikeFileReference(trimmed) && !trimmed.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                if (LooksLikeFileReference(trimmed) && !HasSnapshotExtension(trimmed))
                 {
                     var suggestedFix = $"{trimmed}.json";
 
@@ -91,7 +91,7 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
             else
             {
                 // Complex type: MUST have .json extension (we already checked for raw JSON above)
-                if (!trimmed.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                if (!HasSnapshotExtension(trimmed))
                 {
                     var suggestedFix = $"{trimmed}.json";
 
@@ -104,6 +104,13 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
                     throw Failure.Create(errorMessage);
                 }
             }
+        }
+
+        // *.xml is the file of an XML api - whether it fits the endpoint is checked by the endpoint validation.
+        private static bool HasSnapshotExtension(string input)
+        {
+            return input.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ||
+                   input.EndsWith(".xml", StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool LooksLikeFileReference(string input)
@@ -222,6 +229,12 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
 
         private static bool IsRawJson(string input)
         {
+            // Inline XML (AcceptsFromXmlString) is raw content as well - never a file reference
+            if (Serializer.Xml.XmlMediaType.LooksLikeXml(input))
+            {
+                return true;
+            }
+
             var trimmed = input.TrimStart();
 
             // Check for JSON objects and arrays

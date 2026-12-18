@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using AspNetCore.Simple.Test.Sdk.Helpers;
+using AspNetCore.Simple.Test.Sdk.Serializer.Xml;
 using AspNetCore.Simple.Test.Sdk.Tables;
 using Extensions.Pack;
 using Microsoft.AspNetCore.Http;
@@ -62,6 +63,18 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
                                          EndpointInfo endpoint,
                                          Type expectedType,
                                          ImmutableDictionary<int, Type> relevantStatusCodes);
+
+        /// <summary>
+        /// Builds the error message for a payload or snapshot file whose format (.json / .xml) is not the
+        /// format the endpoint reads or writes.
+        /// </summary>
+        string BuildContentFormatMismatch(IHttpAssertContext context,
+                                          EndpointInfo endpoint,
+                                          string role,
+                                          string fileName,
+                                          ContentFormat fileFormat,
+                                          ContentFormat apiFormat,
+                                          string declared);
 
         /// <summary>
         /// Builds error message for test type mismatch (success vs error).
@@ -289,6 +302,52 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
             sb.AppendLine(textDecorator.Success($"{argumentIndent}expectedHttpStatusCode: HttpStatusCode.NoContent);"));
             sb.AppendLine();
 
+            sb.AppendLine(textDecorator.Error("══════════════════════════════════════════════════════════════"));
+
+            return sb.ToString();
+        }
+
+        public string BuildContentFormatMismatch(IHttpAssertContext context,
+                                                 EndpointInfo endpoint,
+                                                 string role,
+                                                 string fileName,
+                                                 ContentFormat fileFormat,
+                                                 ContentFormat apiFormat,
+                                                 string declared)
+        {
+            var sb = new StringBuilder();
+            var fileKind = fileFormat.ToString().ToUpperInvariant();
+            var apiKind = apiFormat.ToString().ToUpperInvariant();
+            var extension = apiFormat == ContentFormat.Xml ? ".xml" : ".json";
+            var suggestion = System.IO.Path.ChangeExtension(fileName.Trim().Trim('"'), extension);
+
+            sb.AppendLine();
+            sb.AppendLine();
+            sb.AppendLine(textDecorator.Error("══════════════════════════════════════════════════════════════"));
+            sb.AppendLine(textDecorator.Error(OutputSymbol.Failure, $"{role.ToUpperInvariant()} FORMAT MISMATCH: {fileKind} FILE FOR AN {apiKind} ENDPOINT"));
+            sb.AppendLine(textDecorator.Error("══════════════════════════════════════════════════════════════"));
+            sb.AppendLine();
+
+            BuildTestInfo(sb, context);
+            sb.AppendLine();
+
+            sb.AppendLine(textDecorator.SectionTitle(OutputSymbol.Warning, "Failure Details"));
+            sb.AppendLine(textDecorator.Dim("──────────────────────────────────────────────────────────────"));
+            sb.AppendLine();
+            sb.AppendLine($"The {role.ToLowerInvariant()} file '{textDecorator.Error(fileName)}' is {fileKind}, but the endpoint {(role == "Payload" ? "reads" : "writes")} {textDecorator.Success(apiKind)}.");
+            sb.AppendLine($"{"Declared",-10} : {declared}");
+            sb.AppendLine();
+            sb.AppendLine("An XML api is tested with *.xml payloads and *.xml snapshots, a json api with *.json - never a mix.");
+            sb.AppendLine(textDecorator.Dim("Note: No HTTP call was made. Validation failed before executing the request."));
+            sb.AppendLine();
+
+            BuildHttpCallTable(sb, context, "Endpoint Validation Failed", endpoint);
+
+            sb.AppendLine();
+            sb.AppendLine(textDecorator.SectionTitle(OutputSymbol.Success, "Suggested Fix"));
+            sb.AppendLine(textDecorator.Dim("──────────────────────────────────────────────────────────────"));
+            sb.AppendLine();
+            sb.AppendLine($"Use {textDecorator.Success($"\"{suggestion}\"")} instead of {textDecorator.Error($"\"{fileName.Trim().Trim('\"')}\"")}.");
             sb.AppendLine(textDecorator.Error("══════════════════════════════════════════════════════════════"));
 
             return sb.ToString();
@@ -736,21 +795,24 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
                 }
             }
 
+            // A multipart call has no json payload - show the form's parts instead
+            if (context is IMultipartFormCarrier { MultipartForm: { } form })
+            {
+                return Truncate(form.Describe());
+            }
+
             // Otherwise, try to show the JSON content (truncated if too long)
             if (context.PayloadAsJson.IsNotNullOrWhiteSpace())
             {
-                var json = context.PayloadAsJson;
-
-                // Truncate if too long
-                if (json.Length > 100)
-                {
-                    return string.Concat(json.AsSpan(0, 100), "...");
-                }
-
-                return json;
+                return Truncate(context.PayloadAsJson);
             }
 
             return string.Empty;
+        }
+
+        private static string Truncate(string text)
+        {
+            return text.Length > 100 ? string.Concat(text.AsSpan(0, 100), "...") : text;
         }
 
         private string DecorateStatusCode(string statusCode)

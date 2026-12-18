@@ -2,7 +2,6 @@ using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
-using System.Threading;
 using System.Threading.Tasks;
 using AspNetCore.Simple.Test.Sdk.AssertExtensions.Helpers;
 using AspNetCore.Simple.Test.Sdk.Outputs.Builders;
@@ -177,6 +176,11 @@ namespace AspNetCore.Simple.Test.Sdk
             // at the first character only and report a structure mismatch for a plain syntax error.
             EnsureReferencedFilesAreParseable(context);
 
+            // An *.xml snapshot holds the XML the api writes. It is compared as the json that XML stands for - the
+            // very conversion the response goes through - so both sides of the diff are shaped the same way.
+            context = ConvertXmlSnapshot(context);
+            reporter.Context = context;
+
             // 1. Validate endpoint request to real world
             endpointValidator.Validate<TResult>(context, routeOnly: context.ValidateRouteOnly);
 
@@ -185,6 +189,12 @@ namespace AspNetCore.Simple.Test.Sdk
 
             // 3. Minimal data preparation
             var contentAsString = await httpResponseMessage.Content.ReadAsStringAsync(context.CancellationToken).ConfigureAwait(false);
+
+            // An XML api is compared exactly like a json api: its body becomes the json the same api would
+            // have written, shaped by TResult. From here on nothing knows the body was XML.
+            var xmlContent = XmlContentOf(httpResponseMessage, contentAsString);
+            contentAsString = ConvertXmlBody<TResult>(httpResponseMessage, contentAsString, context);
+
             var resolvedParametersJsonString = parameterReplacementService.ResolveParameters(contentAsString, context.Parameters);
             var absoluteUrl = httpResponseMessage.RequestMessage?.RequestUri?.AbsoluteUri ?? string.Empty;
 
@@ -232,6 +242,7 @@ namespace AspNetCore.Simple.Test.Sdk
                 CallingAssembly = context.CallingAssembly,
                 Client = context.Client,
                 ContentAsString = contentAsString,
+                XmlContent = xmlContent,
                 ContentAsStringParameterized = resolvedParametersJsonString,
                 Current = currentResult,
                 CurrentObject = currentResult,
@@ -285,6 +296,88 @@ namespace AspNetCore.Simple.Test.Sdk
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Converts an XML body (by the response Content-Type, never by guessing) into json. The body is
+        /// shaped by TResult only when the status code is the expected one - an unexpected error body has
+        /// nothing to do with TResult and is converted without a type. A body that is no well-formed XML
+        /// stays as it is; ContentFormatValidationStep then reports it.
+        /// </summary>
+        private string ConvertXmlBody<TResult>(System.Net.Http.HttpResponseMessage httpResponseMessage,
+                                               string contentAsString,
+                                               HttpAssertContext<TResult> context)
+        {
+            if (contentAsString.IsNullOrWhiteSpace() ||
+                Serializer.Xml.XmlMediaType.IsXml(httpResponseMessage.Content.Headers.ContentType?.ToString()).IsFalse())
+            {
+                return contentAsString;
+            }
+
+            var statusMatches = context.ExpectedHttpStatusCode.HasValue
+                                    ? httpResponseMessage.StatusCode == context.ExpectedHttpStatusCode.Value
+                                    : httpResponseMessage.IsSuccessStatusCode == context.IsSuccessStatusCode;
+
+            var bodyType = statusMatches ? typeof(TResult) : typeof(object);
+
+            try
+            {
+                return Serializer.Xml.XmlToJsonConverter.Convert(contentAsString, bodyType, jsonSerializerOptions);
+            }
+            catch (System.Xml.XmlException)
+            {
+                return contentAsString;
+            }
+        }
+
+        /// <summary>The body as the api wrote it, when it is well-formed XML (by the response Content-Type).</summary>
+        private static string? XmlContentOf(System.Net.Http.HttpResponseMessage httpResponseMessage,
+                                            string contentAsString)
+        {
+            if (contentAsString.IsNullOrWhiteSpace() ||
+                Serializer.Xml.XmlMediaType.IsXml(httpResponseMessage.Content.Headers.ContentType?.ToString()).IsFalse())
+            {
+                return null;
+            }
+
+            try
+            {
+                _ = System.Xml.Linq.XDocument.Parse(contentAsString);
+
+                return contentAsString;
+            }
+            catch (System.Xml.XmlException)
+            {
+                return null;
+            }
+        }
+
+        private HttpAssertContext<TResult> ConvertXmlSnapshot<TResult>(HttpAssertContext<TResult> context)
+        {
+            var file = context.ExpectedResultFile;
+
+            if (file.IsNull() ||
+                file.Resolved.IsFalse() ||
+                Serializer.Xml.ContentFormats.OfFileName(file.EmbeddedFileName) != Serializer.Xml.ContentFormat.Xml)
+            {
+                return context;
+            }
+
+            // The parameters are resolved on the XML text - a typed element like <Id>$Id$</Id> only converts after.
+            var xml = context.ResolvedExpectedJson;
+
+            if (xml.IsNullOrWhiteSpace() || xml.Contains("IgnoreResponse", StringComparison.Ordinal))
+            {
+                return context;
+            }
+
+            var json = Serializer.Xml.XmlToJsonConverter.Convert(xml, typeof(TResult), jsonSerializerOptions);
+
+            return context with
+            {
+                ExpectedResultFile = file with { Content = json },
+                ResolvedExpectedJson = json
+            };
         }
 
         private void EnsureReferencedFilesAreParseable<TResult>(HttpAssertContext<TResult> context)

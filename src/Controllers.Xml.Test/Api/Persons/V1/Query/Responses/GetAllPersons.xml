@@ -1,0 +1,34 @@
+<ArrayOfPerson>
+  <Person>
+    <Id>1</Id>
+    <Name>Son</Name>
+    <FirstName>Goku</FirstName>
+    <Age>99</Age>
+    <Emails>
+      <Email>
+        <EmailAddress>alf@gmx.de</EmailAddress>
+        <Type>GMX</Type>
+      </Email>
+      <Email>
+        <EmailAddress>abc@hotmail.de</EmailAddress>
+        <Type>Microsoft</Type>
+      </Email>
+    </Emails>
+  </Person>
+  <Person>
+    <Id>2</Id>
+    <Name>Vegeta</Name>
+    <FirstName>Unknown</FirstName>
+    <Age>77</Age>
+    <Emails>
+      <Email>
+        <EmailAddress>abc@gmx.de</EmailAddress>
+        <Type>GMX</Type>
+      </Email>
+      <Email>
+        <EmailAddress>maxmustermann@hotmail.de</EmailAddress>
+        <Type>Microsoft</Type>
+      </Email>
+    </Emails>
+  </Person>
+</ArrayOfPerson>

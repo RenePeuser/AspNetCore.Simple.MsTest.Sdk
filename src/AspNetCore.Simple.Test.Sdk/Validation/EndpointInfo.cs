@@ -72,5 +72,23 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
         /// - "PersonEndpoints.cs:MapPersonEndpoints"
         /// </summary>
         public string? SourceLocation { get; init; }
+
+        /// <summary>
+        /// The CLR type of the request body ([FromBody] parameter, or Accepts&lt;T&gt;() in Minimal API).
+        /// Needed to transcode a json payload into the format the endpoint reads (XML).
+        /// </summary>
+        public Type? RequestBodyType { get; init; }
+
+        /// <summary>
+        /// The request content types the endpoint declares ([Consumes] / Accepts&lt;T&gt;("application/xml")).
+        /// Empty when it declares none.
+        /// </summary>
+        public ImmutableList<string> RequestContentTypes { get; init; } = ImmutableList<string>.Empty;
+
+        /// <summary>
+        /// The response content types the endpoint declares ([Produces] / Produces&lt;T&gt;(..., "application/xml")).
+        /// Empty when it declares none - the actual Content-Type of the response decides then.
+        /// </summary>
+        public ImmutableList<string> ResponseContentTypes { get; init; } = ImmutableList<string>.Empty;
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using AspNetCore.Simple.Test.Sdk.Serializer.Xml;
 using AspNetCore.Simple.Test.Sdk.Validation;
 using Extensions.Pack;
 using Microsoft.Extensions.DependencyInjection;
@@ -34,7 +35,7 @@ namespace AspNetCore.Simple.Test.Sdk
             // 3. AND assembly is compiled in DEBUG mode
 
             var canHandle = context.Mode == ResponseWriteMode.GenerateCSharpObject &&
-                            context.ExpectedResult.EmbeddedFileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase).IsFalse() &&
+                            ContentFormats.OfFileName(context.ExpectedResult.EmbeddedFileName) == ContentFormat.Unknown &&
                             context.CallingAssembly.IsCompiledInDebug();
 
             SdkTrace.WriteLine($"[CSharpObjectResponseWriter.CanHandle] Mode={context.Mode}, IsDebug={context.CallingAssembly.IsCompiledInDebug()}, CanHandle={canHandle}");

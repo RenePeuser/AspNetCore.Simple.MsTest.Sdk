@@ -14,6 +14,8 @@
 > Every failure includes context (`because`), guidance (`fix`), and structured output. Human-readable. AI-parseable.
 
 > **Using xUnit?** The same engine is available as [`AspNetCore.Simple.XUnit.V3.Sdk`](https://www.nuget.org/packages/AspNetCore.Simple.XUnit.V3.Sdk/) for **xUnit v3**. The assert API is identical; only the test attributes differ (`[Fact]` / `[Theory]` instead of `[TestMethod]`).
+>
+> **Using TUnit?** The same engine is available as [`AspNetCore.Simple.TUnit.Sdk`](https://www.nuget.org/packages/AspNetCore.Simple.TUnit.Sdk/). The assert API is identical; only the test attribute (`[Test]`) and the entry of the sdk asserts differ: `Assert.Expect.XYZ(...)` instead of `Assert.That.XYZ(...)`, because TUnit's own `Assert.That(...)` is a method.
 
 ---
 
@@ -327,8 +329,8 @@ Complete feature matrix showing what's supported out of the box:
 | Content Type                          | Request | Response | Snapshot Format | Status              |
 |---------------------------------------|---------|----------|-----------------|---------------------|
 | **application/json**                  | ✅       | ✅        | `.json` files   | ✅ Full support      |
-| **application/xml**                   | ❌       | ❌        | N/A             | ⏳ Planned           |
-| **multipart/form-data**               | ❌       | N/A      | N/A             | ⏳ Planned           |
+| **application/xml**                   | ✅       | ✅        | `.xml` files    | ✅ Detected by itself |
+| **multipart/form-data**               | ✅       | N/A      | N/A             | ✅ `AcceptsMultipart` |
 | **application/x-www-form-urlencoded** | ❌       | N/A      | N/A             | ⏳ Planned           |
 | **text/plain**                        | ✅       | ✅        | `.txt` files    | ✅ String comparison |
 
@@ -342,7 +344,7 @@ Complete feature matrix showing what's supported out of the box:
 | **Header validation**        | ✅       | Full HTTP response snapshots           |
 | **Query parameters**         | ✅       | URL parameters + parameter replacement |
 | **Dynamic parameters**       | ✅       | `$placeholder$` replacement in JSON    |
-| **File upload**              | ❌       | Multipart not yet supported            |
+| **File upload**              | ✅       | `AcceptsMultipart(form => form.WithFile(...))`; `{param}` placeholders are not replaced in form parts |
 | **Binary responses**         | ❌       | Text/JSON only                         |
 | **Streaming**                | ❌       | Snapshot-based only                    |
 | **WebSockets**               | ❌       | HTTP only                              |

@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Net;
+using AspNetCore.Simple.Test.Sdk.Serializer.Xml;
 using Extensions.Pack;
 using Microsoft.Extensions.DependencyInjection;
 using Newtonsoft.Json.Linq;
@@ -15,6 +17,7 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
             // EndpointDataSource is registered by the host application
             services.AddEndpointProvider();
             services.AddEndpointValidationOutputBuilder();
+            services.AddXmlRequestBodyResolver();
             services.AddTestSdkSettings();
             services.AddSingletonIfNotExists<IEndpointValidator, EndpointValidator>();
         }
@@ -36,6 +39,7 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
 
     internal sealed class EndpointValidator(IEndpointProvider endpointProvider,
                                             IEndpointValidationOutputBuilder outputBuilder,
+                                            IXmlRequestBodyResolver xmlRequestBodyResolver,
                                             TestSdkSettings testSdkSettings) : IEndpointValidator
     {
         public void Validate<TResult>(IHttpAssertContext context,
@@ -89,16 +93,97 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
                 return;
             }
 
+            // A payload file has to be in the format the endpoint reads - before any other check, the file is
+            // wrong whatever the response looks like.
+            ValidatePayloadFormat(context, endpoint);
+
             // A status-only assert names no response type - the route existing is all there is to check.
             if (routeOnly)
             {
                 return;
             }
 
+            ValidateSnapshotFormat(context, endpoint);
+
             // 3. Validate response type
             ValidateResponseType<TResult>(context, endpoint, expectedResponse);
 
             // Validation passed - endpoint exists and type matches
+        }
+
+        private void ValidatePayloadFormat(IHttpAssertContext context,
+                                           EndpointInfo endpoint)
+        {
+            var payloadFile = context.PayloadFile;
+
+            if (payloadFile.IsNull() || payloadFile.Resolved.IsFalse())
+            {
+                return;
+            }
+
+            var fileFormat = ContentFormats.OfFileName(payloadFile.EmbeddedFileName);
+            var apiFormat = xmlRequestBodyResolver.RequestFormatOf(context, endpoint);
+
+            if (IsCertainMismatch(fileFormat, apiFormat).IsFalse())
+            {
+                return;
+            }
+
+            Failure.Fail(outputBuilder.BuildContentFormatMismatch(context,
+                                                                  endpoint,
+                                                                  "Payload",
+                                                                  payloadFile.EmbeddedFileName,
+                                                                  fileFormat,
+                                                                  apiFormat,
+                                                                  DeclaredContentTypes(endpoint.RequestContentTypes)));
+        }
+
+        private void ValidateSnapshotFormat(IHttpAssertContext context,
+                                            EndpointInfo endpoint)
+        {
+            var snapshotFile = context.ExpectedResultFile;
+
+            if (snapshotFile.IsNull() || context.IsSuccessStatusCode.IsFalse())
+            {
+                return;
+            }
+
+            // Only what the endpoint declares speaks for its success responses; an api that declares nothing - or only
+            // the json a Minimal API declares by default - is checked against the real Content-Type after the call
+            // (ContentTypeHeaderValidationStep).
+            var fileFormat = ContentFormats.OfFileName(snapshotFile.EmbeddedFileName);
+            var apiFormat = ContentFormats.OfContentTypes(endpoint.ResponseContentTypes);
+
+            if (IsCertainMismatch(fileFormat, apiFormat).IsFalse())
+            {
+                return;
+            }
+
+            Failure.Fail(outputBuilder.BuildContentFormatMismatch(context,
+                                                                  endpoint,
+                                                                  "Snapshot",
+                                                                  snapshotFile.EmbeddedFileName,
+                                                                  fileFormat,
+                                                                  apiFormat,
+                                                                  DeclaredContentTypes(endpoint.ResponseContentTypes)));
+        }
+
+        /// <summary>
+        /// An endpoint that declares XML is certain: nothing declares XML by accident, so a *.json file for it is wrong.
+        /// The other way round is not - a Minimal API declares application/json by default and still answers XML
+        /// through content negotiation. That case is decided by the Content-Type that really comes back.
+        /// </summary>
+        private static bool IsCertainMismatch(ContentFormat fileFormat,
+                                              ContentFormat apiFormat)
+        {
+            return apiFormat == ContentFormat.Xml && fileFormat == ContentFormat.Json;
+        }
+
+        private static string DeclaredContentTypes(IEnumerable<string> contentTypes)
+        {
+            var declared = string.Join(", ", contentTypes);
+
+            return declared.IsNullOrWhiteSpace() ? "(the api's formatters)" : declared;
         }
 
         private void ValidateResponseType<TResult>(IHttpAssertContext context,

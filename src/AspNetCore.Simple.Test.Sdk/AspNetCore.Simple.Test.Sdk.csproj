@@ -23,6 +23,7 @@
         <!-- The framework packages read the internals; unit tests of internals (api version detection, json diff) -->
         <InternalsVisibleTo Include="AspNetCore.Simple.MsTest.Sdk" />
         <InternalsVisibleTo Include="AspNetCore.Simple.XUnit.V3.Sdk" />
+        <InternalsVisibleTo Include="AspNetCore.Simple.TUnit.Sdk" />
         <InternalsVisibleTo Include="Core.Test" />
     </ItemGroup>
 

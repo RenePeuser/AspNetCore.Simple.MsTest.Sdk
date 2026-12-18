@@ -30,6 +30,12 @@ namespace AspNetCore.Simple.Test.Sdk
         public required string ContentAsString { get; init; }
 
         /// <summary>
+        /// The response body exactly as the api wrote it when it is XML (<see cref="ContentAsString"/> then holds the
+        /// json it was converted to). <c>null</c> for a json response. Recording an *.xml snapshot writes this.
+        /// </summary>
+        internal string? XmlContent { get; init; }
+
+        /// <summary>
         /// The response content with parameters resolved.
         /// Ready-to-use JSON string for deserialization or comparison.
         /// </summary>

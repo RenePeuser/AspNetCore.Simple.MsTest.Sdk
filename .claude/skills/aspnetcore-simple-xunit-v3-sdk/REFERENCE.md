@@ -22,7 +22,11 @@ details, suggested fix, curl command.
 
 HTTP methods: GET, QUERY (RFC 10008, with body), POST, PUT, PATCH, DELETE, OPTIONS (`AssertOptionsAsync`, compares
 `Allow` and `Content-*` headers). Content: `application/json` (`.json` snapshots) and `text/plain` (`.txt`).
-Not supported: multipart, form-urlencoded, XML, binary, streaming, websockets, file upload.
+Not supported: form-urlencoded, binary, streaming, websockets.
+
+**XML apis:** the sdk detects XML by itself (request: raw `<...` payload, Content-Type header, endpoint metadata, input formatters; response: Content-Type). An XML api is tested with `*.xml` files, never `*.json`: payload files (`Requests/Person.xml`) and snapshot files (`Responses/Person.xml`) hold exactly the XML that is sent and received - the snapshot is the body only, no status or headers. A file of the wrong format fails before or right after the call and names the file that fits. Write response records the XML body. Fluent names such as `AcceptsFromEmbeddedJson` / `ExpectedResponseFromEmbeddedJson` take `*.xml` files, too. Inline objects (`Accepts(obj)`) work for both formats.
+
+**File upload:** `AcceptsMultipart(form => form.WithField(..).WithJson(..).WithFile(..).WithEmbeddedFile(..))`; the curl shows the form as `--form`. `{param}` placeholders are not replaced in form parts.
 
 ## TestSdkSettings
 

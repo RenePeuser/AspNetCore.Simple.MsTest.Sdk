@@ -1,6 +1,6 @@
 # Claude Code skills in the NuGet packages
 
-`AspNetCore.Simple.MsTest.Sdk` and `AspNetCore.Simple.XUnit.V3.Sdk` ship the [Claude Code skill](https://code.claude.com/docs/en/skills)
+`AspNetCore.Simple.MsTest.Sdk`, `AspNetCore.Simple.XUnit.V3.Sdk` and `AspNetCore.Simple.TUnit.Sdk` ship the [Claude Code skill](https://code.claude.com/docs/en/skills)
 that explains how to use them **inside the `.nupkg`**. Code and skill come from one repository, one release and one
 version: a consumer on a given package version gets the skill of exactly that version.
 
@@ -18,6 +18,7 @@ NuGet with `PackageReference` never copies files into the consumer repository (t
 |---|---|
 | `AspNetCore.Simple.MsTest.Sdk` | `aspnetcore-simple-mstest-sdk` |
 | `AspNetCore.Simple.XUnit.V3.Sdk` | `aspnetcore-simple-xunit-v3-sdk` |
+| `AspNetCore.Simple.TUnit.Sdk` | `aspnetcore-simple-tunit-sdk` |
 
 The skill is named like its package, so it is obvious where it comes from. Each skill consists of `SKILL.md` (rules,
 setup, how to write and fix tests) and `REFERENCE.md` (failure types, settings, `Assert.That` list).

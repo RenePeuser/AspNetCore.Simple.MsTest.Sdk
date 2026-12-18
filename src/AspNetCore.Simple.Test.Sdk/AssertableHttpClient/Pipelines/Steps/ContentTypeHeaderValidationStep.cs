@@ -25,7 +25,7 @@ namespace AspNetCore.Simple.Test.Sdk
     /// <summary>
     /// Validates that the Content-Type HTTP header indicates JSON content.
     /// This prevents attempting to parse binary data (images, PDFs, etc.) as JSON.
-    /// Checks the Content-Type header value for application/json.
+    /// Checks the Content-Type header value for application/json - or XML, which the sdk compares as json.
     /// </summary>
     internal sealed class ContentTypeHeaderValidationStep(IAssertOutputBuilder assertOutputBuilder) : IHttpAssertionStep
     {
@@ -61,8 +61,17 @@ namespace AspNetCore.Simple.Test.Sdk
             var isJsonContentType = contentTypeHeader.Contains(MediaTypeNames.Application.Json, StringComparison.OrdinalIgnoreCase) ||
                                     contentTypeHeader.Contains(MediaTypeNames.Application.ProblemJson, StringComparison.OrdinalIgnoreCase);
 
-            // If content type is JSON, continue to next step
-            if (isJsonContentType)
+            // XML was turned into json right after the call (XmlToJsonConverter) - the steps behind see json
+            var isXmlContentType = Serializer.Xml.XmlMediaType.IsXml(contentTypeHeader);
+
+            // A snapshot file speaks one format: *.xml for an XML response, *.json for json. The api answering the
+            // other one means the test points at the wrong file - saying so beats a diff between two formats.
+            var snapshotFormat = Serializer.Xml.ContentFormats.OfFileName(expectedResultFile.EmbeddedFileName);
+            var snapshotFormatMismatch = (snapshotFormat == Serializer.Xml.ContentFormat.Json && isXmlContentType && isJsonContentType.IsFalse()) ||
+                                         (snapshotFormat == Serializer.Xml.ContentFormat.Xml && isJsonContentType && isXmlContentType.IsFalse());
+
+            // If content type is JSON (or XML, already converted), continue to next step
+            if ((isJsonContentType || isXmlContentType) && snapshotFormatMismatch.IsFalse())
             {
                 return;
             }

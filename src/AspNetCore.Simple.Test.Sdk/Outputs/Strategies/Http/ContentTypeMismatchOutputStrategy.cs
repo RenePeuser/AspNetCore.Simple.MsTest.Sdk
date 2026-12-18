@@ -47,11 +47,28 @@ namespace AspNetCore.Simple.Test.Sdk.Outputs.Strategies.Http
             // Extract actual Content-Type from response
             var actualContentType = context.HttpResponseMessage.Content.Headers.ContentType?.ToString() ?? "unknown";
 
-            sb.AppendLine("The Content-Type header indicates non-JSON content.");
+            // The snapshot file says which format the test expects: *.xml for an XML api, *.json for json.
+            var snapshotFile = context.ExpectedResultFile?.EmbeddedFileName ?? string.Empty;
+            var expectsXml = Serializer.Xml.ContentFormats.OfFileName(snapshotFile) == Serializer.Xml.ContentFormat.Xml;
+            var actualIsXml = Serializer.Xml.XmlMediaType.IsXml(actualContentType);
+            var actualIsJson = Serializer.Xml.XmlMediaType.IsJson(actualContentType);
+
+            sb.AppendLine(expectsXml ? "The Content-Type header indicates non-XML content." : "The Content-Type header indicates non-JSON content.");
             sb.AppendLine();
-            sb.AppendLine($"{"Expected",-10} : application/json");
+            sb.AppendLine($"{"Expected",-10} : {(expectsXml ? "application/xml" : "application/json")}");
             sb.AppendLine($"{"Actual",-10} : {actualContentType}");
             sb.AppendLine();
+
+            if (expectsXml && actualIsJson)
+            {
+                sb.AppendLine($"The snapshot '{snapshotFile}' is XML, but the api answers json. Use a *.json snapshot.");
+                sb.AppendLine();
+            }
+            else if (expectsXml.IsFalse() && actualIsXml)
+            {
+                sb.AppendLine($"The api answers XML, but the snapshot '{snapshotFile}' is json. Use a *.xml snapshot.");
+                sb.AppendLine();
+            }
         }
     }
 }

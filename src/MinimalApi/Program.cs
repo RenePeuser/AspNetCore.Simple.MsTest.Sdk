@@ -1,6 +1,7 @@
 using Asp.Versioning;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
+using MinimalApi.Api.Documents;
 using MinimalApi.Api.Errors;
 using MinimalApi.Api.NativeTypes;
 using MinimalApi.Api.Persons;
@@ -23,6 +24,7 @@ builder.Services.AddSingleton<RegisterEndpoints>();
 builder.Services.AddPersons();
 builder.Services.AddErrors();
 builder.Services.AddNativeTypes();
+builder.Services.AddDocuments();
 
 builder.Services.AddErrorHandling();
 

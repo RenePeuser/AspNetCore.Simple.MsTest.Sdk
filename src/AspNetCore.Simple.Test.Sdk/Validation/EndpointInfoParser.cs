@@ -64,6 +64,42 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
     /// </summary>
     internal static class EndpointParsingHelpers
     {
+        /// <summary>
+        ///     The request content types of [Consumes] (controllers) or Accepts&lt;T&gt;(contentType) (Minimal API) -
+        ///     both end up as <see cref="IAcceptsMetadata" />.
+        /// </summary>
+        public static ImmutableList<string> ExtractRequestContentTypes(RouteEndpoint routeEndpoint)
+        {
+            return routeEndpoint.Metadata
+                                .GetOrderedMetadata<IAcceptsMetadata>()
+                                .SelectMany(metadata => metadata.ContentTypes)
+                                .Distinct(StringComparer.OrdinalIgnoreCase)
+                                .ToImmutableList();
+        }
+
+        /// <summary>
+        ///     The response content types of [Produces] / [ProducesResponseType(..., contentTypes)] (controllers) or
+        ///     Produces&lt;T&gt;(statusCode, contentType) (Minimal API) - success responses only, an error body
+        ///     (problem+json) says nothing about the format of the data.
+        /// </summary>
+        public static ImmutableList<string> ExtractResponseContentTypes(RouteEndpoint routeEndpoint)
+        {
+            var declared = routeEndpoint.Metadata
+                                        .OfType<IProducesResponseTypeMetadata>()
+                                        .Where(metadata => metadata.StatusCode is >= 200 and < 300)
+                                        .SelectMany(metadata => metadata.ContentTypes);
+
+            // [Produces("application/xml")] is a filter attribute: MVC merges it into ApiExplorer, not into the
+            // endpoint's response metadata - it has to be read from the attribute itself.
+            var produces = routeEndpoint.Metadata
+                                        .OfType<ProducesAttribute>()
+                                        .SelectMany(attribute => attribute.ContentTypes);
+
+            return declared.Concat(produces)
+                           .Distinct(StringComparer.OrdinalIgnoreCase)
+                           .ToImmutableList();
+        }
+
         public static Type UnwrapTaskType(Type type)
         {
             // Check if type is Task<T> or ValueTask<T>
@@ -469,6 +505,10 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
             var description = EndpointParsingHelpers.ExtractDescription(routeEndpoint);
             var summary = EndpointParsingHelpers.ExtractSummary(routeEndpoint);
             var sourceLocation = ExtractSourceLocation(controllerActionDescriptor);
+            var requestBodyType = controllerActionDescriptor.Parameters
+                                                            .FirstOrDefault(parameter => parameter.BindingInfo?.BindingSource == Microsoft.AspNetCore.Mvc.ModelBinding.BindingSource.Body)
+                                                            ?.ParameterType;
+            var requestContentTypes = EndpointParsingHelpers.ExtractRequestContentTypes(routeEndpoint);
 
             // Create EndpointInfo for each API version and HTTP method
             var endpointInfos = (from apiVersion in apiVersions
@@ -485,7 +525,10 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
                                      Name = name,
                                      Description = description,
                                      Summary = summary,
-                                     SourceLocation = sourceLocation
+                                     SourceLocation = sourceLocation,
+                                     RequestBodyType = requestBodyType,
+                                     RequestContentTypes = requestContentTypes,
+                                     ResponseContentTypes = EndpointParsingHelpers.ExtractResponseContentTypes(routeEndpoint)
                                  }).ToImmutableList();
 
             return endpointInfos;
@@ -716,6 +759,8 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
             var description = EndpointParsingHelpers.ExtractDescription(routeEndpoint);
             var summary = EndpointParsingHelpers.ExtractSummary(routeEndpoint);
             var sourceLocation = ExtractSourceLocation(routeEndpoint);
+            var requestBodyType = routeEndpoint.Metadata.GetMetadata<IAcceptsMetadata>()?.RequestType;
+            var requestContentTypes = EndpointParsingHelpers.ExtractRequestContentTypes(routeEndpoint);
 
             // Create EndpointInfo for each API version and HTTP method
             var endpointInfos = (from apiVersion in apiVersions
@@ -732,7 +777,10 @@ namespace AspNetCore.Simple.Test.Sdk.Validation
                                      Name = name,
                                      Description = description,
                                      Summary = summary,
-                                     SourceLocation = sourceLocation
+                                     SourceLocation = sourceLocation,
+                                     RequestBodyType = requestBodyType,
+                                     RequestContentTypes = requestContentTypes,
+                                     ResponseContentTypes = EndpointParsingHelpers.ExtractResponseContentTypes(routeEndpoint)
                                  }).ToImmutableList();
 
             return endpointInfos;

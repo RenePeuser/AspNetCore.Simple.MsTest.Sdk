@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Http;
 using System.Text;
 using AspNetCore.Simple.Test.Sdk.Serializer.Json;
+using AspNetCore.Simple.Test.Sdk.Serializer.Xml;
 using Extensions.Pack;
 using Microsoft.Extensions.DependencyInjection;
 using static System.Net.Mime.MediaTypeNames;
@@ -17,6 +18,7 @@ namespace AspNetCore.Simple.Test.Sdk
         {
             // Register dependency
             services.AddJsonSerializer();
+            services.AddXmlRequestBodyResolver();
 
             // Register service itself
             services.AddSingletonIfNotExists<IHttpRequestMessageBuilder, HttpRequestMessageBuilder>();
@@ -33,8 +35,18 @@ namespace AspNetCore.Simple.Test.Sdk
         HttpRequestMessage BuildFrom(IHttpAssertContext context);
     }
 
-    internal sealed class HttpRequestMessageBuilder(JsonSerializer jsonSerializer) : IHttpRequestMessageBuilder
+    internal sealed class HttpRequestMessageBuilder(JsonSerializer jsonSerializer,
+                                                    IXmlRequestBodyResolver xmlRequestBodyResolver) : IHttpRequestMessageBuilder
     {
+        /// <summary>
+        /// The XML body that actually went out. Kept on the request because the content is disposed once the
+        /// call returns - the curl output has to show the XML, not the json the test wrote.
+        /// </summary>
+        internal static readonly HttpRequestOptionsKey<string> SentXmlBody = new("AspNetCore.Simple.Test.Sdk.SentXmlBody");
+
+        /// <summary>The multipart form that went out - the curl output prints it as --form arguments.</summary>
+        internal static readonly HttpRequestOptionsKey<MultipartForm> SentMultipartForm = new("AspNetCore.Simple.Test.Sdk.SentMultipartForm");
+
         public HttpRequestMessage BuildFrom(HttpMethod method,
                                             string uri,
                                             object? payload,
@@ -99,10 +111,34 @@ namespace AspNetCore.Simple.Test.Sdk
 
         public HttpRequestMessage BuildFrom(IHttpAssertContext context)
         {
-            var httpRequestMessage = BuildFrom(context.HttpMethod,
+            var payload = context.ResolvedPayload ?? context.PayloadAsJson;
+
+            // The test never says "XML": a raw XML payload, or an endpoint that only reads XML, decides it.
+            var xmlBody = payload is { } text && context is not IMultipartFormCarrier { MultipartForm: not null }
+                              ? xmlRequestBodyResolver.ResolveXmlBody(context, text)
+                              : null;
+
+            HttpRequestMessage httpRequestMessage;
+
+            if (context is IMultipartFormCarrier { MultipartForm: { } multipartForm })
+            {
+                httpRequestMessage = BuildFrom(context.HttpMethod, context.Url, payload: null, context.PayloadParameterName);
+                httpRequestMessage.Content = multipartForm.ToHttpContent();
+                httpRequestMessage.Options.Set(SentMultipartForm, multipartForm);
+            }
+            else if (xmlBody.IsNotNull())
+            {
+                httpRequestMessage = BuildFrom(context.HttpMethod, context.Url, payload: null, context.PayloadParameterName);
+                httpRequestMessage.Content = new StringContent(xmlBody, Encoding.UTF8, XmlMediaType.ApplicationXml);
+                httpRequestMessage.Options.Set(SentXmlBody, xmlBody);
+            }
+            else
+            {
+                httpRequestMessage = BuildFrom(context.HttpMethod,
                                                context.Url,
-                                               context.ResolvedPayload ?? context.PayloadAsJson,
+                                               payload,
                                                context.PayloadParameterName);
+            }
 
             AddRequestHeaders(httpRequestMessage, context.RequestHeaders);
 

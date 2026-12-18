@@ -1,15 +1,15 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using System.Linq.Expressions;
 using System.Linq;
-using System.Net.Http;
+using System.Linq.Expressions;
 using System.Net;
+using System.Net.Http;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using System;
 using Argument.Check;
 using Extensions.Pack;
 
@@ -45,6 +45,9 @@ namespace AspNetCore.Simple.Test.Sdk
         private readonly string? _body;
 
         private readonly string _bodyExpression;
+
+        // The AcceptsMultipart form - set by the request builder, copied along by MemberwiseClone.
+        internal MultipartForm? MultipartForm { get; init; }
 
         private readonly ImmutableList<(string Key, object? Value)> _requestParameters;
 
@@ -267,7 +270,8 @@ namespace AspNetCore.Simple.Test.Sdk
                                                expectedResultParameterName: _expectedExpression,
                                                callerFilePath: _callerFilePath,
                                                callerMemberName: _callerMemberName,
-                                               callerLineNumber: _callerLineNumber);
+                                               callerLineNumber: _callerLineNumber,
+                                               multipartForm: MultipartForm);
         }
     }
 }

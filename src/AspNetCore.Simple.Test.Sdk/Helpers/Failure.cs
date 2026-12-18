@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Threading;
 using System.Reflection;
+using System.Threading;
 using Argument.Check;
 
 namespace AspNetCore.Simple.Test.Sdk
@@ -25,6 +25,7 @@ namespace AspNetCore.Simple.Test.Sdk
         [
             "AspNetCore.Simple.MsTest.Sdk",
             "AspNetCore.Simple.XUnit.V3.Sdk",
+            "AspNetCore.Simple.TUnit.Sdk",
             "AspNetCore.Simple.NUnit.Sdk",
         ];
 

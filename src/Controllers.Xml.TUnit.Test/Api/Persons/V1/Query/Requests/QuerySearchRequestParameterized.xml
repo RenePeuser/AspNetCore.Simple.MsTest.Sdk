@@ -1,0 +1,5 @@
+<PersonSearchRequest>
+  <Name>$Name$</Name>
+  <MinAge>$MinAge$</MinAge>
+  <MaxAge p2:nil="true" xmlns:p2="http://www.w3.org/2001/XMLSchema-instance" />
+</PersonSearchRequest>

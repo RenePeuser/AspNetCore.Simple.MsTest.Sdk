@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Net;
 using System.Net.Http;
-using System.Net.Http.Headers;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -117,7 +116,7 @@ namespace AspNetCore.Simple.Test.Sdk
                                                      parameters: [],
                                                      callingAssembly: callingAssembly,
                                                      writeResponse: writeResponse,
-                                                     expectedResultParameterName: expectedResult.Contains(".json") ? expectedResult : nameof(expectedResult),
+                                                     expectedResultParameterName: (expectedResult.Contains(".json") || expectedResult.Contains(".xml")) ? expectedResult : nameof(expectedResult),
                                                      skipEndpointValidation: skipEndpointValidation,
                                                      expectedHttpStatusCode: expectedHttpStatusCode,
                                                      callerFilePath: callerFilePath,

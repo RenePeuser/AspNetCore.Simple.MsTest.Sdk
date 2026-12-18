@@ -1,0 +1,7 @@
+<problem xmlns="urn:ietf:rfc:7807">
+  <detail>Here are error details</detail>
+  <status>500</status>
+  <title>Implementation is missing</title>
+  <propertyA>A</propertyA>
+  <propertyB>B</propertyB>
+</problem>

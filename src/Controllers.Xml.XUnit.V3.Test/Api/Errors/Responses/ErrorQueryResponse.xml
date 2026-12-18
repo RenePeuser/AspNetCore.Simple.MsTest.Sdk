@@ -1,0 +1,7 @@
+<problem xmlns="urn:ietf:rfc:7807">
+  <detail>Error details for QUERY method</detail>
+  <status>500</status>
+  <title>Query implementation is missing</title>
+  <queryPropertyA>A</queryPropertyA>
+  <queryPropertyB>B</queryPropertyB>
+</problem>

@@ -1,6 +1,6 @@
 # Release Notes
 
-## 10.4.0 - xUnit v3 package
+## 10.4.0 - xUnit v3 and TUnit packages
 
 **New package `AspNetCore.Simple.XUnit.V3.Sdk`** - the same API snapshot testing for xUnit v3 (`xunit.v3`).
 xUnit v2 is not supported.
@@ -9,7 +9,18 @@ xUnit v2 is not supported.
   `EnumTestCase`, snapshot files, `TestSdkSettings`, `OutputMode` and the `Assert.That` asserts with `because` / `fix`.
 - Test attributes are xUnit's: `[Fact]` / `[Theory]`; the data attributes feed a `[Theory]`.
 - Ships the fluent-API analyzer (`MSTESTSDK001` / `MSTESTSDK002`) and a Claude Code skill, like the MSTest package.
-- Both packages are built, tested and published by the same pipeline with the same version.
+- All packages are built, tested and published by the same pipeline with the same version.
+
+- **XML** is detected by itself, for the request (raw `<...` payload, Content-Type header, endpoint metadata, MVC input formatters) and for the response (Content-Type). An XML api is tested with `*.xml` files: payload files and snapshot files hold exactly the XML that is sent and received (the snapshot is the body only - status and headers are not part of it). A file of the wrong format (`*.json` for an XML api and the other way round) fails with a message that names the file that fits - before the call where the endpoint declares its media type (`[Produces]`, `[Consumes]`, `Accepts<T>(...)`), otherwise right after it from the real Content-Type. Write response records the XML body. Internally both sides are compared as the json the XML stands for, so ignore rules and diffs work as for json. The curl shows the XML that was sent. New: `AcceptsFromXmlString`.
+- **multipart/form-data**: `AcceptsMultipart(form => form.WithField(...).WithJson(...).WithFile(...).WithEmbeddedFile(...))`. The curl shows the form as `--form`, and an endpoint validation failure names the form parts as the request. Limitation: `{param}` placeholders are not replaced in form parts.
+
+**New package `AspNetCore.Simple.TUnit.Sdk`** - the same API snapshot testing for TUnit.
+
+- Same engine and assert API as the other packages; test attributes are TUnit's: `[Test]`, `[Arguments]`; the data attributes feed a `[Test]`.
+- The entry of the sdk asserts is `Assert.Expect.XYZ(...)`, not `Assert.That.XYZ(...)`: TUnit's own `Assert.That(...)` is a method, so a property of that name cannot be added (CS0119). TUnit's own asserts keep working next to it.
+- `[SnapshotRetry(n)]` on a `[Test]` repeats it while snapshots are written (the counterpart of `[SnapshotTestMethod]`).
+- TUnit runs all tests in parallel, also inside one class; tests that share state need `[NotInParallel("key")]`.
+- Ships the fluent-API analyzer and a Claude Code skill (`aspnetcore-simple-tunit-sdk`), like the other packages.
 - xUnit v3 test projects are executables; start them directly (`dotnet <test>.dll`), `dotnet test` in VSTest mode is
   refused by .NET 10.
 

@@ -1,8 +1,8 @@
-using System;
 using System.Linq;
 using System.Reflection;
 using AspNetCore.Simple.Test.Sdk.Comparison;
 using AspNetCore.Simple.Test.Sdk.Serializer.Json;
+using AspNetCore.Simple.Test.Sdk.Serializer.Xml;
 using AspNetCore.Simple.Test.Sdk.Strategies;
 using Extensions.Pack;
 using Microsoft.Extensions.DependencyInjection;
@@ -107,9 +107,7 @@ namespace AspNetCore.Simple.Test.Sdk
 
                 // Mirrors CSharpObjectResponseWriter.CanHandle. Without the *.json guard a snapshot
                 // could end up in a mode no writer accepts, and ResponseWriter would silently no-op.
-                var expectationIsSnapshotFile = context.ExpectedResultFile
-                                                       .EmbeddedFileName
-                                                       .EndsWith(".json", StringComparison.OrdinalIgnoreCase);
+                var expectationIsSnapshotFile = ContentFormats.OfFileName(context.ExpectedResultFile.EmbeddedFileName) != ContentFormat.Unknown;
 
                 var mode = isDebugMode && context.IsEmptyAnonymousObjectForCodeGeneration && expectationIsSnapshotFile.IsFalse()
                                ? ResponseWriteMode.GenerateCSharpObject
