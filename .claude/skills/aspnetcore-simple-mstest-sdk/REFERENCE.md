@@ -28,6 +28,26 @@ Not supported: form-urlencoded, binary, streaming, websockets.
 
 **File upload:** `AcceptsMultipart(form => form.WithField(..).WithJson(..).WithFile(..).WithEmbeddedFile(..))`; the curl shows the form as `--form`. `{param}` placeholders are not replaced in form parts.
 
+```csharp
+// XML api: Requests/CreatePersonFull.xml and Responses/CreatePersonFull.xml hold exactly the XML (body only)
+await Client.AssertPost("api/v1/persons")
+            .AcceptsFromEmbeddedJson("CreatePersonFull.xml")
+            .Produces<Person>(HttpStatusCode.OK)
+            .ExpectedResponseFromEmbeddedJson("CreatePersonFull.xml")
+            .ExecuteAsync();
+
+await Client.AssertPostAsync<Person>("api/v1/persons", "CreatePersonFull.xml", "CreatePersonFull.xml"); // native, one line
+
+// File upload
+await Client.AssertPost("api/v1/documents")
+            .AcceptsMultipart(form => form.WithField("description", "Contract")
+                                          .WithJson("metadata", new DocumentMetadata("legal", ["signed"]))
+                                          .WithFile("file", bytes, "hello.txt"))
+            .Produces<DocumentUploadResponse>(HttpStatusCode.OK)
+            .ExpectedResponse(expected)
+            .ExecuteAsync();
+```
+
 ## TestSdkSettings
 
 Precedence, lowest first: defaults, `appsettings.json` / environment (section `TestSdkSettings`), code

@@ -287,6 +287,8 @@ Run the test and you get:
 
 ## What you get
 
+- **XML APIs** - detected automatically, tested with `.xml` request and snapshot files (MSTest; xUnit v3 / TUnit: coming soon)
+- **`multipart/form-data` uploads** - `AcceptsMultipart(form => form.WithFile(...))` (MSTest; xUnit v3 / TUnit: coming soon)
 - **HTTP QUERY support** ([RFC 10008](https://datatracker.ietf.org/doc/html/rfc10008)) - Complex queries with request
   body, GET semantics
 - Full HTTP response snapshots: status, headers, body, trailing headers
@@ -329,8 +331,8 @@ Complete feature matrix showing what's supported out of the box:
 | Content Type                          | Request | Response | Snapshot Format | Status              |
 |---------------------------------------|---------|----------|-----------------|---------------------|
 | **application/json**                  | ✅       | ✅        | `.json` files   | ✅ Full support      |
-| **application/xml**                   | ✅       | ✅        | `.xml` files    | ✅ Detected by itself |
-| **multipart/form-data**               | ✅       | N/A      | N/A             | ✅ `AcceptsMultipart` |
+| **application/xml**                   | ✅       | ✅        | `.xml` files    | ✅ Detected by itself (xUnit v3 / TUnit: coming soon) |
+| **multipart/form-data**               | ✅       | N/A      | N/A             | ✅ `AcceptsMultipart` (xUnit v3 / TUnit: coming soon) |
 | **application/x-www-form-urlencoded** | ❌       | N/A      | N/A             | ⏳ Planned           |
 | **text/plain**                        | ✅       | ✅        | `.txt` files    | ✅ String comparison |
 
@@ -355,8 +357,11 @@ Complete feature matrix showing what's supported out of the box:
 - ⏳ = Planned for future releases
 - ❌ = Not supported
 
-**Current focus**: JSON-based REST APIs with full snapshot testing support for all standard HTTP methods including the
-new QUERY method.
+**Current focus**: JSON and XML REST APIs (plus multipart uploads) with full snapshot testing support for all standard
+HTTP methods including the new QUERY method.
+
+> **XML and multipart/form-data** are available with the MSTest package. For **xUnit v3** and **TUnit** they are
+> **coming soon** (the next package release).
 
 ### Example: Complete CRUD workflow with QUERY
 
@@ -410,6 +415,100 @@ All methods support:
 - ✅ Dynamic parameter replacement
 - ✅ Ignore strategies for dynamic values
 - ✅ Endpoint validation against `[ProducesResponseType]`
+
+### XML APIs
+
+The SDK detects XML by itself - from the request payload (`<...`), the `Content-Type` header, the endpoint metadata
+(`[Consumes]` / `[Produces]` / `Accepts<T>`) and the input formatters; the response by its `Content-Type`. An XML API is
+tested with `.xml` files, never `.json`. Payload and snapshot files hold exactly the XML that is sent and received - the
+snapshot is the body only (status and headers stay with `Produces(...)`):
+
+```text
+Api/Persons/V1/Create/
+├── Requests/CreatePersonFull.xml    <- exactly the XML that is sent
+└── Responses/CreatePersonFull.xml   <- exactly the XML body that comes back
+```
+
+```csharp
+// Fluent: payload and snapshot from XML files
+[TestMethod]
+public Task Create_Person_From_Xml_Files()
+{
+    return Client.AssertPost("api/v1/persons")
+                 .AcceptsFromEmbeddedJson("CreatePersonFull.xml")           // takes .xml files, too
+                 .Produces<Person>(HttpStatusCode.OK)
+                 .ExpectedResponseFromEmbeddedJson("CreatePersonFull.xml")
+                 .ExecuteAsync();
+}
+
+// Native: one line
+[TestMethod]
+public Task Create_Person_Native()
+{
+    return Client.AssertPostAsync<Person>("api/v1/persons",
+                                          "CreatePersonFull.xml",
+                                          "CreatePersonFull.xml");
+}
+
+// Inline object (serialized as XML because the API consumes XML) or a raw XML string
+[TestMethod]
+public Task Raw_Xml_Payload_Is_Sent_As_It_Is()
+{
+    return Client.AssertPost("api/v1/persons")
+                 .AcceptsFromXmlString("<Person><Id>1</Id><Name>Son</Name><FirstName>Goku</FirstName><Age>42</Age><Emails /></Person>")
+                 .Produces<Person>(HttpStatusCode.OK)
+                 .ExpectedResponse(new Person(1, "Son", "Goku", 42, []))
+                 .ExecuteAsync();
+}
+```
+
+- A file of the wrong format fails **before** the call (when the endpoint declares XML) or **right after** it (by the
+  real `Content-Type`), and names the file that fits.
+- The comparison runs on the converted JSON, so ignore rules and diffs (`MemberPath`) work exactly as for JSON.
+- `writeResponse` records the raw XML body.
+
+### multipart/form-data (file upload)
+
+`AcceptsMultipart` builds the form part by part, in the order given. The `curl` on failures shows it as `--form`.
+
+```csharp
+[TestMethod]
+public Task File_Field_And_Json_Part_Arrive()
+{
+    var content = Encoding.UTF8.GetBytes("Hello multipart");
+
+    return Client.AssertPost("api/v1/documents")
+                 .AcceptsMultipart(form => form.WithField("description", "Contract")                      // text field
+                                               .WithJson("metadata", new DocumentMetadata("legal", ["signed"])) // application/json part
+                                               .WithFile("file", content, "hello.txt"))                   // bytes (or a Stream)
+                 .Produces<DocumentUploadResponse>(HttpStatusCode.OK)
+                 .ExpectedResponse(new DocumentUploadResponse("Contract",
+                                                              new DocumentMetadata("legal", ["signed"]),
+                                                              [new UploadedFile("file", "hello.txt", "text/plain", content.Length, Sha256Of(content))]))
+                 .ExecuteAsync();
+}
+
+// A file embedded in the test assembly (the multipart counterpart of AcceptsFromEmbeddedJson)
+[TestMethod]
+public Task Embedded_File_Arrives()
+{
+    return Client.AssertPost("api/v1/documents")
+                 .AcceptsMultipart(form => form.WithEmbeddedFile("file", "Contract.pdf"))
+                 .Produces<DocumentUploadResponse>(HttpStatusCode.OK)
+                 .ExecuteAsync();
+}
+```
+
+| Builder method                                  | Sends                                                              |
+|-------------------------------------------------|--------------------------------------------------------------------|
+| `WithField(name, value)`                        | a text field (a name may be used more than once)                   |
+| `WithJson(name, object)`                        | a part holding the object as JSON                                  |
+| `WithFile(name, byte[] / Stream, fileName[, contentType])` | a file part; content type derived from the extension if omitted |
+| `WithEmbeddedFile(name, embeddedFileName)`      | a file embedded in the test assembly (`EmbeddedResource`)          |
+
+Limitation: `{param}` placeholders are not replaced in form parts.
+
+> xUnit v3 and TUnit: **coming soon.**
 
 ---
 

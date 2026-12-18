@@ -10,6 +10,8 @@
 > Add a JSON file. A test appears. When it fails, you get the exact diff, the full HTTP context and a ready-to-run `curl`.
 > Every failure carries context (`because`), guidance (`fix`) and, on request, structured output for AI assistants.
 
+> **Coming soon:** XML APIs (`.xml` snapshots) and `multipart/form-data` uploads (`AcceptsMultipart`) - already available in the MSTest package, in this package with the next release.
+
 ## Requirements
 
 - **xUnit v3** (`xunit.v3`). xUnit v2 (`xunit`) is **not** supported.
