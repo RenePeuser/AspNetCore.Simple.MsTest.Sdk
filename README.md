@@ -1,4 +1,4 @@
-﻿# AspNetCore.Simple.MsTest.Sdk
+# AspNetCore.Simple.MsTest.Sdk
 
 [![Build](https://github.com/RenePeuser/AspNetCore.Simple.MsTest.Sdk/actions/workflows/build-and-publish.yml/badge.svg)](https://github.com/RenePeuser/AspNetCore.Simple.MsTest.Sdk/actions/workflows/build-and-publish.yml)
 [![NuGet](https://img.shields.io/nuget/v/AspNetCore.Simple.MsTest.Sdk.svg)](https://www.nuget.org/packages/AspNetCore.Simple.MsTest.Sdk/)
@@ -13,9 +13,9 @@
 > **AI-friendly assertions that let your AI assistant fix your tests.**  
 > Every failure includes context (`because`), guidance (`fix`), and structured output. Human-readable. AI-parseable.
 
-> **Using xUnit?** The same engine is available as [`AspNetCore.Simple.XUnit.V3.Sdk`](https://www.nuget.org/packages/AspNetCore.Simple.XUnit.V3.Sdk/) for **xUnit v3**. The assert API is identical; only the test attributes differ (`[Fact]` / `[Theory]` instead of `[TestMethod]`).
+> **Using xUnit?** *(coming soon)* The same engine will be available as `???.AspNetCore.Simple.XUnit.V3.Sdk` for **xUnit v3**. The assert API is identical; only the test attributes differ (`[Fact]` / `[Theory]` instead of `[TestMethod]`).
 >
-> **Using TUnit?** The same engine is available as [`AspNetCore.Simple.TUnit.Sdk`](https://www.nuget.org/packages/AspNetCore.Simple.TUnit.Sdk/). The assert API is identical; only the test attribute (`[Test]`) and the entry of the sdk asserts differ: `Assert.Expect.XYZ(...)` instead of `Assert.That.XYZ(...)`, because TUnit's own `Assert.That(...)` is a method.
+> **Using TUnit?** *(coming soon)* The same engine will be available as `???.AspNetCore.Simple.TUnit.Sdk`. The assert API is identical; only the test attribute (`[Test]`) and the entry of the sdk asserts differ: `Assert.Expect.XYZ(...)` instead of `Assert.That.XYZ(...)`, because TUnit's own `Assert.That(...)` is a method.
 
 ---
 
